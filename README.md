@@ -1,0 +1,68 @@
+# 🎄💻 Já Reiniciou? — PortoBay IT Helpdesk (Especial de Natal)
+
+![Já Reiniciou? Cover](assets/og-preview.jpg)
+
+Um jogo arcade **standalone em HTML5** estilo *Overcooked* (em **PT-PT**) sobre o caos natalício do **IT Helpdesk da PortoBay**!  
+Escolhe entre **Raul, António, Micaela ou Jorge** — enquanto os outros 3 colegas ficam no Call Center a atender chamadas e a mandar bocas — e enfrenta desde chamadas remotas até ao **Boss Final: fazer o Microsoft Teams funcionar no Gabinete do CEO!**
+
+---
+
+## 🎮 Como Jogar
+
+- **Standalone (Offline):** Basta abrir [`index.html`](index.html) diretamente em qualquer browser moderno (Chrome, Edge, Safari, Firefox). Zero instalações!
+- **Partilhar no Facebook:** Publica o repositório no **GitHub Pages** (`Settings → Pages → Branch: main / root`) e partilha o URL no Facebook — o jogo já inclui metadados **Open Graph** + imagem de capa [`assets/og-preview.jpg`](assets/og-preview.jpg) e controlos táteis para telemóvel!
+
+### Controlos
+- **Teclado (Desktop):** `Setas` ou `WASD` para mover • `Espaço` / `E` para interagir • `Shift` para Dash • `P` / `Esc` para pausa.
+- **Telemóvel / Rato (Point-and-Click):** Toca ou clica diretamente em qualquer estação (ou chão) para o personagem caminhar automaticamente (pathfinding BFS) e interagir ao chegar! Usa os botões **🔧 Agir / Reiniciar!** e **⚡ Dash** sempre que quiseres.
+
+---
+
+## 👥 Os 4 Heróis do Helpdesk
+
+| Herói | Alcunha | Superpoderes |
+| :--- | :--- | :--- |
+| **Raul** | *O Turbo Veterano* | `+25%` velocidade, `+35%` reparação de hardware, clientes mais calmos (`-15%` perda de paciência). Camisola de Natal **Toyota** + cinto de ferramentas! |
+| **António** | *O Ninja do Grinch* | `+40%` assistência remota (**Ninja RMM**), `+25%` eficácia contra a Firewall da **CSI**, bónus de combo após o 1.º ticket (*coração mole*!). |
+| **Micaela** | *A Zen de Lisboa* | `+35%` velocidade em tickets de software/secretária, **Bolha Zen** (absorve a 1.ª penalidade de caos por turno), Dash recarrega 25% mais rápido. |
+| **Jorge** | *O Encantador do Algarve* | `+40%` paciência de clientes e departamentos, `+20%` bónus de pontos e mestre a manter a compostura ao lado do **CEO**! |
+
+---
+
+## 🗺️ Os 5 Turnos de Natal
+
+1. **Turno 1 — Manhã no Call Center:** Chamadas remotas (*"Já reiniciou?"*, Ninja RMM) e o lendário falso alarme da **D. Graça** (que já se reformou!).
+2. **Turno 2 — Balcão & Bancada em Fogo:** Reparações de Hardware (Ferramentas), Software (Pen USB) e o temido **MacBook Apple** (exige o **Dongle Apple Mágico**).
+3. **Turno 3 — Guerra Interna de IT:** Escalações para a **CSI** (Firewall / Pedido Admin) e **CORE** (Host PMS / Logs de Prova para não devolverem ao Helpdesk).
+4. **Turno 4 — Maratona pelo Hotel PortoBay:** Assistências presenciais na **Receção**, **Marketing (Macs!)**, **Recursos Humanos** e **Financeiro**.
+5. **BOSS FINAL — Gabinete do CEO:** Domar os 4 bugs clássicos do **Microsoft Teams** (Som em HDMI, Filtro de Rena na câmara, Atualização nos 99%, e Erro `0xNATAL` resolvido com *"Já reiniciou?"*)!
+
+---
+
+## 🏗️ Arquitetura
+
+```mermaid
+flowchart LR
+    DATA["src/data/*\n(characters, jokes, levels)"] --> ENGINE["src/game/engine.js\n(Loop & Regras)"]
+    MAP["src/game/map.js\n(Grelha & BFS)"] --> ENGINE
+    TICKETS["src/game/tickets.js\n(Tickets & Combos)"] --> ENGINE
+    BOSS["src/game/boss.js\n(Boss Teams CEO)"] --> ENGINE
+    ENGINE --> RENDER["src/game/renderer.js\n(Canvas 2D HiDPI)"]
+    ENGINE --> AUDIO["src/game/audio.js\n(Web Audio Synth)"]
+    ENGINE --> SHELL["src/ui/shell.js\n(HUD & Native <dialog>)"]
+    BUILD["scripts/build.mjs"] --> DIST["index.html\n(Standalone Single-File)"]
+```
+
+---
+
+## 🛠️ Desenvolvimento & Testes
+
+Requisitos: **Node.js 20+** (zero dependências externas).
+
+```bash
+# Reconstruir o ficheiro standalone index.html
+npm run build
+
+# Executar toda a suite de testes unitários e de integração
+npm test
+```

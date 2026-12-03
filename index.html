@@ -1,0 +1,3681 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Já Reiniciou? — PortoBay IT Helpdesk (Especial de Natal)</title>
+  <meta name="description" content="Jogo arcade estilo Overcooked do IT Helpdesk da PortoBay no Natal! Joga com o Raul, António, Micaela ou Jorge e salva o Microsoft Teams do CEO!">
+  <meta property="og:title" content="Já Reiniciou? — PortoBay IT Helpdesk (Especial de Natal)">
+  <meta property="og:description" content="Chamadas da D. Graça, Macs do Marketing, Firewalls da CSI, Host PMS da CORE e o Boss Final: Microsoft Teams no Gabinete do CEO!">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://carlosandredoria.github.io/JaReiniciou/">
+  <meta property="og:image" content="https://carlosandredoria.github.io/JaReiniciou/assets/og-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23b91c1c%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2236%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%84%3C%2Ftext%3E%3C%2Fsvg%3E">
+  <style>
+:root {
+  --bg-deep: #0f172a;
+  --bg-card: #ffffff;
+  --bg-panel: #1e293b;
+  --ink-dark: #111827;
+  --ink-body: #1f2937;
+  --ink-light: #f8fafc;
+  --festive-red: #b91c1c;
+  --festive-red-dark: #991b1b;
+  --festive-green: #15803d;
+  --festive-gold: #f59e0b;
+  --festive-gold-soft: #fef3c7;
+  --accent-blue: #1d4ed8;
+  --target-size: 36px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 46px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-block-size: 100dvh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at top, #1e3a5f 0%, #0f172a 75%);
+  color: var(--ink-light);
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+  margin-block: 0 0.4rem;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+button {
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 10px;
+  border: 2px solid #111827;
+  padding: 0.45rem 0.9rem;
+  background: #ffffff;
+  color: #111827;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+button:hover {
+  background: #fef3c7;
+}
+
+button:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--festive-red);
+  color: #ffffff;
+  border-color: #fef3c7;
+}
+
+.btn-primary:hover {
+  background: var(--festive-red-dark);
+}
+
+.btn-success {
+  background: var(--festive-green);
+  color: #ffffff;
+  border-color: #dcfce7;
+}
+
+.btn-success:hover {
+  background: #166534;
+}
+
+.btn-gold {
+  background: #f59e0b;
+  color: #111827;
+  border-color: #111827;
+}
+
+.btn-gold:hover {
+  background: #fbbf24;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  padding: max(0.5rem, env(safe-area-inset-top, 0px))
+    max(0.75rem, env(safe-area-inset-right, 0px))
+    max(0.75rem, env(safe-area-inset-bottom, 0px))
+    max(0.75rem, env(safe-area-inset-left, 0px));
+  gap: 0.5rem;
+  max-inline-size: 1200px;
+  margin-inline: auto;
+}
+
+/* Top HUD bar */
+.hud-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: #1e293b;
+  border: 2px solid #f59e0b;
+  border-radius: 14px;
+  padding: 0.5rem 0.75rem;
+}
+
+.hud-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hud-pill {
+  background: #ffffff;
+  color: #111827;
+  border-radius: 10px;
+  padding: 0.3rem 0.65rem;
+  font-weight: 800;
+  font-size: 0.92rem;
+  border: 2px solid #0f172a;
+}
+
+.hud-pill.urgent {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #b91c1c;
+}
+
+.hud-pill.gold {
+  background: #fef3c7;
+  color: #78350f;
+}
+
+/* Ticket strip / Boss HUD */
+.tickets-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-block-size: 62px;
+  align-items: stretch;
+}
+
+.ticket-card {
+  flex: 1 1 180px;
+  max-inline-size: 280px;
+  background: #ffffff;
+  color: #111827;
+  border: 2px solid #0f172a;
+  border-radius: 12px;
+  padding: 0.45rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ticket-card.apple {
+  border-color: #b91c1c;
+  background: #fff1f2;
+}
+
+.ticket-card.graca {
+  border-color: #d97706;
+  background: #fffbeb;
+}
+
+.ticket-head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 0.86rem;
+}
+
+.ticket-step {
+  font-size: 0.8rem;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.meter {
+  inline-size: 100%;
+  block-size: 8px;
+  background: #cbd5e1;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  block-size: 100%;
+  background: #15803d;
+  transition: inline-size 0.15s linear;
+}
+
+.meter-fill.warn {
+  background: #d97706;
+}
+
+.meter-fill.danger {
+  background: #b91c1c;
+}
+
+.boss-banner {
+  flex: 1 1 100%;
+  background: #ffffff;
+  color: #111827;
+  border: 3px solid #f59e0b;
+  border-radius: 12px;
+  padding: 0.55rem 0.8rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.6rem;
+  align-items: center;
+}
+
+/* Canvas Arena */
+.arena-wrap {
+  position: relative;
+  inline-size: 100%;
+  background: #0f172a;
+  border: 3px solid #f59e0b;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#game-canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 10;
+  touch-action: none;
+  cursor: pointer;
+}
+
+/* Bottom controls for mobile & quick hints */
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: #1e293b;
+  border-radius: 14px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #334155;
+}
+
+.controls-hint {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.action-buttons button {
+  padding: 0.55rem 1.15rem;
+  font-size: 1rem;
+}
+
+/* Native <dialog> modals following Modern Web Guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+  border: 3px solid #f59e0b;
+  border-radius: 18px;
+  padding: 1.25rem;
+  max-inline-size: min(92vw, 760px);
+  max-block-size: 88dvh;
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.78);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-end: 0.75rem;
+}
+
+.dialog-title {
+  font-size: 1.45rem;
+  color: #991b1b;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-block: 0.85rem;
+}
+
+.hero-card {
+  text-align: left;
+  background: #f8fafc;
+  color: #111827;
+  border: 3px solid #334155;
+  border-radius: 14px;
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-block-size: 148px;
+}
+
+.hero-card.selected {
+  border-color: #b91c1c;
+  background: #fef3c7;
+}
+
+.hero-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #111827;
+}
+
+.hero-role {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #991b1b;
+}
+
+.hero-trait {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-block-start: 1rem;
+}
+
+.share-box {
+  background: #f1f5f9;
+  color: #111827;
+  border: 2px solid #334155;
+  border-radius: 12px;
+  padding: 0.75rem;
+  white-space: pre-wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-block: 0.75rem;
+}
+
+.status-banner {
+  background: #fef3c7;
+  color: #78350f;
+  border: 2px solid #f59e0b;
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  font-weight: 700;
+  margin-block: 0.5rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar" aria-label="Estado do Turno">
+      <div class="hud-group">
+        <span class="hud-pill gold" id="hud-level">🎄 Turno 1/5</span>
+        <span class="hud-pill" id="hud-score">⭐ 0 / 220</span>
+        <span class="hud-pill" id="hud-timer">⏱️ 65s</span>
+        <span class="hud-pill" id="hud-held">🎒 Mãos livres</span>
+        <span class="hud-pill" id="hud-combo">👤 Raul</span>
+      </div>
+      <div class="hud-group">
+        <button type="button" id="btn-mute" aria-label="Alternar som">🔊 Som On</button>
+        <button type="button" id="btn-motion" aria-label="Pausar ou retomar neve e efeitos">❄️ Pausar Neve</button>
+        <button type="button" id="btn-help" aria-label="Ver instruções">📖 Ajuda</button>
+        <button type="button" id="btn-pause" aria-label="Pausar jogo">⏸️ Pausa</button>
+      </div>
+    </header>
+
+    <section class="tickets-bar" id="tickets-bar" aria-live="polite" aria-label="Tickets ativos"></section>
+
+    <main class="arena-wrap">
+      <canvas id="game-canvas" width="1024" height="640" aria-label="Mapa interativo do IT Helpdesk PortoBay"></canvas>
+    </main>
+
+    <footer class="controls-bar" aria-label="Controlos rápidos">
+      <div class="controls-hint">
+        ⌨️ Setas / WASD mover • Espaço agir • Shift Dash &nbsp;|&nbsp; 📱 Toca em qualquer estação para ir e agir!
+      </div>
+      <div class="action-buttons">
+        <button type="button" class="btn-primary" id="btn-action">🔧 Agir / Reiniciar!</button>
+        <button type="button" class="btn-gold" id="btn-dash">⚡ Dash</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Character Selection Modal (Native <dialog>) -->
+  <dialog id="menu-dialog" aria-labelledby="menu-title">
+    <div class="dialog-header">
+      <h1 class="dialog-title" id="menu-title">🎄 Já Reiniciou? — PortoBay IT Helpdesk</h1>
+    </div>
+    <p>Escolhe o teu herói do Helpdesk para o turno de Natal! Os outros 3 colegas ficam no Call Center a apoiar (e a mandar bocas!).</p>
+    <div class="hero-grid" id="hero-grid" role="group" aria-label="Escolher personagem"></div>
+    <div class="dialog-actions">
+      <button type="button" class="btn-primary" id="btn-start-campaign" autofocus>🚀 Começar Campanha de Natal!</button>
+    </div>
+  </dialog>
+
+  <!-- Generic Briefing / Pause / Victory Modal (Native <dialog>) -->
+  <dialog id="modal-dialog" aria-labelledby="modal-title">
+    <div class="dialog-header">
+      <h1 class="dialog-title" id="modal-title">Turno</h1>
+    </div>
+    <div id="modal-body"></div>
+    <div class="dialog-actions" id="modal-actions"></div>
+  </dialog>
+
+  <script>
+(() => {
+'use strict';
+// --- src/data/characters.js ---
+const CHARACTERS = [
+  {
+    id: 'raul',
+    name: 'Raul',
+    title: 'O Turbo Veterano',
+    origin: 'Veterano do Helpdesk',
+    tagline: 'Velocidade máxima, chaves de fendas na mão e 0 paciência para Macs!',
+    traitName: 'Turbo & Mestre de Hardware',
+    traitSummary: '+25% velocidade, +35% reparação de hardware, clientes confiam nele (-15% perda de paciência).',
+    stats: {
+      moveSpeed: 1.25,
+      remoteSpeed: 1.05,
+      hardwareSpeed: 1.35,
+      softwareSpeed: 1.0,
+      csiSpeed: 1.05,
+      coreSpeed: 1.1,
+      patienceBonus: 1.15,
+      scoreBonus: 1.05,
+      dashCooldown: 0.9,
+      zenShield: false,
+      comboWarmup: false,
+      ceoCalmBonus: 1.0
+    },
+    appearance: {
+      heightScale: 0.9,
+      widthScale: 1.08,
+      belly: true,
+      skin: '#f2c29b',
+      hairStyle: 'bald',
+      hairColor: '#5c4033',
+      shirtColor: '#c62828',
+      shirtAccent: '#ffffff',
+      shirtBadge: 'TOYOTA',
+      pantsColor: '#263238',
+      hat: 'santa-tilted',
+      accessory: 'toolbelt',
+      accentColor: '#e53935'
+    },
+    bubbles: {
+      idle: [
+        'Járeiniciast’isso?!',
+        'Toyota nunca dá erro destes!',
+        'Dá-me a chave Philips q’eu trat’já!',
+        'Bora’mbora q’isto não se arranja sozinho!'
+      ],
+      work: [
+        'Tira’mãos q’eu faço num instant’!',
+        'P’ra mim hardware é brincadeira!',
+        'Aperta aqui, reinicia ali... feito!'
+      ],
+      swear: [
+        '#@!%& quem inventou este cabo?!',
+        '$#%@! OUTRO APPLE?!',
+        '#@!&% atualizações no Natal!'
+      ],
+      success: [
+        'Tá’novo! Anda lá próximo!',
+        'Vês? Bastava saber mexer!',
+        'Funciona melhor q’um Corolla!'
+      ],
+      remoteSupport: [
+        'Não percebeste o q’eu disse? REINICIA!',
+        'Pega na chave estrela e dá-lhe!',
+        'Cuidado c’os gajos da CSI, já vou aí!'
+      ],
+      victory: 'Bora’mbora! Teams a bombar, agora Toyota e ceia de Natal!'
+    }
+  },
+  {
+    id: 'antonio',
+    name: 'António',
+    title: 'O Ninja do Grinch',
+    origin: 'Mestre do Ninja RMM',
+    tagline: 'Parece o Grinch nas festas, mas derrete-se e resolve tudo pelo Ninja!',
+    traitName: 'Ninja RMM & Coração Mole',
+    traitSummary: '+40% assistência remota, +25% negociação com CSI, ganha bónus de combo após o 1.º ticket!',
+    stats: {
+      moveSpeed: 1.05,
+      remoteSpeed: 1.4,
+      hardwareSpeed: 1.0,
+      softwareSpeed: 1.15,
+      csiSpeed: 1.25,
+      coreSpeed: 1.1,
+      patienceBonus: 1.0,
+      scoreBonus: 1.05,
+      dashCooldown: 1.0,
+      zenShield: false,
+      comboWarmup: true,
+      ceoCalmBonus: 1.05
+    },
+    appearance: {
+      heightScale: 1.16,
+      widthScale: 0.88,
+      belly: false,
+      skin: '#f0c09a',
+      hairStyle: 'short-dark',
+      hairColor: '#3b261d',
+      shirtColor: '#2e7d32',
+      shirtAccent: '#a5d6a7',
+      shirtBadge: 'NINJA',
+      pantsColor: '#1b262c',
+      hat: 'grinch-ninja',
+      accessory: 'soccer-scarf',
+      accentColor: '#43a047'
+    },
+    bubbles: {
+      idle: [
+        'Festa de Natal no escritório? Passo. 🍺',
+        'No Ninja resolvo isto em 3 segundos...',
+        'Sonho: cerveja, avião e bola no pé 🍺✈️⚽',
+        'Não quero confusões, só fechar tickets...'
+      ],
+      work: [
+        'Acesso remoto via Ninja... pimba!',
+        'Hmph! Deixa comigo antes q’estraguem.',
+        'CSI a bloquear portas outra vez?!'
+      ],
+      swear: [
+        '#@!% Firewall da CSI outra vez!',
+        'Quem pediu um Mac p’ro Natal?! $#@!',
+        'Hmph... #&@! tá bem, eu ajudo!'
+      ],
+      success: [
+        'Hmph! Pronto, já está. De nada! 🙂',
+        'Vá lá... até não custou nada!',
+        'Ninja RMM nunca falha. 🍺'
+      ],
+      remoteSupport: [
+        'Já corri um script no Ninja por ti!',
+        'Festa não vou, mas seguro-te as chamadas!',
+        'Se for da CSI, diz que fui eu!'
+      ],
+      victory: 'Pronto, admito... hoje até vou ao brinde de Natal! Se houver cerveja! 🍺'
+    }
+  },
+  {
+    id: 'micaela',
+    name: 'Micaela',
+    title: 'A Zen de Lisboa',
+    origin: 'Lisboa • Foco Olímpico',
+    tagline: 'Na sua bolha desportiva e tranquila, fecha tickets enquanto tudo arde à volta!',
+    traitName: 'Bolha Zen & Rainha da Secretária',
+    traitSummary: '+35% tickets de software e secretária, imune à 1.ª penalidade por fase, dash recarrega 25% mais rápido.',
+    stats: {
+      moveSpeed: 1.08,
+      remoteSpeed: 1.25,
+      hardwareSpeed: 0.95,
+      softwareSpeed: 1.35,
+      csiSpeed: 1.05,
+      coreSpeed: 1.05,
+      patienceBonus: 1.1,
+      scoreBonus: 1.05,
+      dashCooldown: 0.75,
+      zenShield: true,
+      comboWarmup: false,
+      ceoCalmBonus: 1.1
+    },
+    appearance: {
+      heightScale: 0.9,
+      widthScale: 0.86,
+      belly: false,
+      skin: '#f5caa7',
+      hairStyle: 'ponytail',
+      hairColor: '#5d3a24',
+      shirtColor: '#00838f',
+      shirtAccent: '#e0f7fa',
+      shirtBadge: 'ZEN',
+      pantsColor: '#263238',
+      hat: 'headset-bow',
+      accessory: 'sneakers',
+      accentColor: '#00acc1'
+    },
+    bubbles: {
+      idle: [
+        'Ah, estava a tocar o telefone? Já atendo! 🎧',
+        'Passou aqui uma rena ou era o Raul?',
+        'Em Lisboa isto era igual... calma total! ✨',
+        'Software na secretária é o meu habitat!'
+      ],
+      work: [
+        'Tudo sob controlo na minha bolha Zen...',
+        'Dois cliques no teclado e fica novo!',
+        'Respira fundo... atualizar... pronto!'
+      ],
+      swear: [
+        'Ui... um Mac? Espera, onde está o botão? 😅',
+        'Oh não, #!*@ outra password expirada!',
+        'Calma... não vou perder o meu Zen!'
+      ],
+      success: [
+        'Resolvido sem sequer suar! 🏃‍♀️✨',
+        'Vês? Com calma vai tudo ao sítio!',
+        'Mais um fechado! Nem dei pelo caos!'
+      ],
+      remoteSupport: [
+        'Espera, o que aconteceu? Já fechei 2 tickets!',
+        'Vai lá, eu fico na secretária tranquila! 🎧',
+        'Alguém viu a impressora? Ah, já arranjei!'
+      ],
+      victory: 'Espera, era o Boss Final? Foi tão tranquilo! Feliz Natal pessoal! 🎄✨'
+    }
+  },
+  {
+    id: 'jorge',
+    name: 'Jorge',
+    title: 'O Encantador do Algarve',
+    origin: 'Algarve • Soluções Sempre!',
+    tagline: 'Lábia de ouro, sorriso imbatível — convence qualquer um de que já está a voar!',
+    traitName: 'Lábia de Ouro & Sempre Há Solução',
+    traitSummary: '+40% paciência dos clientes/departamentos, +20% pontos bónus, super eficaz a acalmar o CEO!',
+    stats: {
+      moveSpeed: 1.02,
+      remoteSpeed: 1.1,
+      hardwareSpeed: 1.05,
+      softwareSpeed: 1.1,
+      csiSpeed: 1.18,
+      coreSpeed: 1.2,
+      patienceBonus: 1.4,
+      scoreBonus: 1.2,
+      dashCooldown: 0.95,
+      zenShield: false,
+      comboWarmup: false,
+      ceoCalmBonus: 1.35
+    },
+    appearance: {
+      heightScale: 0.92,
+      widthScale: 1.12,
+      belly: false,
+      skin: '#e8b384',
+      hairStyle: 'styled-short',
+      hairColor: '#2c1e16',
+      shirtColor: '#f57c00',
+      shirtAccent: '#fff3e0',
+      shirtBadge: 'SOL',
+      pantsColor: '#283593',
+      hat: 'sunglasses-santa',
+      accessory: 'charm-sparkle',
+      accentColor: '#fb8c00'
+    },
+    bubbles: {
+      idle: [
+        'Confia em mim, isto agora vai voar! 😎',
+        'No Algarve resolvíamos isto à beira-mar!',
+        'Há sempre solução, meu amigo!',
+        'Isso são os gajos da Microsoft, normal!'
+      ],
+      work: [
+        'Olha, até vai ficar melhor que novo!',
+        'Só um toque de mestre e fica 5 estrelas!',
+        'Vês este cabo? Edição especial PortoBay!'
+      ],
+      swear: [
+        'Eish, um Apple?! Nem eu vendo isto! #@$!',
+        'Os gajos da Microsoft hoje esmeraram-se! %#!',
+        'Calma chefe, é só um detalhe técnico!'
+      ],
+      success: [
+        'Eu não disse que havia sempre solução? 😎',
+        'Serviço VIP! Até merece bolo-rei!',
+        'Se eu vendo isto, arranjo qualquer coisa!'
+      ],
+      remoteSupport: [
+        'Não percebeste o que o Raul explicou? Eu traduzo!',
+        'Diz ao cliente que fui eu que garanti! 😎',
+        'Enquanto os outros passeiam, nós brilhamos!'
+      ],
+      victory: 'Eu disse que havia sempre solução, Sr. CEO! O Teams agora até faz café! 😎🎄'
+    }
+  }
+];
+function getCharacterById(id) {
+  return CHARACTERS.find((c) => c.id === id) || CHARACTERS[0];
+}
+
+// --- src/data/jokes.js ---
+const JOKES = {
+  general: [
+    'Já tentaste reiniciar?',
+    'Isso são os gajos da Microsoft, de certeza!',
+    'Helpdesk a carregar a Informática às costas desde sempre!',
+    'O resto da Informática foi "ver um switch" ao bar do hotel...',
+    'Se desligar e voltar a ligar não der... reinicia outra vez!',
+    'Natal na PortoBay: 90% magia, 10% cabos desligados da tomada.'
+  ],
+  raulTranslation: [
+    'Não percebeste o que o Raul explicou? Ele disse para reiniciar!',
+    'Tradução do Raul: "Tira o cabo, assopra e liga outra vez!"',
+    'O Raul já falou 40 palavras em 2 segundos — e tinha razão em todas!'
+  ],
+  donaGraca: [
+    'ALERTA VERMELHO: É a D. Graça na linha 2!! ...Espera, ela já se reformou! 😅',
+    'Ninguém quer atender a D. Graça... ah, espera! Reformou-se! Falso alarme festivo! 🎉',
+    'Chamada fantasma da D. Graça! Saudades da reforma dela! (+50 pts de alívio)'
+  ],
+  appleHate: [
+    'SOCORRO! É UM APPLE DO MARKETING! Onde está o dongle de 90€?! 🍎🔥',
+    'Helpdesk inteiro em uníssono: QUEM COMPROU ESTE MAC?! #@!%&',
+    'Sem porta USB normal... clássico Apple! Vai buscar o Adaptador Mágico!',
+    'Só o Marketing e os admins é que arranjam estes Macs para nos testar a fé!'
+  ],
+  csiBattle: [
+    'CSI: "Acesso admin? NEGADO! Firewall em modo fortaleza!" 🛡️',
+    'CSI bloqueou até o espírito de Natal na porta 443!',
+    'Precisas de 3 formulários para a CSI te deixar fazer ping!'
+  ],
+  coreBattle: [
+    'CORE: "Isto não é Host PMS, é claramente do teclado! Devolvido ao Helpdesk!"',
+    'CORE a tentar passar mais uma tarefa do PMS para o Helpdesk... clássico!',
+    'Leva os Logs do Host PMS ou a CORE devolve-te o ticket na hora!'
+  ],
+  departments: {
+    reception: [
+      'Receção: "A impressora de cartões parou e temos 20 hóspedes de Natal!"',
+      'Receção: "O check-in bloqueou! Já tentei carregar muito forte no rato!"'
+    ],
+    marketing: [
+      'Marketing: "O meu MacBook não liga ao projetor! Preciso dum dongle!"',
+      'Marketing: "O Photoshop crashou a 2 minutos do postal de Natal!"'
+    ],
+    hr: [
+      'RH: "Esqueci-me da password... pela 4.ª vez esta semana!"',
+      'RH: "O mapa de férias de Natal bloqueou o PC inteiro!"'
+    ],
+    finance: [
+      'Financeiro: "O Excel com 400.000 linhas congelou antes do fecho!"',
+      'Financeiro: "A folha de contas deu #REF! e o Pai Natal não perdoa!"'
+    ]
+  },
+  bossTeams: {
+    intro: 'Gabinete do CEO! A videoconferência de Natal com todos os hotéis começa já — e o Teams decidiu tirar férias!',
+    audio: 'CEO: "Estão a ouvir-me? Não me ouvem!" — O Teams mudou o som para o monitor HDMI!',
+    camera: 'CEO: "Porque é que estou com nariz de rena?!" — Filtro da câmara bloqueado!',
+    update: 'Microsoft Teams: "A instalar atualização... 99% (há 14 minutos)" — Liga o cabo Ethernet direto!',
+    reboot: 'Erro Microsoft 0xNATAL! Só há uma frase lendária que salva o dia: "Já tentou reiniciar?"',
+    support: [
+      'Colegas no auricular: "Força! Tu consegues! Isso são os gajos da Microsoft!"',
+      'Colegas no auricular: "Mantém a calma ao lado do CEO, respira fundo!"',
+      'Colegas no auricular: "Mostra quem manda na Informática da PortoBay!"'
+    ],
+    victory: 'CEO: "Impecável! O Teams nunca esteve tão bom! Feliz Natal à melhor equipa de Helpdesk da PortoBay!" 🎄🏆'
+  }
+};
+function pickRandom(list, rng = Math.random) {
+  if (!Array.isArray(list) || list.length === 0) return '';
+  const idx = Math.floor(rng() * list.length);
+  return list[Math.max(0, Math.min(list.length - 1, idx))];
+}
+
+// --- src/data/levels.js ---
+const LEVELS = [
+  {
+    id: 1,
+    name: 'Turno 1: Manhã no Call Center',
+    subtitle: 'Chamadas remotas, "Já reiniciou?" e um susto nostálgico...',
+    duration: 65,
+    targetScore: 220,
+    starThresholds: [220, 360, 500],
+    maxActiveTickets: 3,
+    spawnInterval: 6.2,
+    allowedTypes: ['remote_reboot', 'remote_ninja', 'dona_graca'],
+    unlockedZones: ['helpdesk'],
+    isBoss: false,
+    briefing: 'Começa calmo! Atende os telefones no Call Center e resolve problemas à distância no PC Remoto. Cuidado com a linha da D. Graça!'
+  },
+  {
+    id: 2,
+    name: 'Turno 2: Balcão & Bancada em Fogo',
+    subtitle: 'Hardware, software na bancada e o temido MacBook!',
+    duration: 80,
+    targetScore: 360,
+    starThresholds: [360, 540, 740],
+    maxActiveTickets: 4,
+    spawnInterval: 5.8,
+    allowedTypes: ['remote_reboot', 'remote_ninja', 'desk_hardware', 'desk_software', 'desk_apple'],
+    unlockedZones: ['helpdesk'],
+    isBoss: false,
+    briefing: 'Os colegas começaram a aparecer ao balcão! Pega na Caixa de Ferramentas (Hardware), Pen USB (Software) ou no lendário Dongle (para os temidos Apple) e repara na Bancada!'
+  },
+  {
+    id: 3,
+    name: 'Turno 3: Guerra Interna de IT',
+    subtitle: 'Escalações para a CSI (Firewalls!) e CORE (Host PMS!)',
+    duration: 90,
+    targetScore: 460,
+    starThresholds: [460, 680, 920],
+    maxActiveTickets: 4,
+    spawnInterval: 5.4,
+    allowedTypes: ['remote_ninja', 'desk_hardware', 'desk_apple', 'escalate_csi', 'escalate_core', 'dona_graca'],
+    unlockedZones: ['helpdesk', 'it_wings'],
+    isBoss: false,
+    briefing: 'Chegaram tickets pesados! Para a CSI abrir a Firewall leva o Pedido Admin. Para a CORE aceitar o Host PMS leva os Logs de Prova (senão devolvem ao Helpdesk!).'
+  },
+  {
+    id: 4,
+    name: 'Turno 4: Maratona pelo Hotel PortoBay',
+    subtitle: 'Assistências presenciais em Receção, Marketing, RH e Financeiro!',
+    duration: 100,
+    targetScore: 560,
+    starThresholds: [560, 820, 1100],
+    maxActiveTickets: 5,
+    spawnInterval: 5.0,
+    allowedTypes: [
+      'remote_reboot',
+      'desk_software',
+      'escalate_csi',
+      'escalate_core',
+      'dept_reception',
+      'dept_marketing',
+      'dept_hr',
+      'dept_finance'
+    ],
+    unlockedZones: ['helpdesk', 'it_wings', 'hotel'],
+    isBoss: false,
+    briefing: 'O corredor do hotel abriu! Pega na ferramenta certa (Ferramentas, USB ou Dongle Apple para o Marketing) e corre até Receção, Marketing, RH e Financeiro!'
+  },
+  {
+    id: 5,
+    name: 'BOSS FINAL: Gabinete do CEO',
+    subtitle: 'Fazer o Microsoft Teams funcionar antes da reunião de Natal!',
+    duration: 110,
+    targetScore: 500,
+    starThresholds: [500, 750, 1000],
+    maxActiveTickets: 0,
+    spawnInterval: 99,
+    allowedTypes: [],
+    unlockedZones: ['ceo_office'],
+    isBoss: true,
+    briefing: 'O momento da verdade! Entra no Gabinete do CEO e doma os 4 bugs clássicos do Microsoft Teams mantendo a compostura. No fim tudo corre bem!'
+  }
+];
+function getLevelById(id) {
+  return LEVELS.find((l) => l.id === id) || LEVELS[0];
+}
+
+// --- src/game/map.js ---
+const GRID_COLS = 16;
+const GRID_ROWS = 10;
+const TILE_SIZE = 64;
+const MAIN_STATIONS = [
+  // Helpdesk Office (unlocked in Phase 1+)
+  { id: 'coffee', kind: 'coffee', label: 'Café Natal', x: 1, y: 5, zone: 'helpdesk', icon: '☕' },
+  { id: 'phone', kind: 'phone', label: 'Telefones', x: 2, y: 6, zone: 'helpdesk', icon: '📞' },
+  { id: 'remote_pc', kind: 'remote_pc', label: 'PC Ninja RMM', x: 4, y: 6, zone: 'helpdesk', icon: '🖥️' },
+  { id: 'walkin_desk', kind: 'walkin_desk', label: 'Balcão IT', x: 5, y: 8, zone: 'helpdesk', icon: '🛎️' },
+  { id: 'repair_bench', kind: 'repair_bench', label: 'Bancada', x: 7, y: 6, zone: 'helpdesk', icon: '🔧' },
+  { id: 'pickup_tools', kind: 'pickup', item: 'tools', label: 'Ferramentas', x: 6, y: 4, zone: 'helpdesk', icon: '🧰' },
+  { id: 'pickup_usb', kind: 'pickup', item: 'usb', label: 'Pen USB', x: 7, y: 4, zone: 'helpdesk', icon: '💾' },
+  { id: 'pickup_dongle', kind: 'pickup', item: 'dongle', label: 'Dongle Apple', x: 8, y: 4, zone: 'helpdesk', icon: '🔌' },
+  { id: 'pickup_admin_form', kind: 'pickup', item: 'admin_form', label: 'Pedido Admin', x: 7, y: 8, zone: 'it_wings', icon: '📋' },
+  { id: 'pickup_pms_logs', kind: 'pickup', item: 'pms_logs', label: 'Logs PMS', x: 8, y: 8, zone: 'it_wings', icon: '📊' },
+
+  // CSI & CORE Wings (unlocked in Phase 3+)
+  { id: 'station_csi', kind: 'csi', label: 'CSI Segurança', x: 13, y: 5, zone: 'it_wings', icon: '🛡️' },
+  { id: 'station_core', kind: 'core', label: 'CORE Host PMS', x: 13, y: 8, zone: 'it_wings', icon: '🏨' },
+
+  // Hotel Departments (unlocked in Phase 4+)
+  { id: 'dept_reception', kind: 'dept', dept: 'reception', label: 'Receção', x: 2, y: 1, zone: 'hotel', icon: '🛎️' },
+  { id: 'dept_marketing', kind: 'dept', dept: 'marketing', label: 'Marketing (Mac!)', x: 6, y: 1, zone: 'hotel', icon: '🍎' },
+  { id: 'dept_hr', kind: 'dept', dept: 'hr', label: 'Rec. Humanos', x: 10, y: 1, zone: 'hotel', icon: '👥' },
+  { id: 'dept_finance', kind: 'dept', dept: 'finance', label: 'Financeiro', x: 13, y: 1, zone: 'hotel', icon: '💶' }
+];
+const BOSS_STATIONS = [
+  { id: 'boss_audio', kind: 'boss_audio', label: 'Áudio / Som', x: 4, y: 4, zone: 'ceo_office', icon: '🎧' },
+  { id: 'boss_camera', kind: 'boss_camera', label: 'Câmara / Filtro', x: 12, y: 4, zone: 'ceo_office', icon: '📷' },
+  { id: 'boss_network', kind: 'boss_network', label: 'Cabo Ethernet', x: 4, y: 7, zone: 'ceo_office', icon: '🌐' },
+  { id: 'boss_laptop', kind: 'boss_laptop', label: 'Teams do CEO', x: 8, y: 5, zone: 'ceo_office', icon: '💻' },
+  { id: 'boss_coffee', kind: 'boss_coffee', label: 'Café Coragem', x: 12, y: 7, zone: 'ceo_office', icon: '☕' }
+];
+const CALL_CENTER_SEATS = [
+  { x: 1.5, y: 8.2 },
+  { x: 2.7, y: 8.2 },
+  { x: 3.9, y: 8.2 }
+];
+function createMapGrid(unlockedZones = ['helpdesk']) {
+  const isBoss = unlockedZones.includes('ceo_office');
+  const grid = Array.from({ length: GRID_ROWS }, () => Array(GRID_COLS).fill('.'));
+
+  // Outer perimeter walls
+  for (let x = 0; x < GRID_COLS; x++) {
+    grid[0][x] = '#';
+    grid[GRID_ROWS - 1][x] = '#';
+  }
+  for (let y = 0; y < GRID_ROWS; y++) {
+    grid[y][0] = '#';
+    grid[y][GRID_COLS - 1] = '#';
+  }
+
+  if (isBoss) {
+    // CEO executive desk & giant Christmas tree decoration obstacles
+    grid[2][7] = '#';
+    grid[2][8] = '#';
+    grid[2][9] = '#';
+    grid[3][7] = '#';
+    grid[3][8] = '#';
+    grid[3][9] = '#';
+    grid[1][13] = '#';
+    grid[1][14] = '#';
+    grid[2][14] = '#';
+
+    for (const s of BOSS_STATIONS) {
+      grid[s.y][s.x] = 'S';
+    }
+    return {
+      cols: GRID_COLS,
+      rows: GRID_ROWS,
+      grid,
+      stations: BOSS_STATIONS.map((s) => ({ ...s, locked: false })),
+      spawn: { x: 8, y: 7.5 },
+      isBoss: true
+    };
+  }
+
+  // Horizontal divider between Hotel Corridor (y 1..2) and IT Floor (y 4..8) at y = 3
+  for (let x = 1; x < GRID_COLS - 1; x++) {
+    grid[3][x] = '#';
+  }
+  // Open doorway to Hotel Corridor at x = 4 and x = 11 when 'hotel' zone is unlocked
+  if (unlockedZones.includes('hotel')) {
+    grid[3][4] = '.';
+    grid[3][11] = '.';
+  }
+
+  // Vertical divider between Helpdesk (x 1..9) and CSI/CORE Wings (x 11..14) at x = 10
+  for (let y = 4; y < GRID_ROWS - 1; y++) {
+    grid[y][10] = '#';
+  }
+  // Open doorway to CSI/CORE at y = 6 when 'it_wings' is unlocked
+  if (unlockedZones.includes('it_wings')) {
+    grid[6][10] = '.';
+  }
+
+  // Call center colleague desk row at bottom-left (x 1..4, y 8)
+  for (let x = 1; x <= 4; x++) {
+    grid[8][x] = '#';
+  }
+
+  // Place stations
+  const stations = MAIN_STATIONS.map((s) => {
+    const locked = !unlockedZones.includes(s.zone);
+    grid[s.y][s.x] = 'S';
+    return { ...s, locked };
+  });
+
+  return {
+    cols: GRID_COLS,
+    rows: GRID_ROWS,
+    grid,
+    stations,
+    spawn: { x: 5, y: 6 },
+    isBoss: false
+  };
+}
+function isWalkable(mapData, gx, gy) {
+  if (gx < 0 || gy < 0 || gx >= mapData.cols || gy >= mapData.rows) return false;
+  return mapData.grid[gy][gx] === '.';
+}
+function canMoveToPosition(mapData, px, py, radius = 0.28) {
+  const checks = [
+    [px - radius, py - radius],
+    [px + radius, py - radius],
+    [px - radius, py + radius],
+    [px + radius, py + radius]
+  ];
+  for (const [cx, cy] of checks) {
+    const gx = Math.floor(cx);
+    const gy = Math.floor(cy);
+    if (!isWalkable(mapData, gx, gy)) return false;
+  }
+  return true;
+}
+function findStationAt(mapData, gx, gy) {
+  return mapData.stations.find((s) => s.x === gx && s.y === gy) || null;
+}
+function getNearestInteractableStation(mapData, px, py, maxDist = 1.55) {
+  let best = null;
+  let bestDist = maxDist;
+  for (const station of mapData.stations) {
+    if (station.locked) continue;
+    const dx = station.x + 0.5 - px;
+    const dy = station.y + 0.5 - py;
+    const dist = Math.hypot(dx, dy);
+    if (dist <= bestDist) {
+      bestDist = dist;
+      best = station;
+    }
+  }
+  return best;
+}
+
+/**
+ * BFS pathfinding on the tile grid.
+ * If target is a station or blocked tile, finds the closest reachable walkable neighbor.
+ */
+function findPath(mapData, startX, startY, targetX, targetY) {
+  const sx = Math.floor(startX);
+  const sy = Math.floor(startY);
+  const tx = Math.max(0, Math.min(mapData.cols - 1, Math.floor(targetX)));
+  const ty = Math.max(0, Math.min(mapData.rows - 1, Math.floor(targetY)));
+
+  if (!isWalkable(mapData, sx, sy)) return [];
+
+  const goalCandidates = [];
+  if (isWalkable(mapData, tx, ty)) {
+    goalCandidates.push([tx, ty]);
+  } else {
+    const dirs = [
+      [0, 1],
+      [0, -1],
+      [1, 0],
+      [-1, 0]
+    ];
+    for (const [dx, dy] of dirs) {
+      const nx = tx + dx;
+      const ny = ty + dy;
+      if (isWalkable(mapData, nx, ny)) {
+        goalCandidates.push([nx, ny]);
+      }
+    }
+  }
+
+  if (goalCandidates.length === 0) return [];
+
+  const goalSet = new Set(goalCandidates.map(([x, y]) => `${x},${y}`));
+  const startKey = `${sx},${sy}`;
+  if (goalSet.has(startKey)) {
+    return [{ x: sx + 0.5, y: sy + 0.5 }];
+  }
+
+  const queue = [[sx, sy]];
+  const visited = new Set([startKey]);
+  const parent = new Map();
+  const dirs = [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1]
+  ];
+
+  let foundKey = null;
+  while (queue.length > 0) {
+    const [cx, cy] = queue.shift();
+    for (const [dx, dy] of dirs) {
+      const nx = cx + dx;
+      const ny = cy + dy;
+      const key = `${nx},${ny}`;
+      if (visited.has(key) || !isWalkable(mapData, nx, ny)) continue;
+      visited.add(key);
+      parent.set(key, `${cx},${cy}`);
+      if (goalSet.has(key)) {
+        foundKey = key;
+        break;
+      }
+      queue.push([nx, ny]);
+    }
+    if (foundKey) break;
+  }
+
+  if (!foundKey) return [];
+
+  const path = [];
+  let cur = foundKey;
+  while (cur && cur !== startKey) {
+    const [x, y] = cur.split(',').map(Number);
+    path.push({ x: x + 0.5, y: y + 0.5 });
+    cur = parent.get(cur);
+  }
+  path.reverse();
+  return path;
+}
+
+// --- src/game/tickets.js ---
+const ITEM_LABELS = {
+  tools: { name: 'Caixa de Ferramentas', icon: '🧰' },
+  usb: { name: 'Pen USB Restauro', icon: '💾' },
+  dongle: { name: 'Dongle Apple Mágico', icon: '🔌' },
+  admin_form: { name: 'Pedido Acesso Admin', icon: '📋' },
+  pms_logs: { name: 'Logs Host PMS', icon: '📊' },
+  broken_hw: { name: 'Portátil Avariado', icon: '💻' },
+  broken_sw: { name: 'PC com Erro Windows', icon: '🪟' },
+  broken_apple: { name: 'MacBook do Marketing', icon: '🍎' },
+  fixed_device: { name: 'Equipamento Reparado', icon: '✅' }
+};
+const TICKET_TEMPLATES = {
+  remote_reboot: {
+    type: 'remote_reboot',
+    title: 'Chamada: "Não liga!"',
+    shortLabel: 'Já Reiniciou?',
+    category: 'remote',
+    icon: '📞',
+    basePatience: 28,
+    basePoints: 90,
+    steps: [
+      { station: 'phone', action: 'Atender chamada', duration: 1.4, requiredItem: null },
+      { station: 'remote_pc', action: 'Aplicar "Já reiniciou?"', duration: 1.8, requiredItem: null }
+    ]
+  },
+  remote_ninja: {
+    type: 'remote_ninja',
+    title: 'Remoto: VPN / Email',
+    shortLabel: 'Ninja RMM',
+    category: 'remote',
+    icon: '🖥️',
+    basePatience: 30,
+    basePoints: 105,
+    steps: [
+      { station: 'phone', action: 'Ouvir cliente', duration: 1.2, requiredItem: null },
+      { station: 'remote_pc', action: 'Resolver no Ninja RMM', duration: 2.4, requiredItem: null }
+    ]
+  },
+  dona_graca: {
+    type: 'dona_graca',
+    title: 'Linha 2: D. GRAÇA?!',
+    shortLabel: 'Falso Alarme!',
+    category: 'special_graca',
+    icon: '👵',
+    basePatience: 20,
+    basePoints: 75,
+    steps: [
+      { station: 'phone', action: 'Atender (ela já se reformou!)', duration: 1.0, requiredItem: null }
+    ]
+  },
+  desk_hardware: {
+    type: 'desk_hardware',
+    title: 'Balcão: Hardware Avariado',
+    shortLabel: 'Hardware',
+    category: 'hardware',
+    icon: '🧰',
+    basePatience: 38,
+    basePoints: 140,
+    steps: [
+      { station: 'walkin_desk', action: 'Recolher portátil', duration: 0.8, requiredItem: null, giveItem: 'broken_hw' },
+      { station: 'repair_bench', action: 'Reparar (precisa Ferramentas)', duration: 2.3, requiredItem: 'tools', consumeItem: true, giveItem: 'fixed_device' },
+      { station: 'walkin_desk', action: 'Devolver ao colega', duration: 0.7, requiredItem: 'fixed_device', consumeItem: true }
+    ]
+  },
+  desk_software: {
+    type: 'desk_software',
+    title: 'Balcão: Erro Microsoft',
+    shortLabel: 'Software',
+    category: 'software',
+    icon: '💾',
+    basePatience: 38,
+    basePoints: 135,
+    steps: [
+      { station: 'walkin_desk', action: 'Recolher PC com erro', duration: 0.8, requiredItem: null, giveItem: 'broken_sw' },
+      { station: 'repair_bench', action: 'Restaurar com Pen USB', duration: 2.2, requiredItem: 'usb', consumeItem: true, giveItem: 'fixed_device' },
+      { station: 'walkin_desk', action: 'Devolver PC pronto', duration: 0.7, requiredItem: 'fixed_device', consumeItem: true }
+    ]
+  },
+  desk_apple: {
+    type: 'desk_apple',
+    title: 'ALERTA: MacBook Apple!',
+    shortLabel: 'MAC/APPLE!',
+    category: 'apple',
+    icon: '🍎',
+    basePatience: 36,
+    basePoints: 180,
+    steps: [
+      { station: 'walkin_desk', action: 'Recolher MacBook (eca!)', duration: 0.9, requiredItem: null, giveItem: 'broken_apple' },
+      { station: 'repair_bench', action: 'Ligar Dongle Apple Mágico', duration: 2.6, requiredItem: 'dongle', consumeItem: true, giveItem: 'fixed_device' },
+      { station: 'walkin_desk', action: 'Devolver Mac (ufa!)', duration: 0.7, requiredItem: 'fixed_device', consumeItem: true }
+    ]
+  },
+  escalate_csi: {
+    type: 'escalate_csi',
+    title: 'Escalar CSI: Firewall!',
+    shortLabel: 'CSI Admin',
+    category: 'csi',
+    icon: '🛡️',
+    basePatience: 40,
+    basePoints: 170,
+    steps: [
+      { station: 'station_csi', action: 'Entregar Pedido Admin à CSI', duration: 2.5, requiredItem: 'admin_form', consumeItem: true }
+    ]
+  },
+  escalate_core: {
+    type: 'escalate_core',
+    title: 'Escalar CORE: Host PMS',
+    shortLabel: 'CORE PMS',
+    category: 'core',
+    icon: '🏨',
+    basePatience: 40,
+    basePoints: 170,
+    steps: [
+      { station: 'station_core', action: 'Provar com Logs PMS à CORE', duration: 2.5, requiredItem: 'pms_logs', consumeItem: true }
+    ]
+  },
+  dept_reception: {
+    type: 'dept_reception',
+    title: 'Receção: Impressora Cartões',
+    shortLabel: 'Receção',
+    category: 'hardware',
+    icon: '🛎️',
+    basePatience: 44,
+    basePoints: 190,
+    steps: [
+      { station: 'dept_reception', action: 'Desencravar com Ferramentas', duration: 2.3, requiredItem: 'tools', consumeItem: true }
+    ]
+  },
+  dept_marketing: {
+    type: 'dept_marketing',
+    title: 'Marketing: Mac sem Dongle!',
+    shortLabel: 'Marketing 🍎',
+    category: 'apple',
+    icon: '🍎',
+    basePatience: 44,
+    basePoints: 220,
+    steps: [
+      { station: 'dept_marketing', action: 'Salvar Mac com Dongle Apple', duration: 2.6, requiredItem: 'dongle', consumeItem: true }
+    ]
+  },
+  dept_hr: {
+    type: 'dept_hr',
+    title: 'RH: Password Expirada!',
+    shortLabel: 'Rec. Humanos',
+    category: 'software',
+    icon: '👥',
+    basePatience: 44,
+    basePoints: 185,
+    steps: [
+      { station: 'dept_hr', action: 'Repor acesso com Pen USB', duration: 2.1, requiredItem: 'usb', consumeItem: true }
+    ]
+  },
+  dept_finance: {
+    type: 'dept_finance',
+    title: 'Financeiro: Excel Congelado',
+    shortLabel: 'Financeiro',
+    category: 'software',
+    icon: '💶',
+    basePatience: 44,
+    basePoints: 195,
+    steps: [
+      { station: 'dept_finance', action: 'Recuperar Excel com Pen USB', duration: 2.3, requiredItem: 'usb', consumeItem: true }
+    ]
+  }
+};
+
+let ticketCounter = 1;
+function resetTicketCounter() {
+  ticketCounter = 1;
+}
+function createTicket(type, characterStats = {}) {
+  const tpl = TICKET_TEMPLATES[type];
+  if (!tpl) {
+    throw new Error(`Unknown ticket type: ${type}`);
+  }
+  const patienceMult = characterStats.patienceBonus || 1.0;
+  const maxPatience = Math.round(tpl.basePatience * patienceMult);
+
+  return {
+    id: ticketCounter++,
+    type: tpl.type,
+    title: tpl.title,
+    shortLabel: tpl.shortLabel,
+    category: tpl.category,
+    icon: tpl.icon,
+    basePoints: tpl.basePoints,
+    steps: tpl.steps.map((s) => ({ ...s })),
+    stepIndex: 0,
+    progress: 0,
+    patience: maxPatience,
+    maxPatience,
+    status: 'active',
+    bouncedOnce: false
+  };
+}
+function getCurrentStep(ticket) {
+  if (!ticket || ticket.status !== 'active') return null;
+  return ticket.steps[ticket.stepIndex] || null;
+}
+function getWorkSpeedMultiplier(ticketCategory, stats = {}) {
+  switch (ticketCategory) {
+    case 'remote':
+    case 'special_graca':
+      return stats.remoteSpeed || 1.0;
+    case 'hardware':
+      return stats.hardwareSpeed || 1.0;
+    case 'software':
+      return stats.softwareSpeed || 1.0;
+    case 'apple':
+      return ((stats.hardwareSpeed || 1.0) + (stats.softwareSpeed || 1.0)) * 0.5;
+    case 'csi':
+      return stats.csiSpeed || 1.0;
+    case 'core':
+      return stats.coreSpeed || 1.0;
+    default:
+      return 1.0;
+  }
+}
+function getNeededPickupStationForStep(step) {
+  if (!step || !step.requiredItem) return null;
+  const map = {
+    tools: 'pickup_tools',
+    usb: 'pickup_usb',
+    dongle: 'pickup_dongle',
+    admin_form: 'pickup_admin_form',
+    pms_logs: 'pickup_pms_logs'
+  };
+  return map[step.requiredItem] || null;
+}
+function canWorkOnTicketStep(ticket, stationId, heldItem) {
+  const step = getCurrentStep(ticket);
+  if (!step) return { ok: false, reason: 'inactive' };
+  if (step.station !== stationId) return { ok: false, reason: 'wrong_station' };
+  if (step.requiredItem && heldItem !== step.requiredItem) {
+    return { ok: false, reason: 'missing_item', requiredItem: step.requiredItem };
+  }
+  return { ok: true, step };
+}
+function advanceTicketWork(ticket, dt, characterStats = {}, speedBoost = 1.0) {
+  const step = getCurrentStep(ticket);
+  if (!step) return { stepCompleted: false, ticketCompleted: false };
+
+  const mult = getWorkSpeedMultiplier(ticket.category, characterStats) * speedBoost;
+  ticket.progress += dt * mult;
+
+  if (ticket.progress >= step.duration) {
+    ticket.progress = 0;
+    ticket.stepIndex += 1;
+    const ticketCompleted = ticket.stepIndex >= ticket.steps.length;
+    if (ticketCompleted) {
+      ticket.status = 'completed';
+    }
+    return {
+      stepCompleted: true,
+      ticketCompleted,
+      completedStep: step
+    };
+  }
+
+  return { stepCompleted: false, ticketCompleted: false };
+}
+function calculateTicketScore(ticket, combo = 1, characterStats = {}) {
+  const patienceRatio = Math.max(0, ticket.patience / ticket.maxPatience);
+  const speedBonus = Math.round(patienceRatio * 40);
+  const comboMult = 1 + Math.min(combo - 1, 5) * 0.15;
+  const warmBonus = characterStats.comboWarmup && combo >= 2 ? 1.15 : 1.0;
+  const charBonus = characterStats.scoreBonus || 1.0;
+  return Math.round((ticket.basePoints + speedBonus) * comboMult * warmBonus * charBonus);
+}
+function tickTicketsPatience(tickets, dt) {
+  const expired = [];
+  for (const t of tickets) {
+    if (t.status !== 'active') continue;
+    t.patience = Math.max(0, t.patience - dt);
+    if (t.patience <= 0) {
+      t.status = 'expired';
+      expired.push(t);
+    }
+  }
+  return expired;
+}
+
+// --- src/game/boss.js ---
+const BOSS_PHASES = [
+  {
+    id: 'audio',
+    title: 'Bug 1/4: "Estão a ouvir-me?!"',
+    description: 'O Teams mandou o som para o monitor HDMI! Vai à Consola de Áudio.',
+    targetStation: 'boss_audio',
+    duration: 2.6,
+    stabilityGain: 25,
+    joke: JOKES.bossTeams.audio,
+    ceoLine: '"Alô? Alô?! Estão em mute ou estou eu?!"'
+  },
+  {
+    id: 'camera',
+    title: 'Bug 2/4: Filtro de Rena Preso!',
+    description: 'A câmara congelou com nariz de rena! Reinicia o driver na Câmara.',
+    targetStation: 'boss_camera',
+    duration: 2.8,
+    stabilityGain: 25,
+    joke: JOKES.bossTeams.camera,
+    ceoLine: '"Porque é que tenho orelhas de rena na reunião?!"'
+  },
+  {
+    id: 'update',
+    title: 'Bug 3/4: Atualização nos 99%!',
+    description: 'O Wi-Fi desistiu! Vai ao Router ligar o Cabo Ethernet direto.',
+    targetStation: 'boss_network',
+    duration: 3.0,
+    stabilityGain: 25,
+    joke: JOKES.bossTeams.update,
+    ceoLine: '"Está nos 99% há 10 minutos... isto são os gajos da Microsoft!"'
+  },
+  {
+    id: 'reboot',
+    title: 'Bug 4/4: Erro 0xNATAL — Jogada Final!',
+    description: 'Vai ao Portátil do CEO e aplica a lendária técnica: "Já reiniciou?"!',
+    targetStation: 'boss_laptop',
+    duration: 3.2,
+    stabilityGain: 25,
+    joke: JOKES.bossTeams.reboot,
+    ceoLine: '"E agora erro 0xNATAL?! O que fazemos?!"'
+  }
+];
+function createBossState(characterStats = {}) {
+  return {
+    active: true,
+    phaseIndex: 0,
+    stability: 0,
+    maxStability: 100,
+    composure: 100,
+    maxComposure: 100,
+    workProgress: 0,
+    status: 'fighting', // fighting | won | lost
+    composureDrainRate: 1.55 / (characterStats.ceoCalmBonus || 1.0),
+    ceoMood: 'nervous', // nervous | sweating | relieved | happy
+    lastCeoBubble: JOKES.bossTeams.intro,
+    phasesCompleted: []
+  };
+}
+function getCurrentBossPhase(boss) {
+  if (!boss || boss.status !== 'fighting') return null;
+  return BOSS_PHASES[boss.phaseIndex] || null;
+}
+function updateBossTick(boss, dt) {
+  if (!boss || boss.status !== 'fighting') return { lost: false };
+
+  boss.composure = Math.max(0, boss.composure - boss.composureDrainRate * dt);
+  if (boss.composure <= 35) {
+    boss.ceoMood = 'sweating';
+  } else if (boss.stability >= 50) {
+    boss.ceoMood = 'relieved';
+  } else {
+    boss.ceoMood = 'nervous';
+  }
+
+  if (boss.composure <= 0) {
+    boss.status = 'lost';
+    return { lost: true };
+  }
+  return { lost: false };
+}
+function drinkBossCoffee(boss) {
+  if (!boss || boss.status !== 'fighting') return false;
+  boss.composure = Math.min(boss.maxComposure, boss.composure + 30);
+  boss.ceoMood = 'relieved';
+  return true;
+}
+function workOnBossStation(boss, stationId, dt, characterStats = {}) {
+  const phase = getCurrentBossPhase(boss);
+  if (!phase) return { ok: false, phaseCompleted: false, won: false };
+
+  if (stationId === 'boss_coffee') {
+    drinkBossCoffee(boss);
+    return { ok: true, coffeeUsed: true, phaseCompleted: false, won: false };
+  }
+
+  if (phase.targetStation !== stationId) {
+    return { ok: false, wrongStation: true, expectedStation: phase.targetStation };
+  }
+
+  const speed =
+    ((characterStats.remoteSpeed || 1.0) +
+      (characterStats.softwareSpeed || 1.0) +
+      (characterStats.ceoCalmBonus || 1.0)) /
+    3;
+
+  boss.workProgress += dt * speed;
+  // Slightly steady composure while actively fixing!
+  boss.composure = Math.min(boss.maxComposure, boss.composure + dt * 1.1);
+
+  if (boss.workProgress >= phase.duration) {
+    boss.workProgress = 0;
+    boss.stability = Math.min(boss.maxStability, boss.stability + phase.stabilityGain);
+    boss.composure = Math.min(boss.maxComposure, boss.composure + 15);
+    boss.phasesCompleted.push(phase.id);
+    boss.phaseIndex += 1;
+
+    if (boss.phaseIndex >= BOSS_PHASES.length || boss.stability >= boss.maxStability) {
+      boss.stability = boss.maxStability;
+      boss.status = 'won';
+      boss.ceoMood = 'happy';
+      boss.lastCeoBubble = JOKES.bossTeams.victory;
+      return { ok: true, phaseCompleted: true, completedPhase: phase, won: true };
+    }
+
+    const next = BOSS_PHASES[boss.phaseIndex];
+    boss.lastCeoBubble = next.ceoLine;
+    return { ok: true, phaseCompleted: true, completedPhase: phase, nextPhase: next, won: false };
+  }
+
+  return { ok: true, phaseCompleted: false, won: false };
+}
+
+// --- src/game/engine.js ---
+class GameEngine {
+  constructor({ rng = Math.random, onEvent = null } = {}) {
+    this.rng = rng;
+    this.onEvent = onEvent;
+    this.character = getCharacterById('raul');
+    this.remoteColleagues = [];
+    this.levelIndex = 0;
+    this.level = LEVELS[0];
+    this.map = createMapGrid(this.level.unlockedZones);
+    this.state = 'menu'; // menu | briefing | playing | paused | level_complete | level_failed | victory
+
+    this.player = this._createPlayer(this.map.spawn);
+    this.tickets = [];
+    this.boss = null;
+    this.bubbles = [];
+    this.particles = [];
+    this.eventsLog = [];
+
+    this.score = 0;
+    this.totalScore = 0;
+    this.combo = 0;
+    this.maxCombo = 0;
+    this.timeLeft = this.level.duration;
+    this.spawnTimer = 1.2;
+    this.colleagueChatterTimer = 4.5;
+    this.zenShieldAvailable = false;
+    this.levelStars = {};
+    this.stats = {
+      ticketsSolved: 0,
+      ticketsExpired: 0,
+      applesSurvived: 0,
+      donaGracaAlarms: 0,
+      csiWins: 0,
+      coreWins: 0
+    };
+  }
+
+  _createPlayer(spawn) {
+    return {
+      x: spawn.x + 0.5,
+      y: spawn.y + 0.5,
+      vx: 0,
+      vy: 0,
+      facing: 'down',
+      heldItem: null,
+      dashTimer: 0,
+      dashCooldownTimer: 0,
+      coffeeBoostTimer: 0,
+      activeWork: null, // { stationId, ticketId? }
+      path: [],
+      pendingInteractStationId: null,
+      walkCycle: 0
+    };
+  }
+
+  _emit(type, payload = {}) {
+    this.eventsLog.push({ type, payload });
+    if (this.eventsLog.length > 60) this.eventsLog.shift();
+    if (this.onEvent) this.onEvent(type, payload);
+  }
+
+  selectCharacter(characterId) {
+    this.character = getCharacterById(characterId);
+    const others = CHARACTERS.filter((c) => c.id !== this.character.id);
+    this.remoteColleagues = others.map((c, idx) => ({
+      character: c,
+      x: CALL_CENTER_SEATS[idx].x,
+      y: CALL_CENTER_SEATS[idx].y,
+      animPhase: idx * 1.7,
+      bubble: null
+    }));
+    this._emit('character_selected', { characterId: this.character.id });
+  }
+
+  startNewCampaign(characterId = this.character.id) {
+    this.selectCharacter(characterId);
+    resetTicketCounter();
+    this.totalScore = 0;
+    this.levelStars = {};
+    this.stats = {
+      ticketsSolved: 0,
+      ticketsExpired: 0,
+      applesSurvived: 0,
+      donaGracaAlarms: 0,
+      csiWins: 0,
+      coreWins: 0
+    };
+    this.loadLevel(1, true);
+  }
+
+  loadLevel(levelId, showBriefing = true) {
+    const lvl = getLevelById(levelId);
+    this.level = lvl;
+    this.levelIndex = LEVELS.findIndex((l) => l.id === lvl.id);
+    this.map = createMapGrid(lvl.unlockedZones);
+    this.player = this._createPlayer(this.map.spawn);
+    this.tickets = [];
+    this.bubbles = [];
+    this.particles = [];
+    this.score = 0;
+    this.combo = 0;
+    this.timeLeft = lvl.duration;
+    this.spawnTimer = 1.0;
+    this.colleagueChatterTimer = 3.5;
+    this.zenShieldAvailable = Boolean(this.character.stats.zenShield);
+    this.boss = lvl.isBoss ? createBossState(this.character.stats) : null;
+    this.state = showBriefing ? 'briefing' : 'playing';
+
+    if (lvl.isBoss) {
+      this.pushBubble('ceo', 8.5, 2.2, JOKES.bossTeams.intro, 5.5, 'info');
+    } else {
+      this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(this.character.bubbles.idle, this.rng), 3.4, 'speech');
+      if (!showBriefing) {
+        this._spawnTicket();
+      }
+    }
+    this._emit('level_loaded', { levelId: lvl.id, isBoss: lvl.isBoss });
+  }
+
+  beginPlayingLevel() {
+    if (this.state !== 'briefing') return;
+    this.state = 'playing';
+    if (!this.level.isBoss && this.tickets.length === 0) {
+      this._spawnTicket();
+    }
+    this._emit('level_started', { levelId: this.level.id });
+  }
+
+  togglePause() {
+    if (this.state === 'playing') {
+      this.state = 'paused';
+      this._emit('paused');
+    } else if (this.state === 'paused') {
+      this.state = 'playing';
+      this._emit('resumed');
+    }
+  }
+
+  pushBubble(owner, x, y, text, duration = 3.2, style = 'speech') {
+    if (!text) return;
+    // Keep at most 1 active bubble per owner
+    this.bubbles = this.bubbles.filter((b) => b.owner !== owner);
+    this.bubbles.push({ owner, x, y, text, ttl: duration, maxTtl: duration, style });
+  }
+
+  spawnParticles(x, y, color = '#ffd54f', count = 10) {
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + this.rng() * 0.4;
+      const speed = 1.2 + this.rng() * 2.2;
+      this.particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        ttl: 0.55 + this.rng() * 0.35,
+        color
+      });
+    }
+  }
+
+  triggerDash() {
+    if (this.state !== 'playing') return false;
+    if (this.player.dashCooldownTimer > 0) return false;
+    this.player.dashTimer = 0.22;
+    this.player.dashCooldownTimer = 2.2 * (this.character.stats.dashCooldown || 1.0);
+    this.spawnParticles(this.player.x, this.player.y, this.character.appearance.accentColor, 8);
+    this._emit('dash');
+    return true;
+  }
+
+  setMoveTarget(tileX, tileY) {
+    if (this.state !== 'playing') return false;
+    const gx = Math.floor(tileX);
+    const gy = Math.floor(tileY);
+    const station = findStationAt(this.map, gx, gy);
+    if (station && station.locked) {
+      this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Esta ala só abre no próximo turno!', 2.2, 'thought');
+      return false;
+    }
+
+    const path = findPath(this.map, this.player.x, this.player.y, gx, gy);
+    if (path.length === 0) return false;
+
+    this.player.path = path;
+    this.player.activeWork = null;
+    this.player.pendingInteractStationId = station ? station.id : null;
+    return true;
+  }
+
+  interact(preferredStationId = null) {
+    if (this.state !== 'playing') return { ok: false, reason: 'not_playing' };
+
+    let station = null;
+    if (preferredStationId) {
+      const candidate = this.map.stations.find((s) => s.id === preferredStationId && !s.locked);
+      if (candidate && Math.hypot(candidate.x + 0.5 - this.player.x, candidate.y + 0.5 - this.player.y) <= 1.7) {
+        station = candidate;
+      }
+    }
+    if (!station) {
+      station = getNearestInteractableStation(this.map, this.player.x, this.player.y);
+    }
+    if (!station) {
+      // Drop item if holding something and pressing interact away from station
+      if (this.player.heldItem && !this.player.heldItem.startsWith('broken_') && this.player.heldItem !== 'fixed_device') {
+        this.player.heldItem = null;
+        this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Larguei a ferramenta.', 1.5, 'thought');
+        return { ok: true, action: 'dropped_item' };
+      }
+      return { ok: false, reason: 'no_station' };
+    }
+
+    // Boss level stations
+    if (this.level.isBoss && this.boss) {
+      if (station.id === 'boss_coffee') {
+        workOnBossStation(this.boss, 'boss_coffee', 0, this.character.stats);
+        this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Café de coragem! Calma ao lado do CEO! ☕', 2.5, 'speech');
+        this.spawnParticles(this.player.x, this.player.y, '#8d6e63', 10);
+        this._emit('coffee');
+        return { ok: true, action: 'boss_coffee' };
+      }
+      const phase = getCurrentBossPhase(this.boss);
+      if (phase && phase.targetStation === station.id) {
+        this.player.activeWork = { stationId: station.id, isBoss: true };
+        this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(this.character.bubbles.work, this.rng), 2.2, 'speech');
+        this._emit('work_started', { stationId: station.id });
+        return { ok: true, action: 'boss_work_started' };
+      }
+      this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Agora o bug do Teams é noutro sítio!', 2.2, 'thought');
+      this._emit('error_buzz');
+      return { ok: false, reason: 'wrong_boss_station' };
+    }
+
+    // Coffee boost
+    if (station.kind === 'coffee') {
+      this.player.coffeeBoostTimer = 6.0;
+      this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Café quentinho de Natal! Modo Turbo! ☕🎄', 2.4, 'speech');
+      this.spawnParticles(this.player.x, this.player.y, '#d7ccc8', 10);
+      this._emit('coffee');
+      return { ok: true, action: 'coffee_boost' };
+    }
+
+    // Pickup shelf (tools, usb, dongle, admin_form, pms_logs)
+    if (station.kind === 'pickup') {
+      // Allow swapping tools cleanly (unless carrying a client's fixed device)
+      if (this.player.heldItem === 'fixed_device') {
+        this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Devolve primeiro o PC reparado ao Balcão!', 2.2, 'thought');
+        this._emit('error_buzz');
+        return { ok: false, reason: 'holding_fixed_device' };
+      }
+      this.player.heldItem = station.item;
+      const itemInfo = ITEM_LABELS[station.item];
+      this.pushBubble(
+        'player',
+        this.player.x,
+        this.player.y - 0.8,
+        station.item === 'dongle' ? 'Peguei no Dongle Apple... #@!%& 🔌' : `Peguei: ${itemInfo.name}!`,
+        2.0,
+        station.item === 'dongle' ? 'swear' : 'thought'
+      );
+      this._emit('pickup', { item: station.item });
+      return { ok: true, action: 'pickup', item: station.item };
+    }
+
+    // Check matching active ticket at this station
+    const matchingTickets = this.tickets.filter((t) => {
+      const step = getCurrentStep(t);
+      return step && step.station === station.id;
+    });
+
+    if (matchingTickets.length === 0) {
+      this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Nada pendente aqui agora!', 1.8, 'thought');
+      return { ok: false, reason: 'no_ticket_for_station' };
+    }
+
+    // Prefer ticket we already have the required item for, else lowest patience
+    matchingTickets.sort((a, b) => a.patience - b.patience);
+    let chosen = null;
+    let missingReason = null;
+
+    for (const t of matchingTickets) {
+      const check = canWorkOnTicketStep(t, station.id, this.player.heldItem);
+      if (check.ok) {
+        chosen = t;
+        break;
+      } else if (!missingReason && check.reason === 'missing_item') {
+        missingReason = check;
+      }
+    }
+
+    if (!chosen && missingReason) {
+      const needed = ITEM_LABELS[missingReason.requiredItem];
+      if (station.id === 'station_csi') {
+        this.pushBubble('csi', 13.5, 4.4, 'CSI: ACESSO NEGADO! Traz o Pedido Admin! 🛡️', 3.0, 'alert');
+      } else if (station.id === 'station_core') {
+        this.pushBubble('core', 13.5, 7.4, 'CORE: Não é PMS! Traz os Logs de Prova! 🏨', 3.0, 'alert');
+      } else {
+        this.pushBubble('player', this.player.x, this.player.y - 0.8, `Preciso de: ${needed.icon} ${needed.name}!`, 2.4, 'thought');
+      }
+      this._emit('error_buzz');
+      return { ok: false, reason: 'missing_item', requiredItem: missingReason.requiredItem };
+    }
+
+    // Start working on chosen ticket!
+    this.player.activeWork = { stationId: station.id, ticketId: chosen.id };
+    if (chosen.category === 'apple') {
+      this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(this.character.bubbles.swear, this.rng), 2.5, 'swear');
+      this._colleagueReact(pickRandom(JOKES.appleHate, this.rng), 'alert');
+    } else if (chosen.category === 'special_graca') {
+      this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Ai... D. Graça?! Espera lá...', 2.0, 'alert');
+    } else {
+      this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(this.character.bubbles.work, this.rng), 2.2, 'speech');
+    }
+    this._emit('work_started', { stationId: station.id, ticketId: chosen.id });
+    return { ok: true, action: 'work_started', ticketId: chosen.id };
+  }
+
+  _colleagueReact(text, style = 'speech') {
+    if (this.remoteColleagues.length === 0) return;
+    const col = pickRandom(this.remoteColleagues, this.rng);
+    col.bubble = { text, ttl: 3.8, style };
+    this.pushBubble(`colleague_${col.character.id}`, col.x, col.y - 0.75, `${col.character.name}: "${text}"`, 3.8, style);
+  }
+
+  _spawnTicket() {
+    if (this.level.isBoss) return null;
+    if (this.tickets.filter((t) => t.status === 'active').length >= this.level.maxActiveTickets) {
+      return null;
+    }
+
+    const allowed = this.level.allowedTypes;
+    const type = pickRandom(allowed, this.rng);
+    const ticket = createTicket(type, this.character.stats);
+    this.tickets.push(ticket);
+
+    if (ticket.category === 'special_graca') {
+      this._colleagueReact('SOCORRO! Linha 2: D. GRAÇA?!', 'alert');
+      this._emit('dona_graca_ring', { ticketId: ticket.id });
+    } else if (ticket.category === 'apple') {
+      this._colleagueReact(pickRandom(JOKES.appleHate, this.rng), 'alert');
+      this._emit('apple_alarm', { ticketId: ticket.id });
+    } else if (ticket.category === 'csi') {
+      this.pushBubble('csi', 13.5, 4.4, pickRandom(JOKES.csiBattle, this.rng), 3.4, 'alert');
+      this._emit('ticket_spawned', { ticketId: ticket.id, type });
+    } else if (ticket.category === 'core') {
+      this.pushBubble('core', 13.5, 7.4, pickRandom(JOKES.coreBattle, this.rng), 3.4, 'alert');
+      this._emit('ticket_spawned', { ticketId: ticket.id, type });
+    } else {
+      this._emit('ticket_spawned', { ticketId: ticket.id, type });
+    }
+    return ticket;
+  }
+
+  update(dt, input = { dx: 0, dy: 0 }) {
+    // Clamp dt for stability
+    const stepDt = Math.min(Math.max(dt, 0), 0.1);
+
+    // Update bubbles & particles even in brief transitions
+    for (const b of this.bubbles) {
+      b.ttl -= stepDt;
+      if (b.owner === 'player') {
+        b.x = this.player.x;
+        b.y = this.player.y - 0.85;
+      }
+    }
+    this.bubbles = this.bubbles.filter((b) => b.ttl > 0);
+
+    for (const p of this.particles) {
+      p.x += p.vx * stepDt;
+      p.y += p.vy * stepDt;
+      p.ttl -= stepDt;
+    }
+    this.particles = this.particles.filter((p) => p.ttl > 0);
+
+    for (const col of this.remoteColleagues) {
+      col.animPhase += stepDt * 3.2;
+      if (col.bubble) {
+        col.bubble.ttl -= stepDt;
+        if (col.bubble.ttl <= 0) col.bubble = null;
+      }
+    }
+
+    if (this.state !== 'playing') return;
+
+    // Timers
+    if (this.player.dashTimer > 0) this.player.dashTimer = Math.max(0, this.player.dashTimer - stepDt);
+    if (this.player.dashCooldownTimer > 0) this.player.dashCooldownTimer = Math.max(0, this.player.dashCooldownTimer - stepDt);
+    if (this.player.coffeeBoostTimer > 0) this.player.coffeeBoostTimer = Math.max(0, this.player.coffeeBoostTimer - stepDt);
+
+    const baseSpeed = 4.2 * (this.character.stats.moveSpeed || 1.0);
+    const dashMult = this.player.dashTimer > 0 ? 2.1 : 1.0;
+    const coffeeMult = this.player.coffeeBoostTimer > 0 ? 1.28 : 1.0;
+    const speed = baseSpeed * dashMult * coffeeMult;
+
+    // Movement (keyboard overrides click path)
+    let moveX = input.dx || 0;
+    let moveY = input.dy || 0;
+
+    if (Math.abs(moveX) > 0.05 || Math.abs(moveY) > 0.05) {
+      this.player.path = [];
+      this.player.pendingInteractStationId = null;
+      const len = Math.hypot(moveX, moveY);
+      moveX /= len;
+      moveY /= len;
+    } else if (this.player.path.length > 0) {
+      const target = this.player.path[0];
+      const dx = target.x - this.player.x;
+      const dy = target.y - this.player.y;
+      const dist = Math.hypot(dx, dy);
+      const maxStep = speed * stepDt;
+      if (dist <= Math.max(0.12, maxStep)) {
+        this.player.x = target.x;
+        this.player.y = target.y;
+        this.player.path.shift();
+        if (this.player.path.length === 0 && this.player.pendingInteractStationId) {
+          const targetStationId = this.player.pendingInteractStationId;
+          this.player.pendingInteractStationId = null;
+          this.interact(targetStationId);
+        }
+      } else {
+        moveX = dx / dist;
+        moveY = dy / dist;
+      }
+    }
+
+    if (Math.abs(moveX) > 0.01 || Math.abs(moveY) > 0.01) {
+      const nextX = this.player.x + moveX * speed * stepDt;
+      const nextY = this.player.y + moveY * speed * stepDt;
+      if (canMoveToPosition(this.map, nextX, this.player.y)) {
+        this.player.x = nextX;
+      }
+      if (canMoveToPosition(this.map, this.player.x, nextY)) {
+        this.player.y = nextY;
+      }
+
+      this.player.walkCycle += stepDt * 12;
+      if (Math.abs(moveX) >= Math.abs(moveY)) {
+        this.player.facing = moveX > 0 ? 'right' : 'left';
+      } else {
+        this.player.facing = moveY > 0 ? 'down' : 'up';
+      }
+    }
+
+    // Active station work check (must stay within reach of station)
+    if (this.player.activeWork) {
+      const st = this.map.stations.find((s) => s.id === this.player.activeWork.stationId);
+      const dist = st ? Math.hypot(st.x + 0.5 - this.player.x, st.y + 0.5 - this.player.y) : 99;
+      if (dist > 1.75) {
+        this.player.activeWork = null;
+      } else if (this.player.activeWork.isBoss && this.boss) {
+        const res = workOnBossStation(this.boss, st.id, stepDt, this.character.stats);
+        if (res.phaseCompleted) {
+          this.player.activeWork = null;
+          this.score += 200;
+          this.totalScore += 200;
+          this.spawnParticles(st.x + 0.5, st.y + 0.5, '#66bb6a', 16);
+          this._emit('boss_phase_clear', { phase: res.completedPhase.id });
+          if (res.won) {
+            this.score += Math.round(this.boss.composure * 2);
+            this.totalScore += Math.round(this.boss.composure * 2);
+            this.levelStars[this.level.id] = this._computeStars(this.score);
+            this.state = 'victory';
+            this.pushBubble('ceo', 8.5, 2.2, JOKES.bossTeams.victory, 8, 'success');
+            this.pushBubble('player', this.player.x, this.player.y - 0.8, this.character.bubbles.victory, 8, 'success');
+            this._emit('victory', { totalScore: this.totalScore });
+            return;
+          } else {
+            this.pushBubble('ceo', 8.5, 2.2, res.nextPhase.ceoLine, 4.5, 'alert');
+            this._colleagueReact(pickRandom(JOKES.bossTeams.support, this.rng), 'speech');
+          }
+        }
+      } else {
+        const ticket = this.tickets.find((t) => t.id === this.player.activeWork.ticketId && t.status === 'active');
+        if (!ticket) {
+          this.player.activeWork = null;
+        } else {
+          const speedBoost = this.player.coffeeBoostTimer > 0 ? 1.25 : 1.0;
+          const res = advanceTicketWork(ticket, stepDt, this.character.stats, speedBoost);
+          if (res.stepCompleted) {
+            this.player.activeWork = null;
+            if (res.completedStep.consumeItem) {
+              this.player.heldItem = null;
+            }
+            if (res.completedStep.giveItem) {
+              this.player.heldItem = res.completedStep.giveItem;
+            }
+            this.spawnParticles(st.x + 0.5, st.y + 0.5, '#ffd54f', 12);
+
+            if (res.ticketCompleted) {
+              this.combo += 1;
+              if (this.combo > this.maxCombo) this.maxCombo = this.combo;
+              const pts = calculateTicketScore(ticket, this.combo, this.character.stats);
+              this.score += pts;
+              this.totalScore += pts;
+              this.stats.ticketsSolved += 1;
+              if (ticket.category === 'apple') this.stats.applesSurvived += 1;
+              if (ticket.category === 'special_graca') this.stats.donaGracaAlarms += 1;
+              if (ticket.category === 'csi') this.stats.csiWins += 1;
+              if (ticket.category === 'core') this.stats.coreWins += 1;
+
+              if (ticket.category === 'special_graca') {
+                this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(JOKES.donaGraca, this.rng), 4.0, 'success');
+              } else {
+                this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(this.character.bubbles.success, this.rng), 2.8, 'success');
+              }
+              this._emit('ticket_completed', { ticketId: ticket.id, points: pts, combo: this.combo });
+              // Remove completed ticket from active list
+              this.tickets = this.tickets.filter((t) => t.id !== ticket.id);
+            } else {
+              this._emit('step_completed', { ticketId: ticket.id });
+            }
+          }
+        }
+      }
+    }
+
+    // Colleague periodic banter & morale boost
+    this.colleagueChatterTimer -= stepDt;
+    if (this.colleagueChatterTimer <= 0) {
+      this.colleagueChatterTimer = 7.5 + this.rng() * 4.0;
+      if (this.level.isBoss) {
+        this._colleagueReact(pickRandom(JOKES.bossTeams.support, this.rng), 'speech');
+      } else if (this.character.id === 'raul' && this.rng() < 0.35) {
+        this._colleagueReact(pickRandom(JOKES.raulTranslation, this.rng), 'speech');
+      } else {
+        const col = pickRandom(this.remoteColleagues, this.rng);
+        const line = this.rng() < 0.5
+          ? pickRandom(col.character.bubbles.remoteSupport, this.rng)
+          : pickRandom(JOKES.general, this.rng);
+        this._colleagueReact(line, 'speech');
+      }
+    }
+
+    // Boss mode tick vs normal shift tick
+    this.timeLeft = Math.max(0, this.timeLeft - stepDt);
+
+    if (this.level.isBoss && this.boss) {
+      const bossTick = updateBossTick(this.boss, stepDt);
+      if (bossTick.lost || this.timeLeft <= 0) {
+        this.boss.status = 'lost';
+        this.state = 'level_failed';
+        this.pushBubble('ceo', 8.5, 2.2, 'Calma, vamos tentar outra vez — o Teams hoje está difícil!', 4, 'alert');
+        this._emit('level_failed', { reason: 'boss_timeout' });
+      }
+      return;
+    }
+
+    // Normal level: spawn tickets & tick patience
+    this.spawnTimer -= stepDt;
+    if (this.spawnTimer <= 0) {
+      this._spawnTicket();
+      this.spawnTimer = this.level.spawnInterval;
+    }
+
+    const expired = tickTicketsPatience(this.tickets, stepDt);
+    if (expired.length > 0) {
+      for (const ex of expired) {
+        this.stats.ticketsExpired += 1;
+        if (this.zenShieldAvailable) {
+          this.zenShieldAvailable = false;
+          this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Bolha Zen ativada! Zero stress! ✨', 3.0, 'success');
+        } else {
+          this.combo = 0;
+          this.score = Math.max(0, this.score - 25);
+          this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(this.character.bubbles.swear, this.rng), 2.8, 'swear');
+        }
+        this._emit('ticket_expired', { ticketId: ex.id });
+      }
+      this.tickets = this.tickets.filter((t) => t.status === 'active');
+    }
+
+    // Check end of shift
+    if (this.timeLeft <= 0) {
+      if (this.score >= this.level.targetScore) {
+        this.levelStars[this.level.id] = this._computeStars(this.score);
+        this.state = 'level_complete';
+        this._emit('level_complete', { levelId: this.level.id, score: this.score, stars: this.levelStars[this.level.id] });
+      } else {
+        this.state = 'level_failed';
+        this._emit('level_failed', { levelId: this.level.id, score: this.score, target: this.level.targetScore });
+      }
+    }
+  }
+
+  _computeStars(score) {
+    const [s1, s2, s3] = this.level.starThresholds;
+    if (score >= s3) return 3;
+    if (score >= s2) return 2;
+    if (score >= s1) return 1;
+    return 0;
+  }
+
+  nextLevel() {
+    if (this.levelIndex + 1 < LEVELS.length) {
+      this.loadLevel(LEVELS[this.levelIndex + 1].id, true);
+      return true;
+    }
+    return false;
+  }
+
+  retryLevel() {
+    this.loadLevel(this.level.id, false);
+  }
+
+  getShareSummaryText() {
+    const totalStars = Object.values(this.levelStars).reduce((a, b) => a + b, 0);
+    return [
+      `🎄💻 JÁ REINICIOU? — PortoBay IT Helpdesk (Natal)`,
+      `Herói: ${this.character.name} (${this.character.title})`,
+      `🏆 Pontuação: ${this.totalScore} pts | ⭐ ${totalStars}/15 estrelas`,
+      `✅ Tickets resolvidos: ${this.stats.ticketsSolved} | 🍎 Macs sobrevividos: ${this.stats.applesSurvived}`,
+      `📞 Falsos alarmes da D. Graça: ${this.stats.donaGracaAlarms}`,
+      `🎉 Microsoft Teams do CEO finalmente a funcionar!`
+    ].join('\n');
+  }
+}
+
+// --- src/game/audio.js ---
+class SoundEngine {
+  constructor() {
+    this.ctx = null;
+    this.muted = false;
+    this.musicTimer = null;
+    this.musicStep = 0;
+  }
+
+  _ensureCtx() {
+    if (this.muted) return null;
+    if (typeof window === 'undefined') return null;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!this.ctx) {
+      this.ctx = new AudioCtx();
+    }
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+    return this.ctx;
+  }
+
+  setMuted(muted) {
+    this.muted = Boolean(muted);
+    if (this.muted) {
+      this.stopMusic();
+    }
+  }
+
+  toggleMute() {
+    this.setMuted(!this.muted);
+    return this.muted;
+  }
+
+  _tone(freq, duration = 0.12, type = 'triangle', gainVal = 0.08, delay = 0) {
+    const ctx = this._ensureCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(gainVal, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  play(eventName) {
+    if (this.muted) return;
+    switch (eventName) {
+      case 'pickup':
+        this._tone(523.25, 0.08, 'triangle', 0.08);
+        this._tone(659.25, 0.09, 'triangle', 0.08, 0.06);
+        break;
+      case 'dash':
+        this._tone(320, 0.07, 'sine', 0.06);
+        this._tone(480, 0.08, 'sine', 0.06, 0.04);
+        break;
+      case 'coffee':
+        this._tone(440, 0.08, 'sine', 0.07);
+        this._tone(554.37, 0.08, 'sine', 0.07, 0.07);
+        this._tone(659.25, 0.12, 'sine', 0.08, 0.14);
+        break;
+      case 'work_started':
+        this._tone(392, 0.07, 'square', 0.04);
+        break;
+      case 'step_completed':
+        this._tone(587.33, 0.09, 'triangle', 0.08);
+        this._tone(783.99, 0.12, 'triangle', 0.08, 0.08);
+        break;
+      case 'ticket_completed':
+      case 'boss_phase_clear':
+        this._tone(523.25, 0.1, 'triangle', 0.09);
+        this._tone(659.25, 0.1, 'triangle', 0.09, 0.08);
+        this._tone(783.99, 0.12, 'triangle', 0.09, 0.16);
+        this._tone(1046.5, 0.18, 'triangle', 0.1, 0.24);
+        break;
+      case 'apple_alarm':
+        this._tone(622.25, 0.14, 'sawtooth', 0.06);
+        this._tone(466.16, 0.16, 'sawtooth', 0.06, 0.14);
+        break;
+      case 'dona_graca_ring':
+      case 'ticket_spawned':
+        this._tone(740, 0.07, 'sine', 0.06);
+        this._tone(880, 0.07, 'sine', 0.06, 0.09);
+        break;
+      case 'error_buzz':
+      case 'ticket_expired':
+        this._tone(185, 0.16, 'sawtooth', 0.06);
+        this._tone(146.83, 0.18, 'sawtooth', 0.06, 0.12);
+        break;
+      case 'level_complete':
+      case 'victory': {
+        // Festive Jingle Bells victory motif!
+        const notes = [659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25];
+        const times = [0, 0.14, 0.28, 0.52, 0.66, 0.8, 1.04, 1.18, 1.32, 1.46, 1.62];
+        notes.forEach((n, i) => this._tone(n, 0.13, 'triangle', 0.09, times[i]));
+        break;
+      }
+      default:
+        break;
+    }
+  }
+
+  startFestiveLoop() {
+    if (this.muted || this.musicTimer) return;
+    // Gentle soft holiday chime loop
+    const melody = [659.25, 659.25, 659.25, 0, 659.25, 659.25, 659.25, 0, 659.25, 783.99, 523.25, 587.33, 659.25, 0, 0, 0];
+    this.musicTimer = setInterval(() => {
+      if (this.muted) return;
+      const note = melody[this.musicStep % melody.length];
+      this.musicStep += 1;
+      if (note > 0) {
+        this._tone(note, 0.18, 'sine', 0.022);
+      }
+    }, 360);
+  }
+
+  stopMusic() {
+    if (this.musicTimer) {
+      clearInterval(this.musicTimer);
+      this.musicTimer = null;
+    }
+  }
+}
+
+// --- src/game/renderer.js ---
+const CANVAS_WIDTH = GRID_COLS * TILE_SIZE;
+const CANVAS_HEIGHT = GRID_ROWS * TILE_SIZE;
+class GameRenderer {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.time = 0;
+    this.reducedMotion = false;
+    this.snowflakes = Array.from({ length: 42 }, (_, i) => ({
+      x: ((i * 97) % CANVAS_WIDTH),
+      y: ((i * 53) % CANVAS_HEIGHT),
+      r: 1.8 + (i % 3) * 0.9,
+      speed: 18 + (i % 5) * 9,
+      drift: (i % 2 === 0 ? 1 : -1) * (6 + (i % 4) * 3)
+    }));
+  }
+
+  setReducedMotion(flag) {
+    this.reducedMotion = Boolean(flag);
+  }
+
+  resizeForHiDPI() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.canvas.width = CANVAS_WIDTH * dpr;
+    this.canvas.height = CANVAS_HEIGHT * dpr;
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  render(engine, dt = 0.016) {
+    if (!this.reducedMotion) {
+      this.time += dt;
+    }
+    const ctx = this.ctx;
+    ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
+    if (engine.map.isBoss) {
+      this._drawBossRoom(ctx, engine);
+    } else {
+      this._drawHotelMap(ctx, engine);
+    }
+
+    this._drawStations(ctx, engine);
+
+    if (!engine.map.isBoss) {
+      this._drawCallCenterColleagues(ctx, engine);
+      this._drawItTeamNpcs(ctx, engine);
+    } else {
+      this._drawBossCeoAndRadioCrew(ctx, engine);
+    }
+
+    // Draw click-to-move path markers
+    if (engine.player.path && engine.player.path.length > 0) {
+      this._drawMovePath(ctx, engine.player.path);
+    }
+
+    // Draw player character
+    this._drawCharacter(
+      ctx,
+      engine.player.x * TILE_SIZE,
+      engine.player.y * TILE_SIZE,
+      engine.character,
+      {
+        facing: engine.player.facing,
+        walkCycle: engine.player.walkCycle,
+        heldItem: engine.player.heldItem,
+        isPlayer: true,
+        isWorking: Boolean(engine.player.activeWork),
+        coffeeBoost: engine.player.coffeeBoostTimer > 0,
+        happy: engine.state === 'victory'
+      }
+    );
+
+    // Draw active work progress ring
+    if (engine.player.activeWork) {
+      this._drawWorkProgress(ctx, engine);
+    }
+
+    // Particles
+    for (const p of engine.particles) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.ttl * 1.4));
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x * TILE_SIZE, p.y * TILE_SIZE, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Gentle Christmas snowfall overlay
+    this._drawSnow(ctx, dt);
+
+    // Comic speech & thought bubbles on top for crisp readability
+    for (const b of engine.bubbles) {
+      this._drawBubble(ctx, b);
+    }
+  }
+
+  _drawHotelMap(ctx, engine) {
+    const zones = engine.level.unlockedZones;
+
+    // Floor zones
+    // 1. Hotel Corridor & Departments (top rows 1..2)
+    for (let y = 1; y <= 2; y++) {
+      for (let x = 1; x < GRID_COLS - 1; x++) {
+        const px = x * TILE_SIZE;
+        const py = y * TILE_SIZE;
+        ctx.fillStyle = (x + y) % 2 === 0 ? '#6d1b2d' : '#7b2236';
+        ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+        // Subtle gold carpet motif
+        ctx.strokeStyle = 'rgba(255, 213, 79, 0.16)';
+        ctx.strokeRect(px + 4, py + 4, TILE_SIZE - 8, TILE_SIZE - 8);
+      }
+    }
+
+    // 2. Helpdesk Office (x 1..9, y 4..8)
+    for (let y = 4; y <= 8; y++) {
+      for (let x = 1; x <= 9; x++) {
+        const px = x * TILE_SIZE;
+        const py = y * TILE_SIZE;
+        ctx.fillStyle = (x + y) % 2 === 0 ? '#e6ded2' : '#dcd2c2';
+        ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+      }
+    }
+    // Cozy festive rug under Call Center
+    ctx.fillStyle = '#b71c1c';
+    ctx.fillRect(1 * TILE_SIZE + 6, 7 * TILE_SIZE + 8, 4 * TILE_SIZE - 12, 2 * TILE_SIZE - 14);
+    ctx.strokeStyle = '#ffd54f';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(1 * TILE_SIZE + 12, 7 * TILE_SIZE + 14, 4 * TILE_SIZE - 24, 2 * TILE_SIZE - 26);
+
+    // 3. CSI & CORE Wings (x 11..14, y 4..8)
+    for (let y = 4; y <= 6; y++) {
+      for (let x = 11; x <= 14; x++) {
+        ctx.fillStyle = (x + y) % 2 === 0 ? '#cfd8dc' : '#b0bec5';
+        ctx.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+      }
+    }
+    for (let y = 7; y <= 8; y++) {
+      for (let x = 11; x <= 14; x++) {
+        ctx.fillStyle = (x + y) % 2 === 0 ? '#d1c4e9' : '#c5cae9';
+        ctx.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+      }
+    }
+
+    // Walls
+    for (let y = 0; y < GRID_ROWS; y++) {
+      for (let x = 0; x < GRID_COLS; x++) {
+        if (engine.map.grid[y][x] === '#') {
+          this._drawWallTile(ctx, x, y, y === 0);
+        }
+      }
+    }
+
+    // Zone banners
+    this._drawZoneLabel(ctx, 5.5 * TILE_SIZE, 3.5 * TILE_SIZE, '🎄 IT HELPDESK PORTOBAY 🎄', '#1b5e20');
+    this._drawZoneLabel(ctx, 13 * TILE_SIZE, 3.5 * TILE_SIZE, zones.includes('it_wings') ? '🛡️ CSI & CORE 🏨' : '🔒 CSI & CORE (Turno 3)', '#263238');
+    if (!zones.includes('hotel')) {
+      this._drawLockedOverlay(ctx, TILE_SIZE, TILE_SIZE, 14 * TILE_SIZE, 2 * TILE_SIZE, '🔒 DEPARTAMENTOS DO HOTEL (Abre no Turno 4!)');
+    }
+    if (!zones.includes('it_wings')) {
+      this._drawLockedOverlay(ctx, 11 * TILE_SIZE, 4 * TILE_SIZE, 4 * TILE_SIZE, 5 * TILE_SIZE, '🔒 CSI & CORE\n(Turno 3)');
+    }
+
+    // Christmas Trees & Decorations
+    this._drawChristmasTree(ctx, 9.45 * TILE_SIZE, 4.45 * TILE_SIZE, 0.85);
+    this._drawChristmasTree(ctx, 1.45 * TILE_SIZE, 4.4 * TILE_SIZE, 0.72);
+    if (zones.includes('hotel')) {
+      this._drawChristmasTree(ctx, 4.5 * TILE_SIZE, 1.4 * TILE_SIZE, 0.65);
+      this._drawChristmasTree(ctx, 11.5 * TILE_SIZE, 1.4 * TILE_SIZE, 0.65);
+    }
+
+    // CSI Laser Barrier visual (gentle pulse <= 1.5Hz)
+    if (zones.includes('it_wings')) {
+      const pulse = 0.55 + 0.35 * Math.sin(this.time * 3.5);
+      ctx.save();
+      ctx.strokeStyle = `rgba(229, 57, 53, ${pulse})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(11.15 * TILE_SIZE, 4.3 * TILE_SIZE);
+      ctx.lineTo(11.15 * TILE_SIZE, 5.8 * TILE_SIZE);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Festive garland along top wall
+    this._drawFairyLights(ctx, TILE_SIZE, 22, CANVAS_WIDTH - TILE_SIZE);
+  }
+
+  _drawBossRoom(ctx, engine) {
+    // Luxury warm mahogany wood floor
+    for (let y = 1; y < GRID_ROWS - 1; y++) {
+      for (let x = 1; x < GRID_COLS - 1; x++) {
+        ctx.fillStyle = (x + y) % 2 === 0 ? '#6d4c41' : '#5d4037';
+        ctx.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+      }
+    }
+    // Royal festive center carpet
+    ctx.fillStyle = '#880e4f';
+    ctx.fillRect(3.2 * TILE_SIZE, 3.6 * TILE_SIZE, 9.6 * TILE_SIZE, 4.5 * TILE_SIZE);
+    ctx.strokeStyle = '#ffd54f';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(3.4 * TILE_SIZE, 3.8 * TILE_SIZE, 9.2 * TILE_SIZE, 4.1 * TILE_SIZE);
+
+    // Outer walls
+    for (let y = 0; y < GRID_ROWS; y++) {
+      for (let x = 0; x < GRID_COLS; x++) {
+        if (x === 0 || y === 0 || x === GRID_COLS - 1 || y === GRID_ROWS - 1) {
+          this._drawWallTile(ctx, x, y, y === 0);
+        }
+      }
+    }
+
+    // Giant Microsoft Teams Conference TV on top wall!
+    const tvX = 6 * TILE_SIZE;
+    const tvY = 10;
+    const tvW = 4 * TILE_SIZE;
+    const tvH = 48;
+    ctx.fillStyle = '#111827';
+    ctx.fillRect(tvX, tvY, tvW, tvH);
+    ctx.strokeStyle = '#ffd54f';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(tvX, tvY, tvW, tvH);
+
+    const boss = engine.boss;
+    const phase = getCurrentBossPhase(boss);
+    ctx.font = 'bold 13px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    if (boss && boss.status === 'won') {
+      ctx.fillStyle = '#4caf50';
+      ctx.fillRect(tvX + 4, tvY + 4, tvW - 8, tvH - 8);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('🎄 TEAMS HD ONLINE — FELIZ NATAL! 🎄', tvX + tvW / 2, tvY + 29);
+    } else if (phase) {
+      ctx.fillStyle = '#3f51b5';
+      ctx.fillRect(tvX + 4, tvY + 4, tvW - 8, tvH - 8);
+      ctx.fillStyle = '#ffeb3b';
+      const labels = {
+        audio: '🔇 TEAMS: SEM SOM (HDMI?!)',
+        camera: '🦌 TEAMS: FILTRO RENA PRESO!',
+        update: '⏳ TEAMS: A ATUALIZAR 99%...',
+        reboot: '💥 ERRO MICROSOFT 0xNATAL'
+      };
+      ctx.fillText(labels[phase.id] || 'TEAMS BUG', tvX + tvW / 2, tvY + 29);
+    }
+
+    // Executive CEO Desk (x 7..9, y 2..3)
+    ctx.fillStyle = '#3e2723';
+    this._roundRect(ctx, 7 * TILE_SIZE + 4, 2.35 * TILE_SIZE, 3 * TILE_SIZE - 8, 1.45 * TILE_SIZE, 10, true, true, '#d7ccc8');
+    ctx.fillStyle = '#ffd54f';
+    ctx.font = 'bold 12px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('GABINETE DO CEO • PORTOBAY', 8.5 * TILE_SIZE, 3.62 * TILE_SIZE);
+
+    // Giant golden Christmas Tree
+    this._drawChristmasTree(ctx, 13.9 * TILE_SIZE, 2.1 * TILE_SIZE, 1.35);
+    this._drawChristmasTree(ctx, 2.1 * TILE_SIZE, 2.1 * TILE_SIZE, 1.05);
+    this._drawFairyLights(ctx, TILE_SIZE, 18, 5.8 * TILE_SIZE);
+    this._drawFairyLights(ctx, 10.2 * TILE_SIZE, 18, CANVAS_WIDTH - TILE_SIZE);
+  }
+
+  _drawWallTile(ctx, x, y, hasWindow = false) {
+    const px = x * TILE_SIZE;
+    const py = y * TILE_SIZE;
+    ctx.fillStyle = '#37474f';
+    ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+    ctx.fillStyle = '#455a64';
+    ctx.fillRect(px + 2, py + 2, TILE_SIZE - 4, TILE_SIZE - 10);
+
+    // Snowy festive windows on top wall
+    if (hasWindow && x > 0 && x < GRID_COLS - 1 && x % 3 === 1) {
+      ctx.fillStyle = '#1a237e';
+      ctx.fillRect(px + 8, py + 8, TILE_SIZE - 16, TILE_SIZE - 22);
+      ctx.fillStyle = '#e3f2fd';
+      ctx.fillRect(px + 8, py + TILE_SIZE - 22, TILE_SIZE - 16, 8);
+      ctx.strokeStyle = '#cfd8dc';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(px + 8, py + 8, TILE_SIZE - 16, TILE_SIZE - 22);
+    }
+  }
+
+  _drawFairyLights(ctx, startX, y, endX) {
+    const colors = ['#ff5252', '#ffd740', '#69f0ae', '#40c4ff'];
+    ctx.save();
+    ctx.strokeStyle = '#1b5e20';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(startX, y);
+    ctx.lineTo(endX, y);
+    ctx.stroke();
+
+    const step = 36;
+    let idx = 0;
+    for (let x = startX + 12; x < endX - 10; x += step) {
+      // Gentle slow twinkle (<= 1Hz)
+      const glow = 0.65 + 0.35 * Math.sin(this.time * 2.2 + idx * 1.1);
+      ctx.fillStyle = colors[idx % colors.length];
+      ctx.globalAlpha = glow;
+      ctx.beginPath();
+      ctx.arc(x, y + 6, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      idx++;
+    }
+    ctx.restore();
+  }
+
+  _drawChristmasTree(ctx, cx, cy, scale = 1) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+
+    // Shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    ctx.beginPath();
+    ctx.ellipse(0, 26, 26, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Trunk
+    ctx.fillStyle = '#5d4037';
+    ctx.fillRect(-6, 14, 12, 14);
+
+    // Foliage layers
+    const layers = [
+      { y: 16, w: 28, h: 24, c: '#1b5e20' },
+      { y: 2, w: 23, h: 22, c: '#2e7d32' },
+      { y: -12, w: 17, h: 20, c: '#388e3c' }
+    ];
+    for (const l of layers) {
+      ctx.fillStyle = l.c;
+      ctx.beginPath();
+      ctx.moveTo(0, l.y - l.h);
+      ctx.lineTo(-l.w, l.y);
+      ctx.lineTo(l.w, l.y);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Ornaments
+    const ornaments = [
+      [-10, 8, '#ff5252'],
+      [11, 6, '#ffd740'],
+      [0, -2, '#40c4ff'],
+      [-8, -10, '#ffd740'],
+      [7, -13, '#ff5252']
+    ];
+    for (const [ox, oy, c] of ornaments) {
+      ctx.fillStyle = c;
+      ctx.beginPath();
+      ctx.arc(ox, oy, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Star on top
+    ctx.fillStyle = '#ffd740';
+    ctx.beginPath();
+    ctx.arc(0, -33, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  _drawZoneLabel(ctx, cx, cy, text, bg) {
+    ctx.save();
+    ctx.font = 'bold 12px system-ui, sans-serif';
+    const w = ctx.measureText(text).width + 20;
+    this._roundRect(ctx, cx - w / 2, cy - 12, w, 24, 12, true, true, '#ffd54f', bg);
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.fillText(text, cx, cy + 4);
+    ctx.restore();
+  }
+
+  _drawLockedOverlay(ctx, x, y, w, h, label) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(20, 24, 34, 0.62)';
+    ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 15px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    const lines = label.split('\n');
+    lines.forEach((line, i) => {
+      ctx.fillText(line, x + w / 2, y + h / 2 + (i - (lines.length - 1) / 2) * 20);
+    });
+    ctx.restore();
+  }
+
+  _drawStations(ctx, engine) {
+    // Identify stations needed right now so we can highlight them clearly!
+    const urgentStations = new Set();
+    const pickupHints = new Set();
+
+    if (engine.level.isBoss && engine.boss) {
+      const phase = getCurrentBossPhase(engine.boss);
+      if (phase) urgentStations.add(phase.targetStation);
+      if (engine.boss.composure < 45) pickupHints.add('boss_coffee');
+    } else {
+      for (const t of engine.tickets) {
+        const step = getCurrentStep(t);
+        if (!step) continue;
+        if (step.requiredItem && engine.player.heldItem !== step.requiredItem) {
+          const pickupId = getNeededPickupStationForStep(step);
+          if (pickupId) pickupHints.add(pickupId);
+        } else {
+          urgentStations.add(step.station);
+        }
+      }
+    }
+
+    for (const st of engine.map.stations) {
+      if (st.locked) continue;
+      const px = st.x * TILE_SIZE;
+      const py = st.y * TILE_SIZE;
+      const isUrgent = urgentStations.has(st.id);
+      const isPickupHint = pickupHints.has(st.id);
+
+      // Station desk body
+      const palette = {
+        phone: '#1565c0',
+        remote_pc: '#283593',
+        walkin_desk: '#00695c',
+        repair_bench: '#e65100',
+        pickup: '#4e342e',
+        coffee: '#6d4c41',
+        csi: '#b71c1c',
+        core: '#4527a0',
+        dept: '#2e7d32',
+        boss_audio: '#1565c0',
+        boss_camera: '#6a1b9a',
+        boss_network: '#00838f',
+        boss_laptop: '#c62828',
+        boss_coffee: '#5d4037'
+      };
+      const bg = palette[st.kind] || '#37474f';
+
+      ctx.save();
+      // Pulsing highlight ring for objective stations!
+      if (isUrgent || isPickupHint) {
+        const pulse = 0.65 + 0.35 * Math.sin(this.time * 5.5);
+        ctx.strokeStyle = isUrgent ? `rgba(255, 213, 79, ${pulse})` : `rgba(64, 196, 255, ${pulse})`;
+        ctx.lineWidth = 4.5;
+        this._roundRect(ctx, px + 2, py + 2, TILE_SIZE - 4, TILE_SIZE - 4, 12, false, true, ctx.strokeStyle);
+      }
+
+      // Station surface
+      this._roundRect(ctx, px + 6, py + 6, TILE_SIZE - 12, TILE_SIZE - 12, 10, true, true, '#ffffff', bg);
+
+      // Icon
+      ctx.font = '24px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(st.icon, px + TILE_SIZE / 2, py + 34);
+
+      // Label pill
+      ctx.font = 'bold 10px system-ui, sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(st.label, px + TILE_SIZE / 2, py + 52);
+
+      // Floating directional bounce badge
+      if (isUrgent || isPickupHint) {
+        const bob = this.reducedMotion ? 0 : Math.sin(this.time * 5.5) * 4;
+        const badgeText = isUrgent ? '!' : '▼';
+        ctx.fillStyle = isUrgent ? '#ffca28' : '#29b6f6';
+        ctx.beginPath();
+        ctx.arc(px + TILE_SIZE - 10, py + 8 + bob, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#1a1a2e';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#1a1a2e';
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.fillText(badgeText, px + TILE_SIZE - 10, py + 12 + bob);
+      }
+      ctx.restore();
+    }
+  }
+
+  _drawCallCenterColleagues(ctx, engine) {
+    for (const col of engine.remoteColleagues) {
+      const cx = col.x * TILE_SIZE;
+      const cy = col.y * TILE_SIZE;
+      // Desk monitor in front of colleague
+      ctx.fillStyle = '#263238';
+      ctx.fillRect(cx - 18, cy - 26, 36, 12);
+      ctx.fillStyle = '#4fc3f7';
+      ctx.fillRect(cx - 14, cy - 24, 28, 7);
+
+      this._drawCharacter(ctx, cx, cy, col.character, {
+        facing: 'up',
+        walkCycle: Math.sin(col.animPhase) * 0.4,
+        isPlayer: false,
+        seated: true
+      });
+    }
+  }
+
+  _drawItTeamNpcs(ctx, engine) {
+    if (!engine.level.unlockedZones.includes('it_wings')) return;
+    // CSI Agent (cool sunglasses + red Santa hat)
+    this._drawNpc(ctx, 14.2 * TILE_SIZE, 5.5 * TILE_SIZE, '#111827', 'CSI', true);
+    // CORE Agent (purple sweater + Host PMS clipboard)
+    this._drawNpc(ctx, 14.2 * TILE_SIZE, 8.3 * TILE_SIZE, '#512da8', 'CORE', false);
+  }
+
+  _drawBossCeoAndRadioCrew(ctx, engine) {
+    // CEO seated behind executive desk!
+    const cx = 8.5 * TILE_SIZE;
+    const cy = 2.65 * TILE_SIZE;
+    ctx.save();
+    // Suit torso
+    ctx.fillStyle = '#1a237e';
+    this._roundRect(ctx, cx - 18, cy - 6, 36, 26, 8, true, true, '#ffffff', '#1a237e');
+    // Festive red tie
+    ctx.fillStyle = '#d32f2f';
+    ctx.fillRect(cx - 3, cy - 2, 6, 16);
+    // Head
+    ctx.fillStyle = '#f2c29b';
+    ctx.beginPath();
+    ctx.arc(cx, cy - 16, 13, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#1a1a2e';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    // Silver executive hair
+    ctx.fillStyle = '#cfd8dc';
+    ctx.beginPath();
+    ctx.arc(cx, cy - 20, 12, Math.PI, Math.PI * 2);
+    ctx.fill();
+
+    // Funny reindeer nose during Camera bug phase!
+    const phase = getCurrentBossPhase(engine.boss);
+    if (phase && phase.id === 'camera') {
+      ctx.fillStyle = '#ff1744';
+      ctx.beginPath();
+      ctx.arc(cx, cy - 14, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Label
+    ctx.fillStyle = '#ffd54f';
+    ctx.font = 'bold 11px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('CEO', cx, cy - 33);
+    ctx.restore();
+
+    // 3 Colleagues cheering via radio in bottom-left corner!
+    engine.remoteColleagues.forEach((col, i) => {
+      const rx = (1.6 + i * 1.15) * TILE_SIZE;
+      const ry = 8.5 * TILE_SIZE;
+      ctx.save();
+      ctx.fillStyle = 'rgba(26, 35, 126, 0.85)';
+      ctx.beginPath();
+      ctx.arc(rx, ry, 24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffd54f';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.restore();
+      this._drawCharacter(ctx, rx, ry + 4, col.character, {
+        facing: 'down',
+        walkCycle: Math.sin(col.animPhase) * 0.5,
+        isPlayer: false,
+        mini: true
+      });
+    });
+  }
+
+  _drawNpc(ctx, x, y, shirtColor, label, sunglasses = false) {
+    ctx.save();
+    ctx.fillStyle = shirtColor;
+    this._roundRect(ctx, x - 13, y - 4, 26, 22, 6, true, true, '#ffffff', shirtColor);
+    ctx.fillStyle = '#f2c29b';
+    ctx.beginPath();
+    ctx.arc(x, y - 13, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#1a1a2e';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    if (sunglasses) {
+      ctx.fillStyle = '#111827';
+      ctx.fillRect(x - 9, y - 16, 8, 4);
+      ctx.fillRect(x + 1, y - 16, 8, 4);
+    }
+    // Mini Santa hat
+    ctx.fillStyle = '#d32f2f';
+    ctx.beginPath();
+    ctx.moveTo(x - 10, y - 21);
+    ctx.lineTo(x + 10, y - 21);
+    ctx.lineTo(x + 4, y - 34);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(x - 11, y - 23, 22, 4);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 10px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, x, y + 30);
+    ctx.restore();
+  }
+
+  _drawCharacter(ctx, x, y, char, opts = {}) {
+    const app = char.appearance;
+    const scale = opts.mini ? 0.68 : 1.0;
+    const hScale = app.heightScale * scale;
+    const wScale = app.widthScale * scale;
+    const bob = opts.seated || this.reducedMotion ? 0 : Math.abs(Math.sin(opts.walkCycle || 0)) * 4;
+
+    ctx.save();
+    ctx.translate(x, y - bob);
+
+    // Shadow
+    if (!opts.mini) {
+      ctx.fillStyle = 'rgba(0,0,0,0.28)';
+      ctx.beginPath();
+      ctx.ellipse(0, 18 * scale + bob, 16 * wScale, 7 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Coffee boost / Player halo
+    if (opts.isPlayer) {
+      ctx.strokeStyle = opts.coffeeBoost ? '#ffca28' : 'rgba(255,255,255,0.85)';
+      ctx.lineWidth = opts.coffeeBoost ? 3.5 : 2;
+      ctx.beginPath();
+      ctx.ellipse(0, 18 * scale + bob, 19 * wScale, 9 * scale, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Legs
+    ctx.fillStyle = app.pantsColor;
+    ctx.fillRect(-9 * wScale, 8 * hScale, 7 * wScale, 12 * hScale);
+    ctx.fillRect(2 * wScale, 8 * hScale, 7 * wScale, 12 * hScale);
+
+    // Torso / Festive Sweater
+    const torsoW = 28 * wScale;
+    const torsoH = 26 * hScale;
+    this._roundRect(ctx, -torsoW / 2, -14 * hScale, torsoW, torsoH, 8, true, true, '#1a1a2e', app.shirtColor);
+
+    // Raul's cute belly highlight + Toyota festive motif
+    if (app.belly) {
+      ctx.fillStyle = 'rgba(255,255,255,0.16)';
+      ctx.beginPath();
+      ctx.ellipse(0, 2 * hScale, 10 * wScale, 7 * hScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Sweater festive chest stripe & badge
+    ctx.fillStyle = app.shirtAccent;
+    ctx.fillRect(-torsoW / 2 + 2, -4 * hScale, torsoW - 4, 6 * hScale);
+    if (!opts.mini) {
+      ctx.fillStyle = '#1a1a2e';
+      ctx.font = 'bold 7px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(app.shirtBadge, 0, 1.5 * hScale);
+    }
+
+    // Accessories
+    if (app.accessory === 'toolbelt') {
+      ctx.fillStyle = '#5d4037';
+      ctx.fillRect(-torsoW / 2, 6 * hScale, torsoW, 4);
+      ctx.fillStyle = '#ffd54f';
+      ctx.fillRect(-3, 5.5 * hScale, 6, 5);
+    } else if (app.accessory === 'soccer-scarf') {
+      ctx.fillStyle = '#c62828';
+      ctx.fillRect(-torsoW / 2 + 2, -14 * hScale, torsoW - 4, 5);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(4, -14 * hScale, 5, 11);
+    }
+
+    // Head
+    const headY = -24 * hScale;
+    const headR = 12 * scale;
+    ctx.fillStyle = app.skin;
+    ctx.beginPath();
+    ctx.arc(0, headY, headR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#1a1a2e';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Hair / Hat specific to each hero
+    if (app.hairStyle === 'bald') {
+      // Shiny bald highlight for Raul!
+      ctx.fillStyle = 'rgba(255,255,255,0.7)';
+      ctx.beginPath();
+      ctx.ellipse(-4, headY - 6, 4, 2, -0.4, 0, Math.PI * 2);
+      ctx.fill();
+      // Tilted Santa hat
+      ctx.fillStyle = '#d32f2f';
+      ctx.beginPath();
+      ctx.moveTo(-4, headY - 9);
+      ctx.lineTo(13, headY - 6);
+      ctx.lineTo(11, headY - 22);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(11, headY - 22, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (app.hat === 'grinch-ninja') {
+      // António: Dark short hair + festive Grinch-Green Ninja Hood!
+      ctx.fillStyle = '#2e7d32';
+      ctx.beginPath();
+      ctx.arc(0, headY - 2, headR + 1.5, Math.PI, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = app.hairColor;
+      ctx.fillRect(-7, headY - 10, 14, 4);
+      // Ninja headband
+      ctx.fillStyle = '#d32f2f';
+      ctx.fillRect(-headR, headY - 6, headR * 2, 3);
+    } else if (app.hairStyle === 'ponytail') {
+      // Micaela: Ponytail + call center headset!
+      ctx.fillStyle = app.hairColor;
+      ctx.beginPath();
+      ctx.arc(0, headY - 3, headR, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(11, headY - 4, 5, 8, 0.3, 0, Math.PI * 2);
+      ctx.fill();
+      // Headset band & mic
+      ctx.strokeStyle = '#111827';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(0, headY - 1, headR + 2, Math.PI, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = '#ff5252';
+      ctx.beginPath();
+      ctx.arc(-8, headY - 11, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      // Jorge: Styled dark hair + sunny Algarve sunglasses on forehead!
+      ctx.fillStyle = app.hairColor;
+      ctx.beginPath();
+      ctx.arc(0, headY - 3, headR, Math.PI, Math.PI * 2);
+      ctx.fill();
+      // Sunglasses resting on top
+      ctx.fillStyle = '#111827';
+      ctx.fillRect(-9, headY - 11, 7, 4);
+      ctx.fillRect(2, headY - 11, 7, 4);
+      ctx.fillStyle = '#ffd54f';
+      ctx.fillRect(-2, headY - 10, 4, 2);
+    }
+
+    // Eyes & expression
+    ctx.fillStyle = '#1a1a2e';
+    ctx.beginPath();
+    ctx.arc(-4 * scale, headY + 1, 1.8 * scale, 0, Math.PI * 2);
+    ctx.arc(4 * scale, headY + 1, 1.8 * scale, 0, Math.PI * 2);
+    ctx.fill();
+
+    // António's Grinch brows (soften when happy!)
+    if (char.id === 'antonio' && !opts.happy) {
+      ctx.strokeStyle = '#1b5e20';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-7, headY - 3);
+      ctx.lineTo(-2, headY - 1);
+      ctx.moveTo(7, headY - 3);
+      ctx.lineTo(2, headY - 1);
+      ctx.stroke();
+    }
+
+    // Smile
+    ctx.strokeStyle = '#1a1a2e';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    if (char.id === 'antonio' && !opts.happy && !opts.isWorking) {
+      ctx.moveTo(-3.5, headY + 6);
+      ctx.lineTo(3.5, headY + 5);
+    } else {
+      ctx.arc(0, headY + 4, 4 * scale, 0.1 * Math.PI, 0.9 * Math.PI);
+    }
+    ctx.stroke();
+
+    // Held item icon badge
+    if (opts.heldItem && ITEM_LABELS[opts.heldItem]) {
+      const item = ITEM_LABELS[opts.heldItem];
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(16, -6, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#1a1a2e';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.font = '15px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(item.icon, 16, -1);
+    }
+
+    // Name tag
+    if (!opts.mini) {
+      ctx.font = 'bold 11px system-ui, sans-serif';
+      const nw = ctx.measureText(char.name).width + 10;
+      this._roundRect(ctx, -nw / 2, 20 * scale, nw, 15, 6, true, false, null, 'rgba(17, 24, 39, 0.82)');
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.fillText(char.name, 0, 20 * scale + 11);
+    }
+
+    ctx.restore();
+  }
+
+  _drawMovePath(ctx, path) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255, 213, 79, 0.7)';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath();
+    path.forEach((pt, idx) => {
+      const px = pt.x * TILE_SIZE;
+      const py = pt.y * TILE_SIZE;
+      if (idx === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+    const last = path[path.length - 1];
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#ffd54f';
+    ctx.beginPath();
+    ctx.arc(last.x * TILE_SIZE, last.y * TILE_SIZE, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  _drawWorkProgress(ctx, engine) {
+    let ratio = 0;
+    if (engine.player.activeWork.isBoss && engine.boss) {
+      const phase = getCurrentBossPhase(engine.boss);
+      if (phase) ratio = engine.boss.workProgress / phase.duration;
+    } else {
+      const t = engine.tickets.find((tk) => tk.id === engine.player.activeWork.ticketId);
+      const step = getCurrentStep(t);
+      if (step) ratio = t.progress / step.duration;
+    }
+    ratio = Math.max(0, Math.min(1, ratio));
+
+    const px = engine.player.x * TILE_SIZE;
+    const py = engine.player.y * TILE_SIZE - 48;
+    ctx.save();
+    this._roundRect(ctx, px - 28, py - 7, 56, 14, 7, true, true, '#1a1a2e', '#263238');
+    ctx.fillStyle = '#66bb6a';
+    this._roundRect(ctx, px - 26, py - 5, 52 * ratio, 10, 5, true, false, null, '#66bb6a');
+    ctx.restore();
+  }
+
+  _drawSnow(ctx, dt) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+    for (const f of this.snowflakes) {
+      if (!this.reducedMotion) {
+        f.y += f.speed * dt;
+        f.x += Math.sin(this.time + f.r) * f.drift * dt;
+        if (f.y > CANVAS_HEIGHT) {
+          f.y = -6;
+          f.x = (f.x + 137) % CANVAS_WIDTH;
+        }
+        if (f.x < 0) f.x += CANVAS_WIDTH;
+        if (f.x > CANVAS_WIDTH) f.x -= CANVAS_WIDTH;
+      }
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  _drawBubble(ctx, bubble) {
+    ctx.save();
+    ctx.font = 'bold 12px system-ui, sans-serif';
+    const maxW = 240;
+    const words = bubble.text.split(' ');
+    const lines = [];
+    let current = '';
+    for (const w of words) {
+      const test = current ? `${current} ${w}` : w;
+      if (ctx.measureText(test).width > maxW - 18 && current) {
+        lines.push(current);
+        current = w;
+      } else {
+        current = test;
+      }
+    }
+    if (current) lines.push(current);
+
+    const textW = Math.max(...lines.map((l) => ctx.measureText(l).width));
+    const boxW = Math.min(maxW, Math.max(88, textW + 20));
+    const boxH = lines.length * 16 + 14;
+
+    let bx = bubble.x * TILE_SIZE - boxW / 2;
+    let by = bubble.y * TILE_SIZE - boxH - 12;
+    bx = Math.max(10, Math.min(CANVAS_WIDTH - boxW - 10, bx));
+    by = Math.max(10, Math.min(CANVAS_HEIGHT - boxH - 10, by));
+
+    const bgByStyle = {
+      speech: '#ffffff',
+      thought: '#fff8e1',
+      swear: '#ffebee',
+      alert: '#fff3e0',
+      success: '#e8f5e9',
+      info: '#e3f2fd'
+    };
+    const borderByStyle = {
+      speech: '#1a1a2e',
+      thought: '#f57f17',
+      swear: '#b71c1c',
+      alert: '#e65100',
+      success: '#1b5e20',
+      info: '#0d47a1'
+    };
+
+    const bg = bgByStyle[bubble.style] || '#ffffff';
+    const border = borderByStyle[bubble.style] || '#1a1a2e';
+
+    this._roundRect(ctx, bx, by, boxW, boxH, 10, true, true, border, bg);
+
+    // Bubble tail
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    const tailX = Math.max(bx + 14, Math.min(bx + boxW - 14, bubble.x * TILE_SIZE));
+    ctx.moveTo(tailX - 6, by + boxH - 1);
+    ctx.lineTo(tailX + 6, by + boxH - 1);
+    ctx.lineTo(tailX, by + boxH + 7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(tailX - 6, by + boxH);
+    ctx.lineTo(tailX, by + boxH + 7);
+    ctx.lineTo(tailX + 6, by + boxH);
+    ctx.stroke();
+
+    // High-contrast ink text
+    ctx.fillStyle = '#111827';
+    ctx.textAlign = 'center';
+    lines.forEach((line, idx) => {
+      ctx.fillText(line, bx + boxW / 2, by + 18 + idx * 16);
+    });
+    ctx.restore();
+  }
+
+  _roundRect(ctx, x, y, w, h, r, fill, stroke, strokeColor = '#1a1a2e', fillColor = null) {
+    if (w < 0) w = 0;
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+    if (fill) {
+      if (fillColor) ctx.fillStyle = fillColor;
+      ctx.fill();
+    }
+    if (stroke) {
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  }
+}
+
+// --- src/ui/shell.js ---
+function bootGame() {
+  const canvas = document.getElementById('game-canvas');
+  const hudLevel = document.getElementById('hud-level');
+  const hudScore = document.getElementById('hud-score');
+  const hudTimer = document.getElementById('hud-timer');
+  const hudHeld = document.getElementById('hud-held');
+  const hudCombo = document.getElementById('hud-combo');
+  const ticketsBar = document.getElementById('tickets-bar');
+  const btnAction = document.getElementById('btn-action');
+  const btnDash = document.getElementById('btn-dash');
+  const btnMute = document.getElementById('btn-mute');
+  const btnMotion = document.getElementById('btn-motion');
+  const btnPause = document.getElementById('btn-pause');
+  const btnHelp = document.getElementById('btn-help');
+
+  const menuDialog = document.getElementById('menu-dialog');
+  const heroGrid = document.getElementById('hero-grid');
+  const btnStartCampaign = document.getElementById('btn-start-campaign');
+
+  const modalDialog = document.getElementById('modal-dialog');
+  const modalTitle = document.getElementById('modal-title');
+  const modalBody = document.getElementById('modal-body');
+  const modalActions = document.getElementById('modal-actions');
+
+  const sound = new SoundEngine();
+  const renderer = new GameRenderer(canvas);
+  renderer.resizeForHiDPI();
+  window.addEventListener('resize', () => renderer.resizeForHiDPI());
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let effectsPaused = prefersReduced;
+  renderer.setReducedMotion(effectsPaused);
+  btnMotion.textContent = effectsPaused ? '❄️ Retomar Neve' : '❄️ Pausar Neve';
+
+  let selectedHeroId = 'raul';
+
+  const engine = new GameEngine({
+    onEvent: (type) => {
+      sound.play(type);
+      if (type === 'level_complete') {
+        showLevelCompleteModal();
+      } else if (type === 'level_failed') {
+        showLevelFailedModal();
+      } else if (type === 'victory') {
+        showVictoryModal();
+      }
+    }
+  });
+
+  function renderHeroCards() {
+    heroGrid.innerHTML = '';
+    for (const c of CHARACTERS) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `hero-card${c.id === selectedHeroId ? ' selected' : ''}`;
+      btn.setAttribute('aria-pressed', String(c.id === selectedHeroId));
+      btn.innerHTML = `
+        <span class="hero-name">${c.name}</span>
+        <span class="hero-role">${c.title}</span>
+        <span class="hero-trait">${c.tagline}</span>
+        <span class="hero-trait"><strong>Superpoder:</strong> ${c.traitSummary}</span>
+      `;
+      btn.addEventListener('click', () => {
+        selectedHeroId = c.id;
+        renderHeroCards();
+      });
+      heroGrid.appendChild(btn);
+    }
+  }
+
+  function openModal(title, bodyHtml, buttons) {
+    modalTitle.textContent = title;
+    modalBody.innerHTML = bodyHtml;
+    modalActions.innerHTML = '';
+    for (const b of buttons) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = b.className || '';
+      btn.textContent = b.label;
+      if (b.autofocus) btn.autofocus = true;
+      btn.addEventListener('click', () => {
+        if (b.closeFirst !== false && modalDialog.open) {
+          modalDialog.close();
+        }
+        if (b.onClick) b.onClick();
+      });
+      modalActions.appendChild(btn);
+    }
+    if (!modalDialog.open) {
+      modalDialog.showModal();
+    }
+  }
+
+  function showBriefingModal() {
+    const lvl = engine.level;
+    const colleagues = engine.remoteColleagues.map((c) => c.character.name).join(', ');
+    openModal(
+      `🎄 ${lvl.name}`,
+      `
+        <p><strong>${lvl.subtitle}</strong></p>
+        <div class="status-banner">${lvl.briefing}</div>
+        <p><strong>Em campo:</strong> ${engine.character.name} (${engine.character.title})</p>
+        <p><strong>No Call Center a apoiar:</strong> ${colleagues}</p>
+        <p><strong>Meta do turno:</strong> ${lvl.isBoss ? 'Levar o Microsoft Teams aos 100% de estabilidade!' : `${lvl.targetScore} pontos em ${lvl.duration}s`}</p>
+      `,
+      [
+        {
+          label: '🚀 Começar Turno!',
+          className: 'btn-primary',
+          autofocus: true,
+          onClick: () => {
+            sound.startFestiveLoop();
+            engine.beginPlayingLevel();
+          }
+        }
+      ]
+    );
+  }
+
+  function showLevelCompleteModal() {
+    const stars = engine.levelStars[engine.level.id] || 1;
+    const starText = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+    openModal(
+      `🎉 Turno Concluído! ${starText}`,
+      `
+        <p><strong>${engine.character.name}:</strong> "${engine.character.bubbles.success[0]}"</p>
+        <div class="status-banner">Pontuação do Turno: ${engine.score} pts • Total: ${engine.totalScore} pts</div>
+        <p>A equipa de Helpdesk mostrou mais uma vez quem carrega a Informática da PortoBay às costas!</p>
+      `,
+      [
+        {
+          label: '➡️ Próximo Turno',
+          className: 'btn-success',
+          autofocus: true,
+          onClick: () => {
+            engine.nextLevel();
+            showBriefingModal();
+          }
+        }
+      ]
+    );
+  }
+
+  function showLevelFailedModal() {
+    openModal(
+      '😅 Turno Complicado — Tenta Outra Vez!',
+      `
+        <p>${engine.level.isBoss ? 'O Microsoft Teams deu luta ao lado do CEO, mas já sabemos os truques dele!' : `Ficaste com ${engine.score} pts (meta: ${engine.level.targetScore} pts).`}</p>
+        <div class="status-banner">Dica do Jorge: "Há sempre solução! Já tentaste reiniciar?"</div>
+      `,
+      [
+        {
+          label: '🔁 Repetir Turno',
+          className: 'btn-primary',
+          autofocus: true,
+          onClick: () => engine.retryLevel()
+        },
+        {
+          label: '👥 Mudar Personagem',
+          onClick: () => {
+            engine.state = 'menu';
+            renderHeroCards();
+            menuDialog.showModal();
+          }
+        }
+      ]
+    );
+  }
+
+  function showVictoryModal() {
+    const summary = engine.getShareSummaryText();
+    openModal(
+      '🏆 FELIZ NATAL! TEAMS A FUNCIONAR!',
+      `
+        <p><strong>CEO da PortoBay:</strong> "Excelente trabalho! A videoconferência de Natal está impecável — a melhor equipa de IT Helpdesk de sempre!"</p>
+        <div class="status-banner"><strong>${engine.character.name}:</strong> "${engine.character.bubbles.victory}"</div>
+        <p>Partilha o teu resultado no Facebook com a equipa:</p>
+        <div class="share-box" id="share-text">${summary}</div>
+      `,
+      [
+        {
+          label: '📋 Copiar para Facebook',
+          className: 'btn-gold',
+          closeFirst: false,
+          onClick: async () => {
+            try {
+              await navigator.clipboard.writeText(summary);
+              const box = document.getElementById('share-text');
+              if (box) box.textContent = `${summary}\n\n✅ Copiado! Agora é só colar no Facebook!`;
+            } catch {
+              window.prompt('Copia o texto para o Facebook:', summary);
+            }
+          }
+        },
+        {
+          label: '🎄 Jogar Novamente',
+          className: 'btn-success',
+          autofocus: true,
+          onClick: () => {
+            engine.state = 'menu';
+            renderHeroCards();
+            menuDialog.showModal();
+          }
+        }
+      ]
+    );
+  }
+
+  function showHelpModal() {
+    const wasPlaying = engine.state === 'playing';
+    if (wasPlaying) engine.togglePause();
+    openModal(
+      '📖 Como Jogar — Já Reiniciou?',
+      `
+        <ul>
+          <li><strong>Teclado:</strong> Setas ou <code>WASD</code> para mover • <code>Espaço</code>/<code>E</code> para interagir • <code>Shift</code> para Dash.</li>
+          <li><strong>Telemóvel / Rato:</strong> Toca ou clica diretamente em qualquer estação ou ponto do chão para andar e interagir automaticamente!</li>
+          <li><strong>Fluxo:</strong> Segue os ícones <strong>!</strong> amarelos (onde atuar) e <strong>▼</strong> azuis (ferramenta necessária: Caixa de Ferramentas, Pen USB, Dongle Apple, Pedido Admin ou Logs PMS).</li>
+          <li><strong>Café de Natal ☕:</strong> Dá velocidade turbo no escritório ou recupera compostura ao lado do CEO!</li>
+        </ul>
+      `,
+      [
+        {
+          label: '👍 Entendido!',
+          className: 'btn-primary',
+          autofocus: true,
+          onClick: () => {
+            if (wasPlaying && engine.state === 'paused') engine.togglePause();
+          }
+        }
+      ]
+    );
+  }
+
+  // Input handling (Keyboard + Point & Click / Touch)
+  const keys = new Set();
+  window.addEventListener('keydown', (e) => {
+    if (menuDialog.open || modalDialog.open) return;
+    const k = e.key.toLowerCase();
+    if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) {
+      e.preventDefault();
+    }
+    if (k === ' ' || k === 'e') {
+      engine.interact();
+      return;
+    }
+    if (k === 'shift') {
+      engine.triggerDash();
+      return;
+    }
+    if (k === 'p' || k === 'escape') {
+      engine.togglePause();
+      if (engine.state === 'paused') {
+        openModal('⏸️ Jogo em Pausa', '<p>Pausa para um café natalício ou para verificar se o cliente já reiniciou.</p>', [
+          { label: '▶️ Continuar', className: 'btn-primary', autofocus: true, onClick: () => engine.togglePause() },
+          {
+            label: '👥 Escolher Personagem',
+            onClick: () => {
+              engine.state = 'menu';
+              renderHeroCards();
+              menuDialog.showModal();
+            }
+          }
+        ]);
+      }
+      return;
+    }
+    keys.add(k);
+  });
+
+  window.addEventListener('keyup', (e) => {
+    keys.delete(e.key.toLowerCase());
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (engine.state !== 'playing') return;
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = CANVAS_WIDTH / rect.width;
+    const scaleY = CANVAS_HEIGHT / rect.height;
+    const tx = ((e.clientX - rect.left) * scaleX) / (CANVAS_WIDTH / GRID_COLS);
+    const ty = ((e.clientY - rect.top) * scaleY) / (CANVAS_HEIGHT / GRID_ROWS);
+    engine.setMoveTarget(tx, ty);
+  });
+
+  btnAction.addEventListener('click', () => engine.interact());
+  btnDash.addEventListener('click', () => engine.triggerDash());
+  btnMute.addEventListener('click', () => {
+    const muted = sound.toggleMute();
+    btnMute.textContent = muted ? '🔇 Som Off' : '🔊 Som On';
+  });
+  btnMotion.addEventListener('click', () => {
+    effectsPaused = !effectsPaused;
+    renderer.setReducedMotion(effectsPaused);
+    btnMotion.textContent = effectsPaused ? '❄️ Retomar Neve' : '❄️ Pausar Neve';
+  });
+  btnHelp.addEventListener('click', showHelpModal);
+  btnPause.addEventListener('click', () => {
+    if (engine.state !== 'playing') return;
+    engine.togglePause();
+    openModal('⏸️ Jogo em Pausa', '<p>A equipa do Call Center está a segurar as chamadas enquanto fazes uma pausa!</p>', [
+      { label: '▶️ Retomar', className: 'btn-primary', autofocus: true, onClick: () => engine.togglePause() },
+      { label: '🔁 Reiniciar Turno', onClick: () => engine.retryLevel() }
+    ]);
+  });
+
+  btnStartCampaign.addEventListener('click', () => {
+    menuDialog.close();
+    engine.startNewCampaign(selectedHeroId);
+    showBriefingModal();
+  });
+
+  menuDialog.addEventListener('cancel', (e) => {
+    if (engine.state === 'menu') {
+      e.preventDefault();
+    }
+  });
+
+  modalDialog.addEventListener('close', () => {
+    modalDialog.returnValue = '';
+    if (engine.state === 'paused') {
+      engine.togglePause();
+    }
+  });
+
+  // Render HUD every few frames
+  let hudTimerAcc = 0;
+  function updateHud() {
+    hudLevel.textContent = `🎄 Turno ${engine.level.id}/5`;
+    hudScore.textContent = `⭐ ${engine.score} / ${engine.level.targetScore}`;
+    const sec = Math.ceil(engine.timeLeft);
+    hudTimer.textContent = `⏱️ ${sec}s`;
+    hudTimer.classList.toggle('urgent', sec <= 15 && engine.state === 'playing');
+    const heldInfo = engine.player.heldItem ? ITEM_LABELS[engine.player.heldItem] : null;
+    hudHeld.textContent = heldInfo ? `🎒 ${heldInfo.icon} ${heldInfo.name}` : '🎒 Mãos livres';
+    hudCombo.textContent = engine.combo >= 2 ? `🔥 Combo x${engine.combo}` : `👤 ${engine.character.name}`;
+
+    if (engine.level.isBoss && engine.boss) {
+      const phase = getCurrentBossPhase(engine.boss);
+      const compClass = engine.boss.composure < 35 ? 'danger' : engine.boss.composure < 60 ? 'warn' : '';
+      ticketsBar.innerHTML = `
+        <div class="boss-banner">
+          <div>
+            <strong>💻 ${phase ? phase.title : 'Teams Pronto!'}</strong>
+            <div class="ticket-step">${phase ? phase.description : 'Vitória!'}</div>
+          </div>
+          <div>
+            <div class="ticket-head"><span>Estabilidade Teams</span><span>${Math.round(engine.boss.stability)}%</span></div>
+            <div class="meter"><div class="meter-fill" style="inline-size:${engine.boss.stability}%"></div></div>
+          </div>
+          <div>
+            <div class="ticket-head"><span>Compostura ao lado do CEO</span><span>${Math.round(engine.boss.composure)}%</span></div>
+            <div class="meter"><div class="meter-fill ${compClass}" style="inline-size:${engine.boss.composure}%"></div></div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (engine.tickets.length === 0) {
+      ticketsBar.innerHTML = '<div class="ticket-card"><div class="ticket-head"><span>🎄 Tudo calmo por agora...</span><span>✨</span></div><div class="ticket-step">Prepara-te! Já vai tocar o próximo telefone!</div></div>';
+      return;
+    }
+
+    ticketsBar.innerHTML = engine.tickets
+      .map((t) => {
+        const step = getCurrentStep(t);
+        const pct = Math.max(0, Math.min(100, (t.patience / t.maxPatience) * 100));
+        const fillClass = pct < 30 ? 'danger' : pct < 55 ? 'warn' : '';
+        const cardClass = t.category === 'apple' ? 'apple' : t.category === 'special_graca' ? 'graca' : '';
+        return `
+          <div class="ticket-card ${cardClass}">
+            <div class="ticket-head">
+              <span>${t.icon} ${t.title}</span>
+              <span>${Math.ceil(t.patience)}s</span>
+            </div>
+            <div class="ticket-step">${step ? step.action : 'Concluído'}</div>
+            <div class="meter"><div class="meter-fill ${fillClass}" style="inline-size:${pct}%"></div></div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  let lastTs = performance.now();
+  function frame(ts) {
+    const dt = Math.min((ts - lastTs) / 1000, 0.1);
+    lastTs = ts;
+
+    let dx = 0;
+    let dy = 0;
+    if (keys.has('arrowleft') || keys.has('a')) dx -= 1;
+    if (keys.has('arrowright') || keys.has('d')) dx += 1;
+    if (keys.has('arrowup') || keys.has('w')) dy -= 1;
+    if (keys.has('arrowdown') || keys.has('s')) dy += 1;
+
+    engine.update(dt, { dx, dy });
+    renderer.render(engine, dt);
+
+    hudTimerAcc += dt;
+    if (hudTimerAcc >= 0.12) {
+      hudTimerAcc = 0;
+      updateHud();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  renderHeroCards();
+  updateHud();
+  menuDialog.showModal();
+  requestAnimationFrame(frame);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  bootGame();
+});
+})();
+  </script>
+</body>
+</html>
