@@ -708,37 +708,50 @@ export class GameRenderer {
       // Ninja headband
       ctx.fillStyle = '#d32f2f';
       ctx.fillRect(-headR, headY - 6, headR * 2, 3);
-    } else if (app.hairStyle === 'ponytail') {
-      // Micaela: Ponytail + call center headset!
+    } else if (app.hairStyle === 'wavy-shoulder') {
+      // Micaela (late 20s/early 30s): Wavy dark-brown shoulder-length hair + call-center headset!
       ctx.fillStyle = app.hairColor;
+      // Back wavy locks draping down to shoulders on both sides
       ctx.beginPath();
-      ctx.arc(0, headY - 3, headR, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.ellipse(-10 * scale, headY + 6 * scale, 5.5 * scale, 11 * scale, 0.16, 0, Math.PI * 2);
+      ctx.ellipse(10 * scale, headY + 6 * scale, 5.5 * scale, 11 * scale, -0.16, 0, Math.PI * 2);
       ctx.fill();
+      // Subtle wavy curls at shoulder tips
       ctx.beginPath();
-      ctx.ellipse(11, headY - 4, 5, 8, 0.3, 0, Math.PI * 2);
+      ctx.arc(-11 * scale, headY + 14 * scale, 4 * scale, 0, Math.PI * 2);
+      ctx.arc(11 * scale, headY + 14 * scale, 4 * scale, 0, Math.PI * 2);
       ctx.fill();
-      // Headset band & mic
+      // Crown & parted bangs
+      ctx.beginPath();
+      ctx.arc(0, headY - 3 * scale, headR + 1, Math.PI * 0.95, Math.PI * 2.05);
+      ctx.fill();
+      // Headset band & festive mini bow
       ctx.strokeStyle = '#111827';
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 2.4;
       ctx.beginPath();
-      ctx.arc(0, headY - 1, headR + 2, Math.PI, Math.PI * 2);
+      ctx.arc(0, headY - 1 * scale, headR + 2.5, Math.PI, Math.PI * 2);
       ctx.stroke();
       ctx.fillStyle = '#ff5252';
       ctx.beginPath();
-      ctx.arc(-8, headY - 11, 3.5, 0, Math.PI * 2);
+      ctx.arc(-8 * scale, headY - 11 * scale, 3.3 * scale, 0, Math.PI * 2);
       ctx.fill();
     } else {
-      // Jorge: Styled dark hair + sunny Algarve sunglasses on forehead!
+      // Jorge (40s): Short brown hair + subtle 40s stubble + sunny Algarve sunglasses on forehead!
       ctx.fillStyle = app.hairColor;
       ctx.beginPath();
-      ctx.arc(0, headY - 3, headR, Math.PI, Math.PI * 2);
+      ctx.arc(0, headY - 3 * scale, headR, Math.PI * 0.98, Math.PI * 2.02);
+      ctx.fill();
+      // Subtle friendly 40s stubble shadow along chin
+      ctx.fillStyle = 'rgba(78, 52, 46, 0.22)';
+      ctx.beginPath();
+      ctx.arc(0, headY + 4 * scale, 9 * scale, 0.15 * Math.PI, 0.85 * Math.PI);
       ctx.fill();
       // Sunglasses resting on top
       ctx.fillStyle = '#111827';
-      ctx.fillRect(-9, headY - 11, 7, 4);
-      ctx.fillRect(2, headY - 11, 7, 4);
+      ctx.fillRect(-9 * scale, headY - 11 * scale, 7 * scale, 4 * scale);
+      ctx.fillRect(2 * scale, headY - 11 * scale, 7 * scale, 4 * scale);
       ctx.fillStyle = '#ffd54f';
-      ctx.fillRect(-2, headY - 10, 4, 2);
+      ctx.fillRect(-2 * scale, headY - 10 * scale, 4 * scale, 2 * scale);
     }
 
     // Eyes & expression

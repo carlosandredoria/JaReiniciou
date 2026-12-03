@@ -10,7 +10,14 @@ Escolhe entre **Raul, António, Micaela ou Jorge** — enquanto os outros 3 cole
 ## 🎮 Como Jogar
 
 - **Standalone (Offline):** Basta abrir [`index.html`](index.html) diretamente em qualquer browser moderno (Chrome, Edge, Safari, Firefox). Zero instalações!
-- **Partilhar no Facebook:** Publica o repositório no **GitHub Pages** (`Settings → Pages → Branch: main / root`) e partilha o URL no Facebook — o jogo já inclui metadados **Open Graph** + imagem de capa [`assets/og-preview.jpg`](assets/og-preview.jpg) e controlos táteis para telemóvel!
+- **Alojar no Teu Site & Partilhar no Facebook:**
+  1. Se já souberes o URL público onde vais alojar o jogo, corre o build com `PUBLIC_URL` para gerar as metatags absolutas que o Facebook prefere:
+     ```bash
+     # PowerShell
+     $env:PUBLIC_URL="https://teusite.pt/jareiniciou"; npm run build
+     ```
+  2. Faz upload de [`index.html`](index.html) e da pasta [`assets/og-preview.jpg`](assets/og-preview.jpg) para o servidor.
+  3. (Opcional) Cola o link no **Facebook Sharing Debugger** para pré-carregar a imagem de capa antes de partilhar!
 
 ### Controlos
 - **Teclado (Desktop):** `Setas` ou `WASD` para mover • `Espaço` / `E` para interagir • `Shift` para Dash • `P` / `Esc` para pausa.

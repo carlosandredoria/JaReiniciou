@@ -22,6 +22,7 @@ export const CHARACTERS = [
       ceoCalmBonus: 1.0
     },
     appearance: {
+      ageGroup: '40s',
       heightScale: 0.9,
       widthScale: 1.08,
       belly: true,
@@ -89,6 +90,7 @@ export const CHARACTERS = [
       ceoCalmBonus: 1.05
     },
     appearance: {
+      ageGroup: 'late20s-early30s',
       heightScale: 1.16,
       widthScale: 0.88,
       belly: false,
@@ -156,12 +158,13 @@ export const CHARACTERS = [
       ceoCalmBonus: 1.1
     },
     appearance: {
+      ageGroup: 'late20s-early30s',
       heightScale: 0.9,
       widthScale: 0.86,
       belly: false,
       skin: '#f5caa7',
-      hairStyle: 'ponytail',
-      hairColor: '#5d3a24',
+      hairStyle: 'wavy-shoulder',
+      hairColor: '#3a2216',
       shirtColor: '#00838f',
       shirtAccent: '#e0f7fa',
       shirtBadge: 'ZEN',
@@ -223,12 +226,13 @@ export const CHARACTERS = [
       ceoCalmBonus: 1.35
     },
     appearance: {
+      ageGroup: '40s',
       heightScale: 0.92,
       widthScale: 1.12,
       belly: false,
       skin: '#e8b384',
-      hairStyle: 'styled-short',
-      hairColor: '#2c1e16',
+      hairStyle: 'short-brown-40s',
+      hairColor: '#5c3d28',
       shirtColor: '#f57c00',
       shirtAccent: '#fff3e0',
       shirtBadge: 'SOL',

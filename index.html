@@ -8,8 +8,7 @@
   <meta property="og:title" content="Já Reiniciou? — PortoBay IT Helpdesk (Especial de Natal)">
   <meta property="og:description" content="Chamadas da D. Graça, Macs do Marketing, Firewalls da CSI, Host PMS da CORE e o Boss Final: Microsoft Teams no Gabinete do CEO!">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://carlosandredoria.github.io/JaReiniciou/">
-  <meta property="og:image" content="https://carlosandredoria.github.io/JaReiniciou/assets/og-preview.jpg">
+  <meta property="og:image" content="assets/og-preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23b91c1c%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2236%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%84%3C%2Ftext%3E%3C%2Fsvg%3E">
   <style>
@@ -489,6 +488,7 @@ const CHARACTERS = [
       ceoCalmBonus: 1.0
     },
     appearance: {
+      ageGroup: '40s',
       heightScale: 0.9,
       widthScale: 1.08,
       belly: true,
@@ -556,6 +556,7 @@ const CHARACTERS = [
       ceoCalmBonus: 1.05
     },
     appearance: {
+      ageGroup: 'late20s-early30s',
       heightScale: 1.16,
       widthScale: 0.88,
       belly: false,
@@ -623,12 +624,13 @@ const CHARACTERS = [
       ceoCalmBonus: 1.1
     },
     appearance: {
+      ageGroup: 'late20s-early30s',
       heightScale: 0.9,
       widthScale: 0.86,
       belly: false,
       skin: '#f5caa7',
-      hairStyle: 'ponytail',
-      hairColor: '#5d3a24',
+      hairStyle: 'wavy-shoulder',
+      hairColor: '#3a2216',
       shirtColor: '#00838f',
       shirtAccent: '#e0f7fa',
       shirtBadge: 'ZEN',
@@ -690,12 +692,13 @@ const CHARACTERS = [
       ceoCalmBonus: 1.35
     },
     appearance: {
+      ageGroup: '40s',
       heightScale: 0.92,
       widthScale: 1.12,
       belly: false,
       skin: '#e8b384',
-      hairStyle: 'styled-short',
-      hairColor: '#2c1e16',
+      hairStyle: 'short-brown-40s',
+      hairColor: '#5c3d28',
       shirtColor: '#f57c00',
       shirtAccent: '#fff3e0',
       shirtBadge: 'SOL',
@@ -3006,37 +3009,50 @@ class GameRenderer {
       // Ninja headband
       ctx.fillStyle = '#d32f2f';
       ctx.fillRect(-headR, headY - 6, headR * 2, 3);
-    } else if (app.hairStyle === 'ponytail') {
-      // Micaela: Ponytail + call center headset!
+    } else if (app.hairStyle === 'wavy-shoulder') {
+      // Micaela (late 20s/early 30s): Wavy dark-brown shoulder-length hair + call-center headset!
       ctx.fillStyle = app.hairColor;
+      // Back wavy locks draping down to shoulders on both sides
       ctx.beginPath();
-      ctx.arc(0, headY - 3, headR, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.ellipse(-10 * scale, headY + 6 * scale, 5.5 * scale, 11 * scale, 0.16, 0, Math.PI * 2);
+      ctx.ellipse(10 * scale, headY + 6 * scale, 5.5 * scale, 11 * scale, -0.16, 0, Math.PI * 2);
       ctx.fill();
+      // Subtle wavy curls at shoulder tips
       ctx.beginPath();
-      ctx.ellipse(11, headY - 4, 5, 8, 0.3, 0, Math.PI * 2);
+      ctx.arc(-11 * scale, headY + 14 * scale, 4 * scale, 0, Math.PI * 2);
+      ctx.arc(11 * scale, headY + 14 * scale, 4 * scale, 0, Math.PI * 2);
       ctx.fill();
-      // Headset band & mic
+      // Crown & parted bangs
+      ctx.beginPath();
+      ctx.arc(0, headY - 3 * scale, headR + 1, Math.PI * 0.95, Math.PI * 2.05);
+      ctx.fill();
+      // Headset band & festive mini bow
       ctx.strokeStyle = '#111827';
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 2.4;
       ctx.beginPath();
-      ctx.arc(0, headY - 1, headR + 2, Math.PI, Math.PI * 2);
+      ctx.arc(0, headY - 1 * scale, headR + 2.5, Math.PI, Math.PI * 2);
       ctx.stroke();
       ctx.fillStyle = '#ff5252';
       ctx.beginPath();
-      ctx.arc(-8, headY - 11, 3.5, 0, Math.PI * 2);
+      ctx.arc(-8 * scale, headY - 11 * scale, 3.3 * scale, 0, Math.PI * 2);
       ctx.fill();
     } else {
-      // Jorge: Styled dark hair + sunny Algarve sunglasses on forehead!
+      // Jorge (40s): Short brown hair + subtle 40s stubble + sunny Algarve sunglasses on forehead!
       ctx.fillStyle = app.hairColor;
       ctx.beginPath();
-      ctx.arc(0, headY - 3, headR, Math.PI, Math.PI * 2);
+      ctx.arc(0, headY - 3 * scale, headR, Math.PI * 0.98, Math.PI * 2.02);
+      ctx.fill();
+      // Subtle friendly 40s stubble shadow along chin
+      ctx.fillStyle = 'rgba(78, 52, 46, 0.22)';
+      ctx.beginPath();
+      ctx.arc(0, headY + 4 * scale, 9 * scale, 0.15 * Math.PI, 0.85 * Math.PI);
       ctx.fill();
       // Sunglasses resting on top
       ctx.fillStyle = '#111827';
-      ctx.fillRect(-9, headY - 11, 7, 4);
-      ctx.fillRect(2, headY - 11, 7, 4);
+      ctx.fillRect(-9 * scale, headY - 11 * scale, 7 * scale, 4 * scale);
+      ctx.fillRect(2 * scale, headY - 11 * scale, 7 * scale, 4 * scale);
       ctx.fillStyle = '#ffd54f';
-      ctx.fillRect(-2, headY - 10, 4, 2);
+      ctx.fillRect(-2 * scale, headY - 10 * scale, 4 * scale, 2 * scale);
     }
 
     // Eyes & expression

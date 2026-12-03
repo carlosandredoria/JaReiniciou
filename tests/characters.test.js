@@ -33,19 +33,25 @@ test('each character has distinct gameplay specialties matching design', () => {
   assert.ok(raul.stats.hardwareSpeed > micaela.stats.hardwareSpeed);
   assert.equal(raul.appearance.shirtBadge, 'TOYOTA');
   assert.equal(raul.appearance.hairStyle, 'bald');
+  assert.equal(raul.appearance.ageGroup, '40s');
 
   assert.ok(antonio.stats.remoteSpeed > raul.stats.remoteSpeed);
   assert.ok(antonio.stats.csiSpeed > raul.stats.csiSpeed);
   assert.equal(antonio.appearance.hat, 'grinch-ninja');
   assert.ok(antonio.appearance.heightScale > raul.appearance.heightScale);
+  assert.equal(antonio.appearance.ageGroup, 'late20s-early30s');
 
   assert.ok(micaela.stats.softwareSpeed > raul.stats.softwareSpeed);
   assert.equal(micaela.stats.zenShield, true);
   assert.ok(micaela.stats.dashCooldown < 1.0);
+  assert.equal(micaela.appearance.hairStyle, 'wavy-shoulder');
+  assert.equal(micaela.appearance.ageGroup, 'late20s-early30s');
 
   assert.ok(jorge.stats.patienceBonus > raul.stats.patienceBonus);
   assert.ok(jorge.stats.ceoCalmBonus > raul.stats.ceoCalmBonus);
   assert.ok(jorge.stats.scoreBonus > 1.1);
+  assert.equal(jorge.appearance.hairStyle, 'short-brown-40s');
+  assert.equal(jorge.appearance.ageGroup, '40s');
 });
 
 test('jokes bank includes PortoBay inside jokes and pickRandom returns valid entries', () => {

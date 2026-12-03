@@ -14,11 +14,20 @@ test('buildStandaloneHtml creates a valid standalone index.html with Facebook Op
 
   const html = fs.readFileSync(result.outPath, 'utf8');
 
-  // Verify Facebook Open Graph metadata & cover image asset
+  // Verify Facebook Open Graph metadata & cover image asset (default relative path)
   assert.ok(html.includes('property="og:title"'));
   assert.ok(html.includes('property="og:description"'));
-  assert.ok(html.includes('property="og:image" content="https://carlosandredoria.github.io/JaReiniciou/assets/og-preview.jpg"'));
+  assert.ok(html.includes('property="og:image" content="assets/og-preview.jpg"'));
   assert.ok(fs.existsSync(path.join(ROOT, 'assets/og-preview.jpg')));
+
+  // Verify custom PUBLIC_URL produces absolute Open Graph tags for external site hosting
+  buildStandaloneHtml(ROOT, { publicUrl: 'https://exemplo.pt/jareiniciou/' });
+  const customHtml = fs.readFileSync(result.outPath, 'utf8');
+  assert.ok(customHtml.includes('property="og:url" content="https://exemplo.pt/jareiniciou/"'));
+  assert.ok(customHtml.includes('property="og:image" content="https://exemplo.pt/jareiniciou/assets/og-preview.jpg"'));
+
+  // Restore default portable relative build
+  buildStandaloneHtml(ROOT, { publicUrl: '' });
 
   // Verify standalone (no external script src or stylesheet link)
   assert.equal(/<script[^>]+src=/i.test(html), false, 'Standalone HTML must not depend on external scripts');

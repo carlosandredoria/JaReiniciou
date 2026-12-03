@@ -28,7 +28,7 @@ export function stripModuleSyntax(code) {
     .replace(/^\s*export\s+(?=(const|let|var|function|class)\b)/gm, '');
 }
 
-export function buildStandaloneHtml(rootDir = ROOT) {
+export function buildStandaloneHtml(rootDir = ROOT, { publicUrl = process.env.PUBLIC_URL || '' } = {}) {
   const css = fs.readFileSync(path.join(rootDir, 'src/ui/styles.css'), 'utf8');
   const jsParts = MODULE_ORDER.map((relPath) => {
     const raw = fs.readFileSync(path.join(rootDir, relPath), 'utf8');
@@ -44,6 +44,10 @@ export function buildStandaloneHtml(rootDir = ROOT) {
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#b91c1c"/><text x="32" y="44" font-size="36" text-anchor="middle">🎄</text></svg>'
   );
 
+  const normalizedBase = publicUrl.replace(/\/+$/, '');
+  const ogImageUrl = normalizedBase ? `${normalizedBase}/assets/og-preview.jpg` : 'assets/og-preview.jpg';
+  const ogUrlMeta = normalizedBase ? `\n  <meta property="og:url" content="${normalizedBase}/">` : '';
+
   const html = `<!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -53,9 +57,8 @@ export function buildStandaloneHtml(rootDir = ROOT) {
   <meta name="description" content="Jogo arcade estilo Overcooked do IT Helpdesk da PortoBay no Natal! Joga com o Raul, António, Micaela ou Jorge e salva o Microsoft Teams do CEO!">
   <meta property="og:title" content="Já Reiniciou? — PortoBay IT Helpdesk (Especial de Natal)">
   <meta property="og:description" content="Chamadas da D. Graça, Macs do Marketing, Firewalls da CSI, Host PMS da CORE e o Boss Final: Microsoft Teams no Gabinete do CEO!">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://carlosandredoria.github.io/JaReiniciou/">
-  <meta property="og:image" content="https://carlosandredoria.github.io/JaReiniciou/assets/og-preview.jpg">
+  <meta property="og:type" content="website">${ogUrlMeta}
+  <meta property="og:image" content="${ogImageUrl}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,${faviconSvg}">
   <style>
