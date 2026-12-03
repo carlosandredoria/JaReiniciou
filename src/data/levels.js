@@ -2,16 +2,16 @@ export const LEVELS = [
   {
     id: 1,
     name: 'Turno 1: Manhã no Call Center',
-    subtitle: 'Chamadas remotas, "Já reiniciou?" e um susto nostálgico...',
+    subtitle: 'Chamadas remotas, "Já reiniciou?" e despiste via Ninja RMM!',
     duration: 65,
     targetScore: 220,
     starThresholds: [220, 360, 500],
     maxActiveTickets: 3,
     spawnInterval: 6.2,
-    allowedTypes: ['remote_reboot', 'remote_ninja', 'dona_graca'],
+    allowedTypes: ['remote_reboot', 'remote_ninja'],
     unlockedZones: ['helpdesk'],
     isBoss: false,
-    briefing: 'Começa calmo! Atende os telefones no Call Center e resolve problemas à distância no PC Remoto. Cuidado com a linha da D. Graça!'
+    briefing: 'Começa calmo! Atende os telefones no Call Center e resolve problemas à distância no PC Remoto ("Já reiniciou?" e Ninja RMM).'
   },
   {
     id: 2,
@@ -36,8 +36,9 @@ export const LEVELS = [
     starThresholds: [460, 680, 920],
     maxActiveTickets: 4,
     spawnInterval: 5.4,
-    allowedTypes: ['remote_ninja', 'desk_hardware', 'desk_apple', 'escalate_csi', 'escalate_core', 'dona_graca'],
+    allowedTypes: ['remote_ninja', 'desk_hardware', 'desk_apple', 'escalate_csi', 'escalate_core'],
     unlockedZones: ['helpdesk', 'it_wings'],
+    donaGracaEventAt: 18,
     isBoss: false,
     briefing: 'Chegaram tickets pesados! Para a CSI abrir a Firewall leva o Pedido Admin. Para a CORE aceitar o Host PMS leva os Logs de Prova (senão devolvem ao Helpdesk!).'
   },

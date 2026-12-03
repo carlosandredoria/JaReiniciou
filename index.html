@@ -353,6 +353,19 @@ dialog::backdrop {
   background: #fef3c7;
 }
 
+.hero-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hero-portrait {
+  inline-size: 64px;
+  block-size: 64px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
 .hero-name {
   font-size: 1.1rem;
   font-weight: 800;
@@ -508,27 +521,35 @@ const CHARACTERS = [
         'Járeiniciast’isso?!',
         'Toyota nunca dá erro destes!',
         'Dá-me a chave Philips q’eu trat’já!',
-        'Bora’mbora q’isto não se arranja sozinho!'
+        'Bora’mbora q’isto não se arranja sozinho!',
+        'Tantos anos nisto e ainda desligam a ficha!',
+        'Um Yaris tem mais estabilidade q’esta rede!'
       ],
       work: [
         'Tira’mãos q’eu faço num instant’!',
         'P’ra mim hardware é brincadeira!',
-        'Aperta aqui, reinicia ali... feito!'
+        'Aperta aqui, reinicia ali... feito!',
+        'Chave estrela, sopro no conector e já tá!',
+        'Não mexe q’eu já vi este filme mil vezes!'
       ],
       swear: [
         '#@!%& quem inventou este cabo?!',
         '$#%@! OUTRO APPLE?!',
-        '#@!&% atualizações no Natal!'
+        '#@!&% atualizações na véspera de Natal!',
+        '$#@!% isto c’um Toyota não acontecia!'
       ],
       success: [
         'Tá’novo! Anda lá próximo!',
         'Vês? Bastava saber mexer!',
-        'Funciona melhor q’um Corolla!'
+        'Funciona melhor q’um Corolla!',
+        'Despachado em tempo recorde!'
       ],
       remoteSupport: [
         'Não percebeste o q’eu disse? REINICIA!',
         'Pega na chave estrela e dá-lhe!',
-        'Cuidado c’os gajos da CSI, já vou aí!'
+        'Cuidado c’os gajos da CSI, já vou aí!',
+        'Traz cá esse cabo q’eu cravo-o num segundo!',
+        'O resto da Informática foi passear outra vez?! #@!'
       ],
       victory: 'Bora’mbora! Teams a bombar, agora Toyota e ceia de Natal!'
     }
@@ -576,27 +597,35 @@ const CHARACTERS = [
         'Festa de Natal no escritório? Passo. 🍺',
         'No Ninja resolvo isto em 3 segundos...',
         'Sonho: cerveja, avião e bola no pé 🍺✈️⚽',
-        'Não quero confusões, só fechar tickets...'
+        'Não quero confusões, só fechar tickets...',
+        'Se me convidarem para o karaoke, desapareço!',
+        'Um bilhete de avião agora sabia tão bem... ✈️'
       ],
       work: [
         'Acesso remoto via Ninja... pimba!',
         'Hmph! Deixa comigo antes q’estraguem.',
-        'CSI a bloquear portas outra vez?!'
+        'CSI a bloquear portas outra vez?!',
+        'Script no Ninja a correr... magia silenciosa.',
+        'Pronto, vá, eu trato disso antes que chore!'
       ],
       swear: [
         '#@!% Firewall da CSI outra vez!',
         'Quem pediu um Mac p’ro Natal?! $#@!',
-        'Hmph... #&@! tá bem, eu ajudo!'
+        'Hmph... #&@! tá bem, eu ajudo!',
+        'Mais música de Natal no corredor?! #&@!'
       ],
       success: [
         'Hmph! Pronto, já está. De nada! 🙂',
         'Vá lá... até não custou nada!',
-        'Ninja RMM nunca falha. 🍺'
+        'Ninja RMM nunca falha. 🍺',
+        'Pronto, já podes sorrir. Agora deixa-me em paz! 🙂'
       ],
       remoteSupport: [
         'Já corri um script no Ninja por ti!',
         'Festa não vou, mas seguro-te as chamadas!',
-        'Se for da CSI, diz que fui eu!'
+        'Se for da CSI, diz que fui eu!',
+        'No fim do turno pago uma imperial a quem fechar mais tickets! 🍺',
+        'Bola no chão e calma, o Helpdesk resolve tudo! ⚽'
       ],
       victory: 'Pronto, admito... hoje até vou ao brinde de Natal! Se houver cerveja! 🍺'
     }
@@ -644,27 +673,35 @@ const CHARACTERS = [
         'Ah, estava a tocar o telefone? Já atendo! 🎧',
         'Passou aqui uma rena ou era o Raul?',
         'Em Lisboa isto era igual... calma total! ✨',
-        'Software na secretária é o meu habitat!'
+        'Software na secretária é o meu habitat!',
+        'Espera... já é dezembro?! Que bonita a árvore!',
+        'Treino de cardio hoje: 100 cliques por minuto! 🏃‍♀️'
       ],
       work: [
         'Tudo sob controlo na minha bolha Zen...',
         'Dois cliques no teclado e fica novo!',
-        'Respira fundo... atualizar... pronto!'
+        'Respira fundo... atualizar... pronto!',
+        'Com calma e boa música no headset faz-se tudo!',
+        'Olha, nem precisei de levantar o ritmo cardíaco!'
       ],
       swear: [
         'Ui... um Mac? Espera, onde está o botão? 😅',
         'Oh não, #!*@ outra password expirada!',
-        'Calma... não vou perder o meu Zen!'
+        'Calma... não vou perder o meu Zen!',
+        'Ai espera, o que é que está a apitar?! 😅'
       ],
       success: [
         'Resolvido sem sequer suar! 🏃‍♀️✨',
         'Vês? Com calma vai tudo ao sítio!',
-        'Mais um fechado! Nem dei pelo caos!'
+        'Mais um fechado! Nem dei pelo caos!',
+        'Equilíbrio total, ticket fechado! ✨'
       ],
       remoteSupport: [
         'Espera, o que aconteceu? Já fechei 2 tickets!',
         'Vai lá, eu fico na secretária tranquila! 🎧',
-        'Alguém viu a impressora? Ah, já arranjei!'
+        'Alguém viu a impressora? Ah, já arranjei!',
+        'Estava a correr algum alarme? Eu estava super focada! ✨',
+        'Boa corrida lá fora, eu seguro o escritório!'
       ],
       victory: 'Espera, era o Boss Final? Foi tão tranquilo! Feliz Natal pessoal! 🎄✨'
     }
@@ -712,27 +749,35 @@ const CHARACTERS = [
         'Confia em mim, isto agora vai voar! 😎',
         'No Algarve resolvíamos isto à beira-mar!',
         'Há sempre solução, meu amigo!',
-        'Isso são os gajos da Microsoft, normal!'
+        'Isso são os gajos da Microsoft, normal!',
+        'Um sorriso e um reboot curam 99% dos problemas!',
+        'Fica descansado que comigo é serviço 5 estrelas!'
       ],
       work: [
         'Olha, até vai ficar melhor que novo!',
         'Só um toque de mestre e fica 5 estrelas!',
-        'Vês este cabo? Edição especial PortoBay!'
+        'Vês este cabo? Edição especial PortoBay!',
+        'Confia no processo, isto é alta engenharia!',
+        'Já vais ver, até o Excel vai agradecer!'
       ],
       swear: [
         'Eish, um Apple?! Nem eu vendo isto! #@$!',
         'Os gajos da Microsoft hoje esmeraram-se! %#!',
-        'Calma chefe, é só um detalhe técnico!'
+        'Calma chefe, é só um detalhe técnico!',
+        'Isto não é bug, é... funcionalidade surpresa! #@!'
       ],
       success: [
         'Eu não disse que havia sempre solução? 😎',
         'Serviço VIP! Até merece bolo-rei!',
-        'Se eu vendo isto, arranjo qualquer coisa!'
+        'Se eu vendo isto, arranjo qualquer coisa!',
+        'Impecável! Até parece magia do Algarve! ☀️'
       ],
       remoteSupport: [
         'Não percebeste o que o Raul explicou? Eu traduzo!',
         'Diz ao cliente que fui eu que garanti! 😎',
-        'Enquanto os outros passeiam, nós brilhamos!'
+        'Enquanto os outros passeiam, nós brilhamos!',
+        'Já convenci a Receção de que a impressora só estava a aquecer!',
+        'Força nisso, equipa — com conversa boa tudo se resolve!'
       ],
       victory: 'Eu disse que havia sempre solução, Sr. CEO! O Teams agora até faz café! 😎🎄'
     }
@@ -750,50 +795,101 @@ const JOKES = {
     'Helpdesk a carregar a Informática às costas desde sempre!',
     'O resto da Informática foi "ver um switch" ao bar do hotel...',
     'Se desligar e voltar a ligar não der... reinicia outra vez!',
-    'Natal na PortoBay: 90% magia, 10% cabos desligados da tomada.'
+    'Natal na PortoBay: 90% magia, 10% cabos desligados da tomada.',
+    'O resto da Informática diz que está em "análise estratégica"... a comer rabanadas!',
+    'Email recebido: "URGENTE!!!" — era só o Caps Lock ligado...',
+    'Sim, o monitor também precisa de estar ligado à tomada!',
+    'Não, a password do Wi-Fi não é "feliznatal123"...',
+    'Alguém acabou de abrir um ticket a dizer "o computador não colabora".',
+    'Utilizador: "Não mexi em nada!" — 47 separadores abertos e 3 toolbars!',
+    'A impressora cheira o medo quando há pressa antes do Natal!',
+    'Já limpei a cache, reiniciei o router e acendi uma vela ao Pai Natal!',
+    'Ninguém dá valor ao Helpdesk até o café ou o Wi-Fi irem abaixo!',
+    'Não existe a tecla "Any Key" no teclado, juro!',
+    'Dizem que o resto da Informática está "em migração"... migração para a pastelaria!',
+    'Mais um ticket de prioridade máxima: "O rato deixou de mexer" (estava virado ao contrário).',
+    'Aqui no Helpdesk não há feriados — há tickets com laço vermelho!',
+    'Atenção equipa: quem desligou a extensão do corredor para ligar as luzes da árvore?!'
+  ],
+  callCenterPhone: [
+    'Sim, estou a ouvir... já experimentou clicar no botão de ligar?',
+    'Espere aí, não apague a pasta System32, por favor!!',
+    'Boa tarde, IT Helpdesk! Primeiro passo: já reiniciou hoje?',
+    'A sério que o café caiu em cima do teclado? Outra vez?!',
+    'Não precisa de gritar com a impressora, ela é sensível!',
+    'Estou a aceder remotamente... uau, quantos ícones tem no ambiente de trabalho?!',
+    'Sim, o cabo azul vai no buraco do cabo azul, confie!',
+    'Calma, o seu Excel não desapareceu, só minimizou a janela!',
+    'Já abri ticket para isso... ah, o senhor fechou o browser inteiro!',
+    'Com certeza! Em 2 minutinhos fica a bombar que nem um relógio suíço!',
+    'Não clique nesse link "Ganhou um iPhone de Natal", por amor de Deus!',
+    'Olha, este disse "não percebo nada de computadores, mas mexi nas definições de rede"!'
   ],
   raulTranslation: [
     'Não percebeste o que o Raul explicou? Ele disse para reiniciar!',
     'Tradução do Raul: "Tira o cabo, assopra e liga outra vez!"',
-    'O Raul já falou 40 palavras em 2 segundos — e tinha razão em todas!'
+    'O Raul já falou 40 palavras em 2 segundos — e tinha razão em todas!',
+    'Tradução simultânea do Raul: ele quer a chave Philips número 2!',
+    'O cliente ficou a olhar para o Raul... eu traduzo: "Já está arranjado!"'
   ],
-  donaGraca: [
-    'ALERTA VERMELHO: É a D. Graça na linha 2!! ...Espera, ela já se reformou! 😅',
-    'Ninguém quer atender a D. Graça... ah, espera! Reformou-se! Falso alarme festivo! 🎉',
-    'Chamada fantasma da D. Graça! Saudades da reforma dela! (+50 pts de alívio)'
-  ],
+  donaGracaEvent: {
+    ring: '📞 TRIMMM!! IDENTIFICADOR: EXT. D. GRAÇA!!',
+    panicLines: [
+      'NÃO!! É O NÚMERO DA D. GRAÇA!! 😱',
+      'Eu não atendo! Atende tu!!',
+      'Finge que estamos todos numa reunião!!',
+      'Ninguém respire... pode ser que desligue!'
+    ],
+    silenceLines: [
+      '...',
+      'Olha, ninguém se mexe... 😅',
+      'Quem é que vai ser o herói?!'
+    ],
+    realization: '💡 ESPERA AÍ!! A D. Graça já se reformou!! Esse número agora é do estagiário novo!',
+    relief: '😮‍💨 UFA!! Que susto de Natal! Bem-vindo ao estagiário! (+100 pts Alívio Coletivo!)'
+  },
   appleHate: [
     'SOCORRO! É UM APPLE DO MARKETING! Onde está o dongle de 90€?! 🍎🔥',
     'Helpdesk inteiro em uníssono: QUEM COMPROU ESTE MAC?! #@!%&',
     'Sem porta USB normal... clássico Apple! Vai buscar o Adaptador Mágico!',
-    'Só o Marketing e os admins é que arranjam estes Macs para nos testar a fé!'
+    'Só o Marketing e os admins é que arranjam estes Macs para nos testar a fé!',
+    'Um MacBook?! Rápido, tragam água benta e um adaptador USB-C!',
+    'Apple: 2000€ pelo portátil e 0 portas HDMI! #@!&%'
   ],
   csiBattle: [
     'CSI: "Acesso admin? NEGADO! Firewall em modo fortaleza!" 🛡️',
     'CSI bloqueou até o espírito de Natal na porta 443!',
-    'Precisas de 3 formulários para a CSI te deixar fazer ping!'
+    'Precisas de 3 formulários assinados para a CSI te deixar fazer ping!',
+    'CSI: "Queres instalar uma impressora? Isso parece-me altamente suspeito!"',
+    'A CSI bloqueou o site das receitas de rabanadas por "risco crítico"!'
   ],
   coreBattle: [
     'CORE: "Isto não é Host PMS, é claramente do teclado! Devolvido ao Helpdesk!"',
     'CORE a tentar passar mais uma tarefa do PMS para o Helpdesk... clássico!',
-    'Leva os Logs do Host PMS ou a CORE devolve-te o ticket na hora!'
+    'Leva os Logs do Host PMS ou a CORE devolve-te o ticket na hora!',
+    'CORE: "O PMS está ótimo, o problema é a cadeira do rececionista!"',
+    'A CORE tem um atalho no teclado só para reencaminhar tickets ao Helpdesk!'
   ],
   departments: {
     reception: [
       'Receção: "A impressora de cartões parou e temos 20 hóspedes de Natal!"',
-      'Receção: "O check-in bloqueou! Já tentei carregar muito forte no rato!"'
+      'Receção: "O check-in bloqueou! Já tentei carregar muito forte no rato!"',
+      'Receção: "O hóspede quer o cartão do quarto e a máquina só imprime neve!"'
     ],
     marketing: [
       'Marketing: "O meu MacBook não liga ao projetor! Preciso dum dongle!"',
-      'Marketing: "O Photoshop crashou a 2 minutos do postal de Natal!"'
+      'Marketing: "O Photoshop crashou a 2 minutos do postal de Natal!"',
+      'Marketing: "O Mac diz que falta um adaptador para o adaptador!"'
     ],
     hr: [
       'RH: "Esqueci-me da password... pela 4.ª vez esta semana!"',
-      'RH: "O mapa de férias de Natal bloqueou o PC inteiro!"'
+      'RH: "O mapa de férias de Natal bloqueou o PC inteiro!"',
+      'RH: "A nova password não aceita o nome do meu cão!"'
     ],
     finance: [
       'Financeiro: "O Excel com 400.000 linhas congelou antes do fecho!"',
-      'Financeiro: "A folha de contas deu #REF! e o Pai Natal não perdoa!"'
+      'Financeiro: "A folha de contas deu #REF! e o Pai Natal não perdoa!"',
+      'Financeiro: "Abri 12 macros ao mesmo tempo e o PC começou a levantar voo!"'
     ]
   },
   bossTeams: {
@@ -805,7 +901,9 @@ const JOKES = {
     support: [
       'Colegas no auricular: "Força! Tu consegues! Isso são os gajos da Microsoft!"',
       'Colegas no auricular: "Mantém a calma ao lado do CEO, respira fundo!"',
-      'Colegas no auricular: "Mostra quem manda na Informática da PortoBay!"'
+      'Colegas no auricular: "Mostra quem manda na Informática da PortoBay!"',
+      'Colegas no auricular: "Se o Teams teimar, reinicia com confiança!"',
+      'Colegas no auricular: "Estamos todos a torcer por ti no Call Center!"'
     ],
     victory: 'CEO: "Impecável! O Teams nunca esteve tão bom! Feliz Natal à melhor equipa de Helpdesk da PortoBay!" 🎄🏆'
   }
@@ -816,21 +914,59 @@ function pickRandom(list, rng = Math.random) {
   return list[Math.max(0, Math.min(list.length - 1, idx))];
 }
 
+/**
+ * Shuffle-bag deck that guarantees every line in a list is shown
+ * before any line repeats, and avoids immediate repeats across reshuffles.
+ */
+class DialogueDeck {
+  constructor(rng = Math.random) {
+    this.rng = rng;
+    this.bags = new Map();
+    this.lastPicked = new Map();
+  }
+
+  next(key, list) {
+    if (!Array.isArray(list) || list.length === 0) return '';
+    if (list.length === 1) return list[0];
+
+    let bag = this.bags.get(key);
+    if (!bag || bag.length === 0) {
+      bag = list.slice();
+      // Fisher-Yates shuffle
+      for (let i = bag.length - 1; i > 0; i--) {
+        const j = Math.floor(this.rng() * (i + 1));
+        [bag[i], bag[j]] = [bag[j], bag[i]];
+      }
+      // Avoid immediate repeat across deck boundary
+      const prev = this.lastPicked.get(key);
+      if (prev && bag[bag.length - 1] === prev && bag.length > 1) {
+        const swapIdx = 0;
+        [bag[bag.length - 1], bag[swapIdx]] = [bag[swapIdx], bag[bag.length - 1]];
+      }
+      this.bags.set(key, bag);
+    }
+
+    const picked = bag.pop();
+    this.lastPicked.set(key, picked);
+    return picked;
+  }
+}
+
 // --- src/data/levels.js ---
 const LEVELS = [
   {
     id: 1,
     name: 'Turno 1: Manhã no Call Center',
-    subtitle: 'Chamadas remotas, "Já reiniciou?" e um susto nostálgico...',
+    subtitle: 'Chamadas remotas, "Já reiniciou?" e despiste via Ninja RMM!',
     duration: 65,
     targetScore: 220,
     starThresholds: [220, 360, 500],
     maxActiveTickets: 3,
     spawnInterval: 6.2,
-    allowedTypes: ['remote_reboot', 'remote_ninja', 'dona_graca'],
+    allowedTypes: ['remote_reboot', 'remote_ninja'],
     unlockedZones: ['helpdesk'],
     isBoss: false,
-    briefing: 'Começa calmo! Atende os telefones no Call Center e resolve problemas à distância no PC Remoto. Cuidado com a linha da D. Graça!'
+    briefing: 'Começa calmo! Atende os telefones no Call Center e resolve problemas à distância no PC Remoto ("Já reiniciou?" e Ninja RMM).'
   },
   {
     id: 2,
@@ -855,8 +991,9 @@ const LEVELS = [
     starThresholds: [460, 680, 920],
     maxActiveTickets: 4,
     spawnInterval: 5.4,
-    allowedTypes: ['remote_ninja', 'desk_hardware', 'desk_apple', 'escalate_csi', 'escalate_core', 'dona_graca'],
+    allowedTypes: ['remote_ninja', 'desk_hardware', 'desk_apple', 'escalate_csi', 'escalate_core'],
     unlockedZones: ['helpdesk', 'it_wings'],
+    donaGracaEventAt: 18,
     isBoss: false,
     briefing: 'Chegaram tickets pesados! Para a CSI abrir a Firewall leva o Pedido Admin. Para a CORE aceitar o Host PMS leva os Logs de Prova (senão devolvem ao Helpdesk!).'
   },
@@ -1559,6 +1696,7 @@ class GameEngine {
   constructor({ rng = Math.random, onEvent = null } = {}) {
     this.rng = rng;
     this.onEvent = onEvent;
+    this.deck = new DialogueDeck(rng);
     this.character = getCharacterById('raul');
     this.remoteColleagues = [];
     this.levelIndex = 0;
@@ -1578,9 +1716,12 @@ class GameEngine {
     this.combo = 0;
     this.maxCombo = 0;
     this.timeLeft = this.level.duration;
+    this.elapsedLevelTime = 0;
     this.spawnTimer = 1.2;
-    this.colleagueChatterTimer = 4.5;
+    this.colleagueChatterTimer = 3.8;
     this.zenShieldAvailable = false;
+    this.donaGracaEventPlayed = false;
+    this.groupEvent = null;
     this.levelStars = {};
     this.stats = {
       ticketsSolved: 0,
@@ -1606,7 +1747,9 @@ class GameEngine {
       activeWork: null, // { stationId, ticketId? }
       path: [],
       pendingInteractStationId: null,
-      walkCycle: 0
+      walkCycle: 0,
+      mood: 'normal', // normal | happy | shocked | swear | working
+      moodTimer: 0
     };
   }
 
@@ -1614,6 +1757,14 @@ class GameEngine {
     this.eventsLog.push({ type, payload });
     if (this.eventsLog.length > 60) this.eventsLog.shift();
     if (this.onEvent) this.onEvent(type, payload);
+  }
+
+  _nextLine(key, list) {
+    return this.deck.next(key, list);
+  }
+
+  hasBubbleFor(owner) {
+    return this.bubbles.some((b) => b.owner === owner);
   }
 
   selectCharacter(characterId) {
@@ -1624,6 +1775,8 @@ class GameEngine {
       x: CALL_CENTER_SEATS[idx].x,
       y: CALL_CENTER_SEATS[idx].y,
       animPhase: idx * 1.7,
+      facing: 'up',
+      mood: 'normal',
       bubble: null
     }));
     this._emit('character_selected', { characterId: this.character.id });
@@ -1632,7 +1785,10 @@ class GameEngine {
   startNewCampaign(characterId = this.character.id) {
     this.selectCharacter(characterId);
     resetTicketCounter();
+    this.deck = new DialogueDeck(this.rng);
     this.totalScore = 0;
+    this.donaGracaEventPlayed = false;
+    this.groupEvent = null;
     this.levelStars = {};
     this.stats = {
       ticketsSolved: 0,
@@ -1657,16 +1813,30 @@ class GameEngine {
     this.score = 0;
     this.combo = 0;
     this.timeLeft = lvl.duration;
+    this.elapsedLevelTime = 0;
     this.spawnTimer = 1.0;
-    this.colleagueChatterTimer = 3.5;
+    this.colleagueChatterTimer = 3.2;
+    this.groupEvent = null;
     this.zenShieldAvailable = Boolean(this.character.stats.zenShield);
     this.boss = lvl.isBoss ? createBossState(this.character.stats) : null;
     this.state = showBriefing ? 'briefing' : 'playing';
 
+    for (const col of this.remoteColleagues) {
+      col.facing = 'up';
+      col.mood = 'normal';
+    }
+
     if (lvl.isBoss) {
       this.pushBubble('ceo', 8.5, 2.2, JOKES.bossTeams.intro, 5.5, 'info');
     } else {
-      this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(this.character.bubbles.idle, this.rng), 3.4, 'speech');
+      this.pushBubble(
+        'player',
+        this.player.x,
+        this.player.y - 0.85,
+        this._nextLine(`idle_${this.character.id}`, this.character.bubbles.idle),
+        3.4,
+        'speech'
+      );
       if (!showBriefing) {
         this._spawnTicket();
       }
@@ -1695,7 +1865,6 @@ class GameEngine {
 
   pushBubble(owner, x, y, text, duration = 3.2, style = 'speech') {
     if (!text) return;
-    // Keep at most 1 active bubble per owner
     this.bubbles = this.bubbles.filter((b) => b.owner !== owner);
     this.bubbles.push({ owner, x, y, text, ttl: duration, maxTtl: duration, style });
   }
@@ -1716,22 +1885,22 @@ class GameEngine {
   }
 
   triggerDash() {
-    if (this.state !== 'playing') return false;
+    if (this.state !== 'playing' || this.groupEvent) return false;
     if (this.player.dashCooldownTimer > 0) return false;
     this.player.dashTimer = 0.22;
     this.player.dashCooldownTimer = 2.2 * (this.character.stats.dashCooldown || 1.0);
-    this.spawnParticles(this.player.x, this.player.y, this.character.appearance.accentColor, 8);
+    this.spawnParticles(this.player.x, this.player.y, this.character.appearance.accentColor, 10);
     this._emit('dash');
     return true;
   }
 
   setMoveTarget(tileX, tileY) {
-    if (this.state !== 'playing') return false;
+    if (this.state !== 'playing' || this.groupEvent) return false;
     const gx = Math.floor(tileX);
     const gy = Math.floor(tileY);
     const station = findStationAt(this.map, gx, gy);
     if (station && station.locked) {
-      this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Esta ala só abre no próximo turno!', 2.2, 'thought');
+      this.pushBubble('player', this.player.x, this.player.y - 0.85, 'Esta ala só abre no próximo turno!', 2.2, 'thought');
       return false;
     }
 
@@ -1745,7 +1914,7 @@ class GameEngine {
   }
 
   interact(preferredStationId = null) {
-    if (this.state !== 'playing') return { ok: false, reason: 'not_playing' };
+    if (this.state !== 'playing' || this.groupEvent) return { ok: false, reason: 'not_playing' };
 
     let station = null;
     if (preferredStationId) {
@@ -1757,11 +1926,11 @@ class GameEngine {
     if (!station) {
       station = getNearestInteractableStation(this.map, this.player.x, this.player.y);
     }
+
     if (!station) {
-      // Drop item if holding something and pressing interact away from station
       if (this.player.heldItem && !this.player.heldItem.startsWith('broken_') && this.player.heldItem !== 'fixed_device') {
         this.player.heldItem = null;
-        this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Larguei a ferramenta.', 1.5, 'thought');
+        this.pushBubble('player', this.player.x, this.player.y - 0.85, 'Larguei a ferramenta.', 1.5, 'thought');
         return { ok: true, action: 'dropped_item' };
       }
       return { ok: false, reason: 'no_station' };
@@ -1771,7 +1940,9 @@ class GameEngine {
     if (this.level.isBoss && this.boss) {
       if (station.id === 'boss_coffee') {
         workOnBossStation(this.boss, 'boss_coffee', 0, this.character.stats);
-        this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Café de coragem! Calma ao lado do CEO! ☕', 2.5, 'speech');
+        this.player.mood = 'happy';
+        this.player.moodTimer = 2.0;
+        this.pushBubble('player', this.player.x, this.player.y - 0.85, 'Café de coragem! Calma ao lado do CEO! ☕', 2.5, 'speech');
         this.spawnParticles(this.player.x, this.player.y, '#8d6e63', 10);
         this._emit('coffee');
         return { ok: true, action: 'boss_coffee' };
@@ -1779,11 +1950,18 @@ class GameEngine {
       const phase = getCurrentBossPhase(this.boss);
       if (phase && phase.targetStation === station.id) {
         this.player.activeWork = { stationId: station.id, isBoss: true };
-        this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(this.character.bubbles.work, this.rng), 2.2, 'speech');
+        this.pushBubble(
+          'player',
+          this.player.x,
+          this.player.y - 0.85,
+          this._nextLine(`work_${this.character.id}`, this.character.bubbles.work),
+          2.2,
+          'speech'
+        );
         this._emit('work_started', { stationId: station.id });
         return { ok: true, action: 'boss_work_started' };
       }
-      this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Agora o bug do Teams é noutro sítio!', 2.2, 'thought');
+      this.pushBubble('player', this.player.x, this.player.y - 0.85, 'Agora o bug do Teams é noutro sítio!', 2.2, 'thought');
       this._emit('error_buzz');
       return { ok: false, reason: 'wrong_boss_station' };
     }
@@ -1791,7 +1969,9 @@ class GameEngine {
     // Coffee boost
     if (station.kind === 'coffee') {
       this.player.coffeeBoostTimer = 6.0;
-      this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Café quentinho de Natal! Modo Turbo! ☕🎄', 2.4, 'speech');
+      this.player.mood = 'happy';
+      this.player.moodTimer = 2.2;
+      this.pushBubble('player', this.player.x, this.player.y - 0.85, 'Café quentinho de Natal! Modo Turbo! ☕🎄', 2.4, 'speech');
       this.spawnParticles(this.player.x, this.player.y, '#d7ccc8', 10);
       this._emit('coffee');
       return { ok: true, action: 'coffee_boost' };
@@ -1799,18 +1979,21 @@ class GameEngine {
 
     // Pickup shelf (tools, usb, dongle, admin_form, pms_logs)
     if (station.kind === 'pickup') {
-      // Allow swapping tools cleanly (unless carrying a client's fixed device)
       if (this.player.heldItem === 'fixed_device') {
-        this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Devolve primeiro o PC reparado ao Balcão!', 2.2, 'thought');
+        this.pushBubble('player', this.player.x, this.player.y - 0.85, 'Devolve primeiro o PC reparado ao Balcão!', 2.2, 'thought');
         this._emit('error_buzz');
         return { ok: false, reason: 'holding_fixed_device' };
       }
       this.player.heldItem = station.item;
       const itemInfo = ITEM_LABELS[station.item];
+      if (station.item === 'dongle') {
+        this.player.mood = 'swear';
+        this.player.moodTimer = 2.0;
+      }
       this.pushBubble(
         'player',
         this.player.x,
-        this.player.y - 0.8,
+        this.player.y - 0.85,
         station.item === 'dongle' ? 'Peguei no Dongle Apple... #@!%& 🔌' : `Peguei: ${itemInfo.name}!`,
         2.0,
         station.item === 'dongle' ? 'swear' : 'thought'
@@ -1826,11 +2009,10 @@ class GameEngine {
     });
 
     if (matchingTickets.length === 0) {
-      this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Nada pendente aqui agora!', 1.8, 'thought');
+      this.pushBubble('player', this.player.x, this.player.y - 0.85, 'Nada pendente aqui agora!', 1.8, 'thought');
       return { ok: false, reason: 'no_ticket_for_station' };
     }
 
-    // Prefer ticket we already have the required item for, else lowest patience
     matchingTickets.sort((a, b) => a.patience - b.patience);
     let chosen = null;
     let missingReason = null;
@@ -1852,31 +2034,120 @@ class GameEngine {
       } else if (station.id === 'station_core') {
         this.pushBubble('core', 13.5, 7.4, 'CORE: Não é PMS! Traz os Logs de Prova! 🏨', 3.0, 'alert');
       } else {
-        this.pushBubble('player', this.player.x, this.player.y - 0.8, `Preciso de: ${needed.icon} ${needed.name}!`, 2.4, 'thought');
+        this.pushBubble('player', this.player.x, this.player.y - 0.85, `Preciso de: ${needed.icon} ${needed.name}!`, 2.4, 'thought');
       }
       this._emit('error_buzz');
       return { ok: false, reason: 'missing_item', requiredItem: missingReason.requiredItem };
     }
 
-    // Start working on chosen ticket!
     this.player.activeWork = { stationId: station.id, ticketId: chosen.id };
     if (chosen.category === 'apple') {
-      this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(this.character.bubbles.swear, this.rng), 2.5, 'swear');
-      this._colleagueReact(pickRandom(JOKES.appleHate, this.rng), 'alert');
-    } else if (chosen.category === 'special_graca') {
-      this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Ai... D. Graça?! Espera lá...', 2.0, 'alert');
+      this.player.mood = 'swear';
+      this.player.moodTimer = 2.4;
+      this.pushBubble(
+        'player',
+        this.player.x,
+        this.player.y - 0.85,
+        this._nextLine(`swear_${this.character.id}`, this.character.bubbles.swear),
+        2.5,
+        'swear'
+      );
+      this._colleagueReact(this._nextLine('apple_hate', JOKES.appleHate), 'alert', 'shocked');
     } else {
-      this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(this.character.bubbles.work, this.rng), 2.2, 'speech');
+      this.pushBubble(
+        'player',
+        this.player.x,
+        this.player.y - 0.85,
+        this._nextLine(`work_${this.character.id}`, this.character.bubbles.work),
+        2.2,
+        'speech'
+      );
     }
     this._emit('work_started', { stationId: station.id, ticketId: chosen.id });
     return { ok: true, action: 'work_started', ticketId: chosen.id };
   }
 
-  _colleagueReact(text, style = 'speech') {
-    if (this.remoteColleagues.length === 0) return;
-    const col = pickRandom(this.remoteColleagues, this.rng);
+  _colleagueReact(text, style = 'speech', mood = 'normal', specificIndex = null) {
+    if (this.remoteColleagues.length === 0) return null;
+    const col =
+      specificIndex !== null && this.remoteColleagues[specificIndex]
+        ? this.remoteColleagues[specificIndex]
+        : pickRandom(this.remoteColleagues, this.rng);
+    col.mood = mood;
     col.bubble = { text, ttl: 3.8, style };
-    this.pushBubble(`colleague_${col.character.id}`, col.x, col.y - 0.75, `${col.character.name}: "${text}"`, 3.8, style);
+    this.pushBubble(`colleague_${col.character.id}`, col.x, col.y - 0.8, `${col.character.name}: "${text}"`, 3.8, style);
+    return col;
+  }
+
+  /**
+   * Starts the ONE-TIME group comedy freeze event in Turn 3 where everyone
+   * stops and stares at the ringing phone thinking it's D. Graça until
+   * someone remembers she already retired and it's the new intern!
+   */
+  _startDonaGracaGroupEvent() {
+    this.donaGracaEventPlayed = true;
+    this.player.path = [];
+    this.player.activeWork = null;
+    this.player.pendingInteractStationId = null;
+
+    // Face the phone at (2.5, 6.5)
+    this.player.facing = this.player.x > 2.5 ? 'left' : 'right';
+    this.player.mood = 'shocked';
+    this.player.moodTimer = 6.0;
+
+    for (const col of this.remoteColleagues) {
+      col.facing = 'up';
+      col.mood = 'shocked';
+    }
+
+    this.groupEvent = {
+      id: 'dona_graca',
+      elapsed: 0,
+      duration: 5.8,
+      stage: 0
+    };
+
+    this.bubbles = [];
+    this.pushBubble('phone', 2.5, 5.7, JOKES.donaGracaEvent.ring, 5.6, 'alert');
+    this.pushBubble('player', this.player.x, this.player.y - 0.85, JOKES.donaGracaEvent.panicLines[0], 2.0, 'swear');
+    this._colleagueReact(JOKES.donaGracaEvent.panicLines[1], 'alert', 'shocked', 0);
+    this._emit('dona_graca_ring', { oneTimeGroupEvent: true });
+  }
+
+  _updateGroupEvent(stepDt) {
+    const ev = this.groupEvent;
+    if (!ev) return;
+
+    ev.elapsed += stepDt;
+
+    if (ev.stage === 0 && ev.elapsed >= 1.8) {
+      ev.stage = 1;
+      this.pushBubble('player', this.player.x, this.player.y - 0.85, JOKES.donaGracaEvent.silenceLines[0], 1.9, 'thought');
+      this._colleagueReact(JOKES.donaGracaEvent.panicLines[2], 'alert', 'shocked', 1);
+      if (this.remoteColleagues[2]) {
+        this._colleagueReact(JOKES.donaGracaEvent.silenceLines[1], 'thought', 'shocked', 2);
+      }
+    } else if (ev.stage === 1 && ev.elapsed >= 3.7) {
+      ev.stage = 2;
+      const smartColIdx = Math.min(2, this.remoteColleagues.length - 1);
+      this._colleagueReact(JOKES.donaGracaEvent.realization, 'success', 'happy', smartColIdx);
+      this.player.mood = 'happy';
+      this.player.moodTimer = 3.0;
+    } else if (ev.elapsed >= ev.duration) {
+      // Collective sigh of relief + bonus points!
+      this.groupEvent = null;
+      this.score += 100;
+      this.totalScore += 100;
+      this.stats.donaGracaAlarms += 1;
+
+      for (const col of this.remoteColleagues) {
+        col.mood = 'happy';
+      }
+      this.pushBubble('player', this.player.x, this.player.y - 0.85, JOKES.donaGracaEvent.relief, 4.2, 'success');
+      this.spawnParticles(this.player.x, this.player.y, '#66bb6a', 14);
+      this.spawnParticles(2.5, 6.5, '#ffd54f', 12);
+      this._emit('dona_graca_relief', { bonus: 100 });
+    }
   }
 
   _spawnTicket() {
@@ -1890,17 +2161,21 @@ class GameEngine {
     const ticket = createTicket(type, this.character.stats);
     this.tickets.push(ticket);
 
-    if (ticket.category === 'special_graca') {
-      this._colleagueReact('SOCORRO! Linha 2: D. GRAÇA?!', 'alert');
-      this._emit('dona_graca_ring', { ticketId: ticket.id });
-    } else if (ticket.category === 'apple') {
-      this._colleagueReact(pickRandom(JOKES.appleHate, this.rng), 'alert');
+    if (ticket.category === 'apple') {
+      this._colleagueReact(this._nextLine('apple_hate', JOKES.appleHate), 'alert', 'shocked');
       this._emit('apple_alarm', { ticketId: ticket.id });
     } else if (ticket.category === 'csi') {
-      this.pushBubble('csi', 13.5, 4.4, pickRandom(JOKES.csiBattle, this.rng), 3.4, 'alert');
+      this.pushBubble('csi', 13.5, 4.4, this._nextLine('csi_battle', JOKES.csiBattle), 3.4, 'alert');
       this._emit('ticket_spawned', { ticketId: ticket.id, type });
     } else if (ticket.category === 'core') {
-      this.pushBubble('core', 13.5, 7.4, pickRandom(JOKES.coreBattle, this.rng), 3.4, 'alert');
+      this.pushBubble('core', 13.5, 7.4, this._nextLine('core_battle', JOKES.coreBattle), 3.4, 'alert');
+      this._emit('ticket_spawned', { ticketId: ticket.id, type });
+    } else if (ticket.type.startsWith('dept_')) {
+      const deptKey = ticket.type.replace('dept_', '');
+      const deptLines = JOKES.departments[deptKey];
+      if (deptLines) {
+        this._colleagueReact(this._nextLine(`dept_${deptKey}`, deptLines), 'speech');
+      }
       this._emit('ticket_spawned', { ticketId: ticket.id, type });
     } else {
       this._emit('ticket_spawned', { ticketId: ticket.id, type });
@@ -1909,15 +2184,14 @@ class GameEngine {
   }
 
   update(dt, input = { dx: 0, dy: 0 }) {
-    // Clamp dt for stability
     const stepDt = Math.min(Math.max(dt, 0), 0.1);
 
-    // Update bubbles & particles even in brief transitions
+    // Update bubbles & particles
     for (const b of this.bubbles) {
       b.ttl -= stepDt;
       if (b.owner === 'player') {
         b.x = this.player.x;
-        b.y = this.player.y - 0.85;
+        b.y = this.player.y - 0.9;
       }
     }
     this.bubbles = this.bubbles.filter((b) => b.ttl > 0);
@@ -1930,14 +2204,41 @@ class GameEngine {
     this.particles = this.particles.filter((p) => p.ttl > 0);
 
     for (const col of this.remoteColleagues) {
-      col.animPhase += stepDt * 3.2;
+      col.animPhase += stepDt * 3.4;
       if (col.bubble) {
         col.bubble.ttl -= stepDt;
-        if (col.bubble.ttl <= 0) col.bubble = null;
+        if (col.bubble.ttl <= 0) {
+          col.bubble = null;
+          if (!this.groupEvent) col.mood = 'normal';
+        }
+      }
+    }
+
+    if (this.player.moodTimer > 0) {
+      this.player.moodTimer = Math.max(0, this.player.moodTimer - stepDt);
+      if (this.player.moodTimer === 0 && !this.groupEvent) {
+        this.player.mood = 'normal';
       }
     }
 
     if (this.state !== 'playing') return;
+
+    // Handle active one-time group comedy freeze event (pauses ticket & shift timers!)
+    if (this.groupEvent) {
+      this._updateGroupEvent(stepDt);
+      return;
+    }
+
+    // Trigger one-time D. Graça group event in Turn 3
+    this.elapsedLevelTime += stepDt;
+    if (
+      !this.donaGracaEventPlayed &&
+      typeof this.level.donaGracaEventAt === 'number' &&
+      this.elapsedLevelTime >= this.level.donaGracaEventAt
+    ) {
+      this._startDonaGracaGroupEvent();
+      return;
+    }
 
     // Timers
     if (this.player.dashTimer > 0) this.player.dashTimer = Math.max(0, this.player.dashTimer - stepDt);
@@ -1949,7 +2250,7 @@ class GameEngine {
     const coffeeMult = this.player.coffeeBoostTimer > 0 ? 1.28 : 1.0;
     const speed = baseSpeed * dashMult * coffeeMult;
 
-    // Movement (keyboard overrides click path)
+    // Movement
     let moveX = input.dx || 0;
     let moveY = input.dy || 0;
 
@@ -1990,7 +2291,7 @@ class GameEngine {
         this.player.y = nextY;
       }
 
-      this.player.walkCycle += stepDt * 12;
+      this.player.walkCycle += stepDt * 13;
       if (Math.abs(moveX) >= Math.abs(moveY)) {
         this.player.facing = moveX > 0 ? 'right' : 'left';
       } else {
@@ -1998,7 +2299,7 @@ class GameEngine {
       }
     }
 
-    // Active station work check (must stay within reach of station)
+    // Active station work
     if (this.player.activeWork) {
       const st = this.map.stations.find((s) => s.id === this.player.activeWork.stationId);
       const dist = st ? Math.hypot(st.x + 0.5 - this.player.x, st.y + 0.5 - this.player.y) : 99;
@@ -2010,6 +2311,8 @@ class GameEngine {
           this.player.activeWork = null;
           this.score += 200;
           this.totalScore += 200;
+          this.player.mood = 'happy';
+          this.player.moodTimer = 2.4;
           this.spawnParticles(st.x + 0.5, st.y + 0.5, '#66bb6a', 16);
           this._emit('boss_phase_clear', { phase: res.completedPhase.id });
           if (res.won) {
@@ -2018,12 +2321,12 @@ class GameEngine {
             this.levelStars[this.level.id] = this._computeStars(this.score);
             this.state = 'victory';
             this.pushBubble('ceo', 8.5, 2.2, JOKES.bossTeams.victory, 8, 'success');
-            this.pushBubble('player', this.player.x, this.player.y - 0.8, this.character.bubbles.victory, 8, 'success');
+            this.pushBubble('player', this.player.x, this.player.y - 0.85, this.character.bubbles.victory, 8, 'success');
             this._emit('victory', { totalScore: this.totalScore });
             return;
           } else {
             this.pushBubble('ceo', 8.5, 2.2, res.nextPhase.ceoLine, 4.5, 'alert');
-            this._colleagueReact(pickRandom(JOKES.bossTeams.support, this.rng), 'speech');
+            this._colleagueReact(this._nextLine('boss_support', JOKES.bossTeams.support), 'speech', 'happy');
           }
         }
       } else {
@@ -2051,17 +2354,20 @@ class GameEngine {
               this.totalScore += pts;
               this.stats.ticketsSolved += 1;
               if (ticket.category === 'apple') this.stats.applesSurvived += 1;
-              if (ticket.category === 'special_graca') this.stats.donaGracaAlarms += 1;
               if (ticket.category === 'csi') this.stats.csiWins += 1;
               if (ticket.category === 'core') this.stats.coreWins += 1;
 
-              if (ticket.category === 'special_graca') {
-                this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(JOKES.donaGraca, this.rng), 4.0, 'success');
-              } else {
-                this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(this.character.bubbles.success, this.rng), 2.8, 'success');
-              }
+              this.player.mood = 'happy';
+              this.player.moodTimer = 2.0;
+              this.pushBubble(
+                'player',
+                this.player.x,
+                this.player.y - 0.85,
+                this._nextLine(`success_${this.character.id}`, this.character.bubbles.success),
+                2.8,
+                'success'
+              );
               this._emit('ticket_completed', { ticketId: ticket.id, points: pts, combo: this.combo });
-              // Remove completed ticket from active list
               this.tickets = this.tickets.filter((t) => t.id !== ticket.id);
             } else {
               this._emit('step_completed', { ticketId: ticket.id });
@@ -2071,20 +2377,27 @@ class GameEngine {
       }
     }
 
-    // Colleague periodic banter & morale boost
+    // Varied, non-repeating Call Center banter
     this.colleagueChatterTimer -= stepDt;
     if (this.colleagueChatterTimer <= 0) {
-      this.colleagueChatterTimer = 7.5 + this.rng() * 4.0;
+      this.colleagueChatterTimer = 5.5 + this.rng() * 3.5;
       if (this.level.isBoss) {
-        this._colleagueReact(pickRandom(JOKES.bossTeams.support, this.rng), 'speech');
-      } else if (this.character.id === 'raul' && this.rng() < 0.35) {
-        this._colleagueReact(pickRandom(JOKES.raulTranslation, this.rng), 'speech');
+        this._colleagueReact(this._nextLine('boss_support', JOKES.bossTeams.support), 'speech', 'happy');
+      } else if (this.character.id === 'raul' && this.rng() < 0.25) {
+        this._colleagueReact(this._nextLine('raul_tr', JOKES.raulTranslation), 'speech');
       } else {
-        const col = pickRandom(this.remoteColleagues, this.rng);
-        const line = this.rng() < 0.5
-          ? pickRandom(col.character.bubbles.remoteSupport, this.rng)
-          : pickRandom(JOKES.general, this.rng);
-        this._colleagueReact(line, 'speech');
+        const colIdx = Math.floor(this.rng() * this.remoteColleagues.length);
+        const col = this.remoteColleagues[colIdx];
+        const roll = this.rng();
+        let line;
+        if (roll < 0.38) {
+          line = this._nextLine('call_phone', JOKES.callCenterPhone);
+        } else if (roll < 0.72) {
+          line = this._nextLine(`col_${col.character.id}`, col.character.bubbles.remoteSupport);
+        } else {
+          line = this._nextLine('general_jokes', JOKES.general);
+        }
+        this._colleagueReact(line, 'speech', 'normal', colIdx);
       }
     }
 
@@ -2115,18 +2428,29 @@ class GameEngine {
         this.stats.ticketsExpired += 1;
         if (this.zenShieldAvailable) {
           this.zenShieldAvailable = false;
-          this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Bolha Zen ativada! Zero stress! ✨', 3.0, 'success');
+          this.player.mood = 'happy';
+          this.player.moodTimer = 2.2;
+          this.pushBubble('player', this.player.x, this.player.y - 0.85, 'Bolha Zen ativada! Zero stress! ✨', 3.0, 'success');
         } else {
           this.combo = 0;
           this.score = Math.max(0, this.score - 25);
-          this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(this.character.bubbles.swear, this.rng), 2.8, 'swear');
+          this.player.mood = 'swear';
+          this.player.moodTimer = 2.4;
+          this.pushBubble(
+            'player',
+            this.player.x,
+            this.player.y - 0.85,
+            this._nextLine(`swear_${this.character.id}`, this.character.bubbles.swear),
+            2.8,
+            'swear'
+          );
         }
         this._emit('ticket_expired', { ticketId: ex.id });
       }
       this.tickets = this.tickets.filter((t) => t.status === 'active');
     }
 
-    // Check end of shift
+    // End of shift
     if (this.timeLeft <= 0) {
       if (this.score >= this.level.targetScore) {
         this.levelStars[this.level.id] = this._computeStars(this.score);
@@ -2166,7 +2490,7 @@ class GameEngine {
       `Herói: ${this.character.name} (${this.character.title})`,
       `🏆 Pontuação: ${this.totalScore} pts | ⭐ ${totalStars}/15 estrelas`,
       `✅ Tickets resolvidos: ${this.stats.ticketsSolved} | 🍎 Macs sobrevividos: ${this.stats.applesSurvived}`,
-      `📞 Falsos alarmes da D. Graça: ${this.stats.donaGracaAlarms}`,
+      `📞 Susto da D. Graça sobrevivido: ${this.stats.donaGracaAlarms > 0 ? 'SIM! (Era o estagiário 😅)' : 'Em curso'}`,
       `🎉 Microsoft Teams do CEO finalmente a funcionar!`
     ].join('\n');
   }
@@ -2249,6 +2573,7 @@ class SoundEngine {
         break;
       case 'ticket_completed':
       case 'boss_phase_clear':
+      case 'dona_graca_relief':
         this._tone(523.25, 0.1, 'triangle', 0.09);
         this._tone(659.25, 0.1, 'triangle', 0.09, 0.08);
         this._tone(783.99, 0.12, 'triangle', 0.09, 0.16);
@@ -2306,6 +2631,589 @@ class SoundEngine {
 // --- src/game/renderer.js ---
 const CANVAS_WIDTH = GRID_COLS * TILE_SIZE;
 const CANVAS_HEIGHT = GRID_ROWS * TILE_SIZE;
+
+function roundRect(ctx, x, y, w, h, r, fill, stroke, strokeColor = '#111827', fillColor = null, lineWidth = 2.2) {
+  if (w <= 0 || h <= 0) return;
+  const rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad);
+  ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad);
+  ctx.arcTo(x, y, x + w, y, rad);
+  ctx.closePath();
+  if (fill) {
+    if (fillColor) ctx.fillStyle = fillColor;
+    ctx.fill();
+  }
+  if (stroke) {
+    ctx.strokeStyle = strokeColor;
+    ctx.lineWidth = lineWidth;
+    ctx.stroke();
+  }
+}
+
+/**
+ * Shared expressive 2D cartoon character renderer used both in-game and
+ * in the animated hero selection portraits.
+ */
+function drawCartoonCharacter(ctx, x, y, char, opts = {}) {
+  const app = char.appearance;
+  const time = opts.time || 0;
+  const reduced = Boolean(opts.reducedMotion);
+  const scale = opts.scale || (opts.mini ? 0.72 : 1.0);
+  const hScale = app.heightScale * scale;
+  const wScale = app.widthScale * scale;
+
+  const isMoving = Boolean(opts.isMoving);
+  const isWorking = Boolean(opts.isWorking);
+  const isSpeaking = Boolean(opts.isSpeaking);
+  const mood = opts.happy ? 'happy' : opts.mood || 'normal';
+  const facing = opts.facing || 'down';
+
+  const walkPhase = opts.walkCycle || 0;
+  const stepWave = isMoving && !reduced ? Math.sin(walkPhase) : 0;
+  const bob = isMoving && !reduced ? Math.abs(Math.sin(walkPhase)) * 5 * scale : 0;
+  const breathe = !reduced && !opts.seated ? Math.sin(time * 3.4 + (char.id.length * 1.1)) * 0.035 : 0;
+  const lean = isMoving && !reduced ? (facing === 'right' ? 0.07 : facing === 'left' ? -0.07 : stepWave * 0.04) : 0;
+
+  // Natural blinking every ~3.8 seconds
+  const blinkCycle = (time + char.id.charCodeAt(0) * 0.37) % 3.9;
+  const isBlinking = !reduced && mood !== 'shocked' && blinkCycle > 3.74;
+
+  // Look offset for pupils
+  let lookX = 0;
+  let lookY = 0;
+  if (facing === 'left') lookX = -2.2 * scale;
+  else if (facing === 'right') lookX = 2.2 * scale;
+  else if (facing === 'up') lookY = -1.6 * scale;
+  else lookY = 0.7 * scale;
+
+  ctx.save();
+  ctx.translate(x, y - bob);
+
+  // Soft ground shadow
+  if (!opts.mini && !opts.portrait) {
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.32)';
+    ctx.beginPath();
+    ctx.ellipse(0, 21 * scale + bob, 18 * wScale, 7.5 * scale, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Player ring / Coffee turbo aura
+  if (opts.isPlayer && !opts.portrait) {
+    ctx.strokeStyle = opts.coffeeBoost ? '#ffca28' : '#ffffff';
+    ctx.lineWidth = opts.coffeeBoost ? 3.5 : 2.2;
+    ctx.beginPath();
+    ctx.ellipse(0, 21 * scale + bob, 21 * wScale, 9.5 * scale, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  ctx.rotate(lean);
+  ctx.scale(1 - breathe * 0.6, 1 + breathe);
+
+  // === BACK HAIR LAYER (Micaela's lush wavy dark-brown shoulder-length hair!) ===
+  const headY = -23 * hScale;
+  const headR = 14.5 * scale;
+  const hairSway = reduced ? 0 : Math.sin(time * 4.2 + walkPhase * 0.5) * 1.6 * scale;
+
+  if (app.hairStyle === 'wavy-shoulder') {
+    ctx.fillStyle = app.hairColor;
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 2.2 * scale;
+
+    // Left & right wavy locks resting softly over shoulders
+    ctx.beginPath();
+    ctx.moveTo(-headR + 1, headY - 3 * scale);
+    ctx.bezierCurveTo(
+      -headR - 7 * scale, headY + 6 * scale,
+      -headR - 3 * scale + hairSway, headY + 18 * scale,
+      -headR - 6 * scale + hairSway, headY + 25 * scale
+    );
+    ctx.quadraticCurveTo(-headR + 3 * scale, headY + 27 * scale, -6 * scale, headY + 20 * scale);
+    ctx.lineTo(6 * scale, headY + 20 * scale);
+    ctx.quadraticCurveTo(headR - 3 * scale, headY + 27 * scale, headR + 6 * scale + hairSway, headY + 25 * scale);
+    ctx.bezierCurveTo(
+      headR + 3 * scale + hairSway, headY + 18 * scale,
+      headR + 7 * scale, headY + 6 * scale,
+      headR - 1, headY - 3 * scale
+    );
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // === FLAPPING NINJA HEADBAND TAILS FOR ANTÓNIO ===
+  if (app.hat === 'grinch-ninja') {
+    const flap = reduced ? 0 : Math.sin(time * 9 + walkPhase) * 4 * scale;
+    const tailDir = facing === 'right' ? -1 : 1;
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 1.8 * scale;
+    ctx.fillStyle = '#d32f2f';
+    ctx.beginPath();
+    ctx.moveTo(tailDir * 10 * scale, headY - 5 * scale);
+    ctx.quadraticCurveTo(tailDir * 22 * scale, headY - 8 * scale + flap, tailDir * 28 * scale, headY - 1 * scale + flap);
+    ctx.lineTo(tailDir * 25 * scale, headY + 4 * scale + flap);
+    ctx.quadraticCurveTo(tailDir * 18 * scale, headY - 2 * scale + flap * 0.5, tailDir * 9 * scale, headY - 1 * scale);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // === LEGS & CARTOON SHOES ===
+  if (!opts.seated) {
+    const leftStride = stepWave * 4.5 * scale;
+    const rightStride = -stepWave * 4.5 * scale;
+
+    // Pants
+    ctx.fillStyle = app.pantsColor;
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 2 * scale;
+    roundRect(ctx, -10.5 * wScale, 8 * hScale + leftStride * 0.3, 8.5 * wScale, 11 * hScale, 4 * scale, true, true, '#111827', app.pantsColor, 2 * scale);
+    roundRect(ctx, 2 * wScale, 8 * hScale + rightStride * 0.3, 8.5 * wScale, 11 * hScale, 4 * scale, true, true, '#111827', app.pantsColor, 2 * scale);
+
+    // Shoes (Micaela wears bright sporty sneakers!)
+    const shoeColor = app.accessory === 'sneakers' ? '#f8fafc' : '#1f2937';
+    const shoeAccent = app.accessory === 'sneakers' ? '#00acc1' : '#374151';
+    ctx.fillStyle = shoeColor;
+    ctx.beginPath();
+    ctx.ellipse(-6.5 * wScale, 19.5 * hScale + leftStride * 0.4, 6.2 * scale, 3.8 * scale, 0, 0, Math.PI * 2);
+    ctx.ellipse(6.5 * wScale, 19.5 * hScale + rightStride * 0.4, 6.2 * scale, 3.8 * scale, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    if (app.accessory === 'sneakers') {
+      ctx.fillStyle = shoeAccent;
+      ctx.fillRect(-9 * wScale, 18.5 * hScale + leftStride * 0.4, 5 * scale, 2 * scale);
+      ctx.fillRect(4 * wScale, 18.5 * hScale + rightStride * 0.4, 5 * scale, 2 * scale);
+    }
+  }
+
+  // === TORSO / FESTIVE SWEATER ===
+  const torsoW = 30 * wScale;
+  const torsoH = 26 * hScale;
+  roundRect(ctx, -torsoW / 2, -13 * hScale, torsoW, torsoH, 10 * scale, true, true, '#111827', app.shirtColor, 2.3 * scale);
+
+  // Raul's cute round Christmas sweater belly + snowflake trim
+  if (app.belly) {
+    ctx.fillStyle = 'rgba(255,255,255,0.16)';
+    ctx.beginPath();
+    ctx.ellipse(0, 3 * hScale, 11.5 * wScale, 8 * hScale, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Festive knitted sweater band & snowflakes
+  ctx.fillStyle = app.shirtAccent;
+  ctx.fillRect(-torsoW / 2 + 2.5, -4 * hScale, torsoW - 5, 7 * hScale);
+
+  // Subtle decorative dots/snowflakes on sweater hem
+  ctx.fillStyle = 'rgba(255,255,255,0.65)';
+  for (let dx = -9; dx <= 9; dx += 6) {
+    ctx.beginPath();
+    ctx.arc(dx * wScale, 9 * hScale, 1.3 * scale, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  if (!opts.mini) {
+    ctx.fillStyle = '#111827';
+    ctx.font = `900 ${Math.round(7.2 * scale)}px system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText(app.shirtBadge, 0, 1.8 * hScale);
+  }
+
+  // Character-specific sweater accessories
+  if (app.accessory === 'toolbelt') {
+    // Raul's leather toolbelt + visible screwdriver handle & wrench!
+    ctx.fillStyle = '#5d4037';
+    ctx.fillRect(-torsoW / 2 + 1, 6.5 * hScale, torsoW - 2, 4.5 * scale);
+    ctx.fillStyle = '#ffd54f';
+    ctx.fillRect(-3.5 * scale, 6 * hScale, 7 * scale, 5.5 * scale);
+    // Tiny screwdriver handle sticking out on left hip
+    ctx.fillStyle = '#ffca28';
+    ctx.fillRect(-13 * wScale, 3.5 * hScale, 3.5 * scale, 7 * scale);
+  } else if (app.accessory === 'soccer-scarf') {
+    // António's festive striped football scarf
+    roundRect(ctx, -torsoW / 2 + 2, -13.5 * hScale, torsoW - 4, 6 * scale, 3 * scale, true, true, '#111827', '#1565c0', 1.6 * scale);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(-6 * scale, -12.5 * hScale, 4 * scale, 4 * scale);
+    ctx.fillRect(3 * scale, -12.5 * hScale, 4 * scale, 4 * scale);
+    // Scarf tail hanging down
+    roundRect(ctx, 4 * scale, -10 * hScale, 6 * scale, 13 * scale, 2.5 * scale, true, true, '#111827', '#1565c0', 1.5 * scale);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(5 * scale, -4 * scale, 4 * scale, 3 * scale);
+  } else if (app.accessory === 'sneakers') {
+    // Micaela's sporty zipper line
+    ctx.strokeStyle = '#e0f7fa';
+    ctx.lineWidth = 1.6 * scale;
+    ctx.beginPath();
+    ctx.moveTo(0, -12 * hScale);
+    ctx.lineTo(0, -4 * hScale);
+    ctx.stroke();
+  } else if (app.accessory === 'charm-sparkle') {
+    // Jorge's stylish V-neck collar
+    ctx.fillStyle = '#fff3e0';
+    ctx.beginPath();
+    ctx.moveTo(-6 * scale, -13 * hScale);
+    ctx.lineTo(6 * scale, -13 * hScale);
+    ctx.lineTo(0, -7 * hScale);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // === EXPRESSIVE ANIMATED ARMS & HANDS ===
+  const armSwing = isWorking && !reduced
+    ? Math.sin(time * 24) * 7 * scale
+    : isMoving && !reduced
+      ? stepWave * 6 * scale
+      : Math.sin(time * 3.2) * 1.2 * scale;
+  const shockedRaise = mood === 'shocked' ? -11 * scale : 0;
+
+  ctx.fillStyle = app.shirtColor;
+  ctx.strokeStyle = '#111827';
+  ctx.lineWidth = 2 * scale;
+  // Left arm
+  ctx.beginPath();
+  ctx.ellipse(-torsoW / 2 - 2.5 * scale, -2 * hScale + armSwing * 0.5 + shockedRaise, 5.2 * scale, 8.5 * scale, mood === 'shocked' ? -0.55 : 0.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  // Right arm
+  ctx.beginPath();
+  ctx.ellipse(torsoW / 2 + 2.5 * scale, -2 * hScale - armSwing * 0.5 + shockedRaise, 5.2 * scale, 8.5 * scale, mood === 'shocked' ? 0.55 : -0.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Cartoon hands
+  ctx.fillStyle = app.skin;
+  ctx.beginPath();
+  ctx.arc(-torsoW / 2 - 4 * scale, 4 * hScale + armSwing * 0.6 + shockedRaise * 1.4, 4.2 * scale, 0, Math.PI * 2);
+  ctx.arc(torsoW / 2 + 4 * scale, 4 * hScale - armSwing * 0.6 + shockedRaise * 1.4, 4.2 * scale, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // === HEAD ===
+  ctx.fillStyle = app.skin;
+  ctx.beginPath();
+  ctx.arc(0, headY, headR, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#111827';
+  ctx.lineWidth = 2.4 * scale;
+  ctx.stroke();
+
+  // Cute ears
+  ctx.fillStyle = app.skin;
+  ctx.beginPath();
+  ctx.arc(-headR + 1, headY + 1 * scale, 3.2 * scale, 0, Math.PI * 2);
+  ctx.arc(headR - 1, headY + 1 * scale, 3.2 * scale, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Warm rosy cartoon cheeks
+  ctx.fillStyle = 'rgba(244, 114, 182, 0.32)';
+  ctx.beginPath();
+  ctx.ellipse(-7.5 * scale, headY + 4.5 * scale, 3.4 * scale, 2 * scale, 0, 0, Math.PI * 2);
+  ctx.ellipse(7.5 * scale, headY + 4.5 * scale, 3.4 * scale, 2 * scale, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // === HAIR & SIGNATURE HEADGEAR ===
+  if (app.hairStyle === 'bald') {
+    // Raul (40s): Glossy bald highlight + animated floppy Santa hat!
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+    ctx.beginPath();
+    ctx.ellipse(-5 * scale, headY - 7 * scale, 4.5 * scale, 2.2 * scale, -0.45, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(-1.5 * scale, headY - 10 * scale, 1.5 * scale, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Tilted festive Santa hat with bouncing pom-pom
+    const pomBounce = reduced ? 0 : Math.sin(time * 7 + walkPhase) * 2.5 * scale;
+    ctx.fillStyle = '#d32f2f';
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 2 * scale;
+    ctx.beginPath();
+    ctx.moveTo(-4 * scale, headY - 11 * scale);
+    ctx.lineTo(14 * scale, headY - 7 * scale);
+    ctx.quadraticCurveTo(17 * scale, headY - 22 * scale + pomBounce, 11 * scale, headY - 26 * scale + pomBounce);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // Fluffy white brim
+    roundRect(ctx, -5 * scale, headY - 13 * scale, 20 * scale, 5.2 * scale, 3 * scale, true, true, '#111827', '#ffffff', 1.8 * scale);
+    // Pom-pom
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(11 * scale, headY - 26 * scale + pomBounce, 4.5 * scale, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  } else if (app.hat === 'grinch-ninja') {
+    // António (late 20s/early 30s): Grinch-green ninja hood + short dark-brown hair tufts + red ninja band!
+    ctx.fillStyle = '#2e7d32';
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 2.2 * scale;
+    ctx.beginPath();
+    ctx.arc(0, headY - 2 * scale, headR + 2 * scale, Math.PI * 0.92, Math.PI * 2.08);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Dark-brown short spiky hair peeking out front
+    ctx.fillStyle = app.hairColor;
+    ctx.beginPath();
+    ctx.moveTo(-9 * scale, headY - 8 * scale);
+    ctx.lineTo(-4 * scale, headY - 14 * scale);
+    ctx.lineTo(0, headY - 9 * scale);
+    ctx.lineTo(5 * scale, headY - 14.5 * scale);
+    ctx.lineTo(9 * scale, headY - 8 * scale);
+    ctx.closePath();
+    ctx.fill();
+
+    // Red ninja headband with metal plate
+    roundRect(ctx, -headR - 1, headY - 9 * scale, (headR + 1) * 2, 4.5 * scale, 2 * scale, true, true, '#111827', '#d32f2f', 1.6 * scale);
+    roundRect(ctx, -5 * scale, headY - 9.5 * scale, 10 * scale, 5.2 * scale, 2 * scale, true, true, '#111827', '#cfd8dc', 1.4 * scale);
+  } else if (app.hairStyle === 'wavy-shoulder') {
+    // Micaela (late 20s/early 30s): Wavy dark-brown parted crown, glossy highlight + call-center headset!
+    ctx.fillStyle = app.hairColor;
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 2 * scale;
+    ctx.beginPath();
+    ctx.arc(0, headY - 3 * scale, headR + 1.5 * scale, Math.PI * 0.98, Math.PI * 2.02);
+    ctx.quadraticCurveTo(8 * scale, headY - 6 * scale, 2 * scale, headY - 10 * scale);
+    ctx.quadraticCurveTo(-5 * scale, headY - 6 * scale, -headR - 1.5 * scale, headY - 3 * scale);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Warm glossy hair sheen
+    ctx.strokeStyle = 'rgba(255, 224, 178, 0.45)';
+    ctx.lineWidth = 2.2 * scale;
+    ctx.beginPath();
+    ctx.arc(0, headY - 4 * scale, headR - 3 * scale, Math.PI * 1.2, Math.PI * 1.55);
+    ctx.stroke();
+
+    // Detailed Call-Center Headset + Boom Mic + Festive Holly Bow!
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 3 * scale;
+    ctx.beginPath();
+    ctx.arc(0, headY - 1 * scale, headR + 3 * scale, Math.PI * 1.05, Math.PI * 1.95);
+    ctx.stroke();
+    // Ear cups
+    roundRect(ctx, -headR - 4.5 * scale, headY - 4 * scale, 4.5 * scale, 9 * scale, 2 * scale, true, true, '#111827', '#37474f', 1.5 * scale);
+    roundRect(ctx, headR, headY - 4 * scale, 4.5 * scale, 9 * scale, 2 * scale, true, true, '#111827', '#37474f', 1.5 * scale);
+    // Boom mic curving near cheek
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 1.8 * scale;
+    ctx.beginPath();
+    ctx.moveTo(headR + 1, headY + 3 * scale);
+    ctx.quadraticCurveTo(headR - 2 * scale, headY + 9 * scale, 4.5 * scale, headY + 8 * scale);
+    ctx.stroke();
+    // Cute festive red bow on top left of headset
+    ctx.fillStyle = '#e53935';
+    ctx.beginPath();
+    ctx.arc(-9.5 * scale, headY - 13 * scale, 3.8 * scale, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  } else {
+    // Jorge (40s): Short brown styled hair + friendly 40s stubble + sunglasses with animated glint!
+    ctx.fillStyle = app.hairColor;
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 2 * scale;
+    ctx.beginPath();
+    ctx.arc(0, headY - 3.5 * scale, headR + 0.8 * scale, Math.PI * 0.96, Math.PI * 2.04);
+    ctx.quadraticCurveTo(5 * scale, headY - 9 * scale, -4 * scale, headY - 7 * scale);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Subtle warm 40s stubble shadow along chin/jaw
+    ctx.fillStyle = 'rgba(92, 61, 40, 0.22)';
+    ctx.beginPath();
+    ctx.arc(0, headY + 4.5 * scale, 10.5 * scale, 0.14 * Math.PI, 0.86 * Math.PI);
+    ctx.fill();
+
+    // Stylish Algarve Sunglasses perched on forehead!
+    roundRect(ctx, -11.5 * scale, headY - 12.5 * scale, 10 * scale, 5.5 * scale, 2 * scale, true, true, '#111827', '#0f172a', 1.6 * scale);
+    roundRect(ctx, 1.5 * scale, headY - 12.5 * scale, 10 * scale, 5.5 * scale, 2 * scale, true, true, '#111827', '#0f172a', 1.6 * scale);
+    ctx.fillStyle = '#ffd54f';
+    ctx.fillRect(-1.8 * scale, headY - 10.8 * scale, 3.6 * scale, 2 * scale);
+    // Animated lens glint
+    const glintX = reduced ? 0 : ((time * 18) % 8) - 4;
+    ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+    ctx.lineWidth = 1.5 * scale;
+    ctx.beginPath();
+    ctx.moveTo(-8 * scale + glintX * 0.4, headY - 11.5 * scale);
+    ctx.lineTo(-5 * scale + glintX * 0.4, headY - 8 * scale);
+    ctx.stroke();
+  }
+
+  // === BIG EXPRESSIVE CARTOON EYES ===
+  const eyeY = headY + 0.5 * scale;
+  const eyeOffsetX = 5 * scale;
+  const eyeR = (mood === 'shocked' ? 4.3 : 3.4) * scale;
+
+  if (mood === 'happy' && !opts.portrait) {
+    // Joyful curved cartoon eyes ^ ^
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 2.4 * scale;
+    ctx.beginPath();
+    ctx.arc(-eyeOffsetX, eyeY + 1 * scale, 3.5 * scale, Math.PI * 1.1, Math.PI * 1.9);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(eyeOffsetX, eyeY + 1 * scale, 3.5 * scale, Math.PI * 1.1, Math.PI * 1.9);
+    ctx.stroke();
+  } else if (isBlinking) {
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 2.2 * scale;
+    ctx.beginPath();
+    ctx.moveTo(-eyeOffsetX - 3 * scale, eyeY);
+    ctx.lineTo(-eyeOffsetX + 3 * scale, eyeY);
+    ctx.moveTo(eyeOffsetX - 3 * scale, eyeY);
+    ctx.lineTo(eyeOffsetX + 3 * scale, eyeY);
+    ctx.stroke();
+  } else {
+    // White cartoon sclera
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 1.6 * scale;
+    ctx.beginPath();
+    ctx.arc(-eyeOffsetX, eyeY, eyeR, 0, Math.PI * 2);
+    ctx.arc(eyeOffsetX, eyeY, eyeR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Expressive pupils
+    const pupilR = (mood === 'shocked' ? 1.3 : 2.0) * scale;
+    ctx.fillStyle = '#111827';
+    ctx.beginPath();
+    ctx.arc(-eyeOffsetX + lookX * 0.65, eyeY + lookY * 0.65, pupilR, 0, Math.PI * 2);
+    ctx.arc(eyeOffsetX + lookX * 0.65, eyeY + lookY * 0.65, pupilR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Catchlight sparkle
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(-eyeOffsetX + lookX * 0.4 - 1 * scale, eyeY - 1 * scale, 0.9 * scale, 0, Math.PI * 2);
+    ctx.arc(eyeOffsetX + lookX * 0.4 - 1 * scale, eyeY - 1 * scale, 0.9 * scale, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // === EXPRESSIVE EYEBROWS ===
+  ctx.strokeStyle = char.id === 'antonio' ? '#1b5e20' : '#3e2723';
+  ctx.lineWidth = 2.2 * scale;
+  ctx.beginPath();
+  if (mood === 'swear' || (char.id === 'antonio' && mood !== 'happy' && mood !== 'shocked')) {
+    // Grinch / angry angled brows
+    ctx.moveTo(-eyeOffsetX - 3.5 * scale, eyeY - 5.5 * scale);
+    ctx.lineTo(-eyeOffsetX + 3 * scale, eyeY - 3.2 * scale);
+    ctx.moveTo(eyeOffsetX + 3.5 * scale, eyeY - 5.5 * scale);
+    ctx.lineTo(eyeOffsetX - 3 * scale, eyeY - 3.2 * scale);
+  } else if (mood === 'shocked') {
+    // High surprised brows
+    ctx.arc(-eyeOffsetX, eyeY - 4.5 * scale, 3.5 * scale, Math.PI * 1.15, Math.PI * 1.85);
+    ctx.moveTo(eyeOffsetX - 3 * scale, eyeY - 6 * scale);
+    ctx.arc(eyeOffsetX, eyeY - 4.5 * scale, 3.5 * scale, Math.PI * 1.15, Math.PI * 1.85);
+  } else {
+    ctx.moveTo(-eyeOffsetX - 3 * scale, eyeY - 5 * scale);
+    ctx.lineTo(-eyeOffsetX + 3 * scale, eyeY - 5.3 * scale);
+    ctx.moveTo(eyeOffsetX - 3 * scale, eyeY - 5.3 * scale);
+    ctx.lineTo(eyeOffsetX + 3 * scale, eyeY - 5 * scale);
+  }
+  ctx.stroke();
+
+  // === ANIMATED MOUTH ===
+  const mouthY = headY + 7.2 * scale;
+  ctx.strokeStyle = '#111827';
+  ctx.lineWidth = 1.9 * scale;
+  if (mood === 'shocked') {
+    // Big cartoon O-mouth of pure terror (D. Graça / Apple!)
+    ctx.fillStyle = '#991b1b';
+    ctx.beginPath();
+    ctx.ellipse(0, mouthY, 3.4 * scale, 4.2 * scale, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  } else if (mood === 'swear') {
+    // Comic shouting/grumbling mouth
+    ctx.fillStyle = '#7f1d1d';
+    roundRect(ctx, -4.5 * scale, mouthY - 2 * scale, 9 * scale, 4.5 * scale, 2 * scale, true, true, '#111827', '#7f1d1d', 1.6 * scale);
+  } else if (isSpeaking && !reduced && Math.sin(time * 18) > 0) {
+    // Talking cartoon mouth
+    ctx.fillStyle = '#b91c1c';
+    ctx.beginPath();
+    ctx.ellipse(0, mouthY, 4 * scale, 2.7 * scale, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  } else if (char.id === 'jorge' || mood === 'happy') {
+    // Bright charismatic toothy cartoon grin!
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(0, mouthY - 1.5 * scale, 5.2 * scale, 0.08 * Math.PI, 0.92 * Math.PI);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  } else if (char.id === 'antonio' && !isWorking) {
+    // Playful Grinch half-smirk
+    ctx.beginPath();
+    ctx.moveTo(-4 * scale, mouthY + 0.5 * scale);
+    ctx.quadraticCurveTo(1 * scale, mouthY + 1.5 * scale, 4.5 * scale, mouthY - 1.2 * scale);
+    ctx.stroke();
+  } else {
+    // Warm cheerful smile
+    ctx.beginPath();
+    ctx.arc(0, mouthY - 1.5 * scale, 4.4 * scale, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+  }
+
+  // === CARTOON EMOTE PROPS (Sweat drop / Working sparks / Charm star) ===
+  if (mood === 'shocked') {
+    const dropY = headY - 8 * scale + (reduced ? 0 : Math.sin(time * 12) * 2 * scale);
+    ctx.fillStyle = '#38bdf8';
+    ctx.strokeStyle = '#0369a1';
+    ctx.lineWidth = 1.4 * scale;
+    ctx.beginPath();
+    ctx.moveTo(headR + 3 * scale, dropY - 5 * scale);
+    ctx.quadraticCurveTo(headR + 7 * scale, dropY + 1 * scale, headR + 3 * scale, dropY + 4 * scale);
+    ctx.quadraticCurveTo(headR - 1 * scale, dropY + 1 * scale, headR + 3 * scale, dropY - 5 * scale);
+    ctx.fill();
+    ctx.stroke();
+  } else if (isWorking && !reduced) {
+    // Animated comic action sparks while tinkering!
+    const spark = Math.sin(time * 20) * 3 * scale;
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 2 * scale;
+    ctx.beginPath();
+    ctx.moveTo(torsoW / 2 + 7 * scale, -6 * hScale + spark);
+    ctx.lineTo(torsoW / 2 + 12 * scale, -10 * hScale + spark);
+    ctx.moveTo(torsoW / 2 + 8 * scale, 1 * hScale - spark);
+    ctx.lineTo(torsoW / 2 + 13 * scale, 2 * hScale - spark);
+    ctx.stroke();
+  }
+
+  // === HELD ITEM BADGE ===
+  if (opts.heldItem && ITEM_LABELS[opts.heldItem]) {
+    const item = ITEM_LABELS[opts.heldItem];
+    const itemBob = reduced ? 0 : Math.sin(time * 6) * 1.5 * scale;
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(19 * scale, -5 * scale + itemBob, 13.5 * scale, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 2.2 * scale;
+    ctx.stroke();
+    ctx.font = `${Math.round(15 * scale)}px system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText(item.icon, 19 * scale, 0.5 * scale + itemBob);
+  }
+
+  // === NAME TAG ===
+  if (!opts.mini && !opts.portrait) {
+    ctx.font = '800 11px system-ui, sans-serif';
+    const nw = ctx.measureText(char.name).width + 12;
+    roundRect(ctx, -nw / 2, 23 * scale, nw, 16, 7, true, false, null, 'rgba(15, 23, 42, 0.88)');
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.fillText(char.name, 0, 23 * scale + 12);
+  }
+
+  ctx.restore();
+}
 class GameRenderer {
   constructor(canvas) {
     this.canvas = canvas;
@@ -2313,8 +3221,8 @@ class GameRenderer {
     this.time = 0;
     this.reducedMotion = false;
     this.snowflakes = Array.from({ length: 42 }, (_, i) => ({
-      x: ((i * 97) % CANVAS_WIDTH),
-      y: ((i * 53) % CANVAS_HEIGHT),
+      x: (i * 97) % CANVAS_WIDTH,
+      y: (i * 53) % CANVAS_HEIGHT,
       r: 1.8 + (i % 3) * 0.9,
       speed: 18 + (i % 5) * 9,
       drift: (i % 2 === 0 ? 1 : -1) * (6 + (i % 4) * 3)
@@ -2354,29 +3262,38 @@ class GameRenderer {
       this._drawBossCeoAndRadioCrew(ctx, engine);
     }
 
-    // Draw click-to-move path markers
+    // D. Graça comedic phone spotlight & vibration rings during one-time freeze event!
+    if (engine.groupEvent && engine.groupEvent.id === 'dona_graca') {
+      this._drawDonaGracaSpotlight(ctx);
+    }
+
+    // Click-to-move path markers
     if (engine.player.path && engine.player.path.length > 0) {
       this._drawMovePath(ctx, engine.player.path);
     }
 
-    // Draw player character
-    this._drawCharacter(
-      ctx,
-      engine.player.x * TILE_SIZE,
-      engine.player.y * TILE_SIZE,
-      engine.character,
-      {
-        facing: engine.player.facing,
-        walkCycle: engine.player.walkCycle,
-        heldItem: engine.player.heldItem,
-        isPlayer: true,
-        isWorking: Boolean(engine.player.activeWork),
-        coffeeBoost: engine.player.coffeeBoostTimer > 0,
-        happy: engine.state === 'victory'
-      }
+    // Draw player hero with full cartoon expressiveness
+    const isMoving = Boolean(
+      (engine.player.path && engine.player.path.length > 0) ||
+        engine.player.walkCycle !== this._lastWalkCycle
     );
+    this._lastWalkCycle = engine.player.walkCycle;
 
-    // Draw active work progress ring
+    drawCartoonCharacter(ctx, engine.player.x * TILE_SIZE, engine.player.y * TILE_SIZE, engine.character, {
+      time: this.time,
+      reducedMotion: this.reducedMotion,
+      facing: engine.player.facing,
+      walkCycle: engine.player.walkCycle,
+      isMoving,
+      heldItem: engine.player.heldItem,
+      isPlayer: true,
+      isWorking: Boolean(engine.player.activeWork),
+      isSpeaking: engine.hasBubbleFor('player'),
+      coffeeBoost: engine.player.coffeeBoostTimer > 0,
+      mood: engine.player.mood,
+      happy: engine.state === 'victory'
+    });
+
     if (engine.player.activeWork) {
       this._drawWorkProgress(ctx, engine);
     }
@@ -2387,24 +3304,42 @@ class GameRenderer {
       ctx.globalAlpha = Math.max(0, Math.min(1, p.ttl * 1.4));
       ctx.fillStyle = p.color;
       ctx.beginPath();
-      ctx.arc(p.x * TILE_SIZE, p.y * TILE_SIZE, 4.5, 0, Math.PI * 2);
+      ctx.arc(p.x * TILE_SIZE, p.y * TILE_SIZE, 4.8, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
 
-    // Gentle Christmas snowfall overlay
     this._drawSnow(ctx, dt);
 
-    // Comic speech & thought bubbles on top for crisp readability
     for (const b of engine.bubbles) {
       this._drawBubble(ctx, b);
     }
   }
 
+  _drawDonaGracaSpotlight(ctx) {
+    const px = 2.5 * TILE_SIZE;
+    const py = 6.5 * TILE_SIZE;
+    ctx.save();
+    // Soft dramatic dim overlay around everything except the phone
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+    ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
+    // Expanding comic phone ring waves
+    for (let i = 0; i < 3; i++) {
+      const r = 24 + (((this.time * 48 + i * 24) % 72));
+      const alpha = Math.max(0, 1 - r / 96);
+      ctx.strokeStyle = `rgba(255, 82, 82, ${alpha})`;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.arc(px, py, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   _drawHotelMap(ctx, engine) {
     const zones = engine.level.unlockedZones;
 
-    // Floor zones
     // 1. Hotel Corridor & Departments (top rows 1..2)
     for (let y = 1; y <= 2; y++) {
       for (let x = 1; x < GRID_COLS - 1; x++) {
@@ -2412,7 +3347,6 @@ class GameRenderer {
         const py = y * TILE_SIZE;
         ctx.fillStyle = (x + y) % 2 === 0 ? '#6d1b2d' : '#7b2236';
         ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
-        // Subtle gold carpet motif
         ctx.strokeStyle = 'rgba(255, 213, 79, 0.16)';
         ctx.strokeRect(px + 4, py + 4, TILE_SIZE - 8, TILE_SIZE - 8);
       }
@@ -2423,7 +3357,7 @@ class GameRenderer {
       for (let x = 1; x <= 9; x++) {
         const px = x * TILE_SIZE;
         const py = y * TILE_SIZE;
-        ctx.fillStyle = (x + y) % 2 === 0 ? '#e6ded2' : '#dcd2c2';
+        ctx.fillStyle = (x + y) % 2 === 0 ? '#ede4d8' : '#e2d7c6';
         ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
       }
     }
@@ -2467,7 +3401,7 @@ class GameRenderer {
       this._drawLockedOverlay(ctx, 11 * TILE_SIZE, 4 * TILE_SIZE, 4 * TILE_SIZE, 5 * TILE_SIZE, '🔒 CSI & CORE\n(Turno 3)');
     }
 
-    // Christmas Trees & Decorations
+    // Christmas Trees
     this._drawChristmasTree(ctx, 9.45 * TILE_SIZE, 4.45 * TILE_SIZE, 0.85);
     this._drawChristmasTree(ctx, 1.45 * TILE_SIZE, 4.4 * TILE_SIZE, 0.72);
     if (zones.includes('hotel')) {
@@ -2488,26 +3422,22 @@ class GameRenderer {
       ctx.restore();
     }
 
-    // Festive garland along top wall
     this._drawFairyLights(ctx, TILE_SIZE, 22, CANVAS_WIDTH - TILE_SIZE);
   }
 
   _drawBossRoom(ctx, engine) {
-    // Luxury warm mahogany wood floor
     for (let y = 1; y < GRID_ROWS - 1; y++) {
       for (let x = 1; x < GRID_COLS - 1; x++) {
         ctx.fillStyle = (x + y) % 2 === 0 ? '#6d4c41' : '#5d4037';
         ctx.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
       }
     }
-    // Royal festive center carpet
     ctx.fillStyle = '#880e4f';
     ctx.fillRect(3.2 * TILE_SIZE, 3.6 * TILE_SIZE, 9.6 * TILE_SIZE, 4.5 * TILE_SIZE);
     ctx.strokeStyle = '#ffd54f';
     ctx.lineWidth = 4;
     ctx.strokeRect(3.4 * TILE_SIZE, 3.8 * TILE_SIZE, 9.2 * TILE_SIZE, 4.1 * TILE_SIZE);
 
-    // Outer walls
     for (let y = 0; y < GRID_ROWS; y++) {
       for (let x = 0; x < GRID_COLS; x++) {
         if (x === 0 || y === 0 || x === GRID_COLS - 1 || y === GRID_ROWS - 1) {
@@ -2516,7 +3446,7 @@ class GameRenderer {
       }
     }
 
-    // Giant Microsoft Teams Conference TV on top wall!
+    // Giant Microsoft Teams Conference TV
     const tvX = 6 * TILE_SIZE;
     const tvY = 10;
     const tvW = 4 * TILE_SIZE;
@@ -2549,15 +3479,13 @@ class GameRenderer {
       ctx.fillText(labels[phase.id] || 'TEAMS BUG', tvX + tvW / 2, tvY + 29);
     }
 
-    // Executive CEO Desk (x 7..9, y 2..3)
-    ctx.fillStyle = '#3e2723';
-    this._roundRect(ctx, 7 * TILE_SIZE + 4, 2.35 * TILE_SIZE, 3 * TILE_SIZE - 8, 1.45 * TILE_SIZE, 10, true, true, '#d7ccc8');
+    // Executive CEO Desk
+    roundRect(ctx, 7 * TILE_SIZE + 4, 2.35 * TILE_SIZE, 3 * TILE_SIZE - 8, 1.45 * TILE_SIZE, 10, true, true, '#d7ccc8', '#3e2723');
     ctx.fillStyle = '#ffd54f';
     ctx.font = 'bold 12px system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('GABINETE DO CEO • PORTOBAY', 8.5 * TILE_SIZE, 3.62 * TILE_SIZE);
 
-    // Giant golden Christmas Tree
     this._drawChristmasTree(ctx, 13.9 * TILE_SIZE, 2.1 * TILE_SIZE, 1.35);
     this._drawChristmasTree(ctx, 2.1 * TILE_SIZE, 2.1 * TILE_SIZE, 1.05);
     this._drawFairyLights(ctx, TILE_SIZE, 18, 5.8 * TILE_SIZE);
@@ -2572,7 +3500,6 @@ class GameRenderer {
     ctx.fillStyle = '#455a64';
     ctx.fillRect(px + 2, py + 2, TILE_SIZE - 4, TILE_SIZE - 10);
 
-    // Snowy festive windows on top wall
     if (hasWindow && x > 0 && x < GRID_COLS - 1 && x % 3 === 1) {
       ctx.fillStyle = '#1a237e';
       ctx.fillRect(px + 8, py + 8, TILE_SIZE - 16, TILE_SIZE - 22);
@@ -2597,7 +3524,6 @@ class GameRenderer {
     const step = 36;
     let idx = 0;
     for (let x = startX + 12; x < endX - 10; x += step) {
-      // Gentle slow twinkle (<= 1Hz)
       const glow = 0.65 + 0.35 * Math.sin(this.time * 2.2 + idx * 1.1);
       ctx.fillStyle = colors[idx % colors.length];
       ctx.globalAlpha = glow;
@@ -2614,17 +3540,14 @@ class GameRenderer {
     ctx.translate(cx, cy);
     ctx.scale(scale, scale);
 
-    // Shadow
     ctx.fillStyle = 'rgba(0,0,0,0.22)';
     ctx.beginPath();
     ctx.ellipse(0, 26, 26, 10, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Trunk
     ctx.fillStyle = '#5d4037';
     ctx.fillRect(-6, 14, 12, 14);
 
-    // Foliage layers
     const layers = [
       { y: 16, w: 28, h: 24, c: '#1b5e20' },
       { y: 2, w: 23, h: 22, c: '#2e7d32' },
@@ -2640,7 +3563,6 @@ class GameRenderer {
       ctx.fill();
     }
 
-    // Ornaments
     const ornaments = [
       [-10, 8, '#ff5252'],
       [11, 6, '#ffd740'],
@@ -2655,7 +3577,6 @@ class GameRenderer {
       ctx.fill();
     }
 
-    // Star on top
     ctx.fillStyle = '#ffd740';
     ctx.beginPath();
     ctx.arc(0, -33, 6, 0, Math.PI * 2);
@@ -2667,7 +3588,7 @@ class GameRenderer {
     ctx.save();
     ctx.font = 'bold 12px system-ui, sans-serif';
     const w = ctx.measureText(text).width + 20;
-    this._roundRect(ctx, cx - w / 2, cy - 12, w, 24, 12, true, true, '#ffd54f', bg);
+    roundRect(ctx, cx - w / 2, cy - 12, w, 24, 12, true, true, '#ffd54f', bg);
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'center';
     ctx.fillText(text, cx, cy + 4);
@@ -2689,7 +3610,6 @@ class GameRenderer {
   }
 
   _drawStations(ctx, engine) {
-    // Identify stations needed right now so we can highlight them clearly!
     const urgentStations = new Set();
     const pickupHints = new Set();
 
@@ -2716,8 +3636,8 @@ class GameRenderer {
       const py = st.y * TILE_SIZE;
       const isUrgent = urgentStations.has(st.id);
       const isPickupHint = pickupHints.has(st.id);
+      const isGracaRing = engine.groupEvent && engine.groupEvent.id === 'dona_graca' && st.id === 'phone';
 
-      // Station desk body
       const palette = {
         phone: '#1565c0',
         remote_pc: '#283593',
@@ -2734,31 +3654,31 @@ class GameRenderer {
         boss_laptop: '#c62828',
         boss_coffee: '#5d4037'
       };
-      const bg = palette[st.kind] || '#37474f';
+      const bg = isGracaRing ? '#b71c1c' : palette[st.kind] || '#37474f';
+      const shakeX = isGracaRing && !this.reducedMotion ? Math.sin(this.time * 42) * 3 : 0;
 
       ctx.save();
-      // Pulsing highlight ring for objective stations!
-      if (isUrgent || isPickupHint) {
+      if (isUrgent || isPickupHint || isGracaRing) {
         const pulse = 0.65 + 0.35 * Math.sin(this.time * 5.5);
-        ctx.strokeStyle = isUrgent ? `rgba(255, 213, 79, ${pulse})` : `rgba(64, 196, 255, ${pulse})`;
+        ctx.strokeStyle = isGracaRing
+          ? `rgba(255, 82, 82, ${pulse})`
+          : isUrgent
+            ? `rgba(255, 213, 79, ${pulse})`
+            : `rgba(64, 196, 255, ${pulse})`;
         ctx.lineWidth = 4.5;
-        this._roundRect(ctx, px + 2, py + 2, TILE_SIZE - 4, TILE_SIZE - 4, 12, false, true, ctx.strokeStyle);
+        roundRect(ctx, px + 2 + shakeX, py + 2, TILE_SIZE - 4, TILE_SIZE - 4, 12, false, true, ctx.strokeStyle, null, 4.5);
       }
 
-      // Station surface
-      this._roundRect(ctx, px + 6, py + 6, TILE_SIZE - 12, TILE_SIZE - 12, 10, true, true, '#ffffff', bg);
+      roundRect(ctx, px + 6 + shakeX, py + 6, TILE_SIZE - 12, TILE_SIZE - 12, 10, true, true, '#ffffff', bg, 2.2);
 
-      // Icon
       ctx.font = '24px system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(st.icon, px + TILE_SIZE / 2, py + 34);
+      ctx.fillText(st.icon, px + TILE_SIZE / 2 + shakeX, py + 34);
 
-      // Label pill
       ctx.font = 'bold 10px system-ui, sans-serif';
       ctx.fillStyle = '#ffffff';
-      ctx.fillText(st.label, px + TILE_SIZE / 2, py + 52);
+      ctx.fillText(st.label, px + TILE_SIZE / 2 + shakeX, py + 52);
 
-      // Floating directional bounce badge
       if (isUrgent || isPickupHint) {
         const bob = this.reducedMotion ? 0 : Math.sin(this.time * 5.5) * 4;
         const badgeText = isUrgent ? '!' : '▼';
@@ -2766,10 +3686,10 @@ class GameRenderer {
         ctx.beginPath();
         ctx.arc(px + TILE_SIZE - 10, py + 8 + bob, 10, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = '#1a1a2e';
+        ctx.strokeStyle = '#111827';
         ctx.lineWidth = 2;
         ctx.stroke();
-        ctx.fillStyle = '#1a1a2e';
+        ctx.fillStyle = '#111827';
         ctx.font = 'bold 12px system-ui, sans-serif';
         ctx.fillText(badgeText, px + TILE_SIZE - 10, py + 12 + bob);
       }
@@ -2781,342 +3701,151 @@ class GameRenderer {
     for (const col of engine.remoteColleagues) {
       const cx = col.x * TILE_SIZE;
       const cy = col.y * TILE_SIZE;
-      // Desk monitor in front of colleague
       ctx.fillStyle = '#263238';
-      ctx.fillRect(cx - 18, cy - 26, 36, 12);
+      ctx.fillRect(cx - 18, cy - 28, 36, 12);
       ctx.fillStyle = '#4fc3f7';
-      ctx.fillRect(cx - 14, cy - 24, 28, 7);
+      ctx.fillRect(cx - 14, cy - 26, 28, 7);
 
-      this._drawCharacter(ctx, cx, cy, col.character, {
-        facing: 'up',
-        walkCycle: Math.sin(col.animPhase) * 0.4,
+      drawCartoonCharacter(ctx, cx, cy, col.character, {
+        time: this.time + col.animPhase * 0.2,
+        reducedMotion: this.reducedMotion,
+        facing: col.facing || 'up',
+        walkCycle: Math.sin(col.animPhase) * 0.3,
         isPlayer: false,
-        seated: true
+        seated: true,
+        mood: col.mood || 'normal',
+        isSpeaking: Boolean(col.bubble)
       });
     }
   }
 
   _drawItTeamNpcs(ctx, engine) {
     if (!engine.level.unlockedZones.includes('it_wings')) return;
-    // CSI Agent (cool sunglasses + red Santa hat)
     this._drawNpc(ctx, 14.2 * TILE_SIZE, 5.5 * TILE_SIZE, '#111827', 'CSI', true);
-    // CORE Agent (purple sweater + Host PMS clipboard)
     this._drawNpc(ctx, 14.2 * TILE_SIZE, 8.3 * TILE_SIZE, '#512da8', 'CORE', false);
   }
 
   _drawBossCeoAndRadioCrew(ctx, engine) {
-    // CEO seated behind executive desk!
     const cx = 8.5 * TILE_SIZE;
     const cy = 2.65 * TILE_SIZE;
+    const bounce = this.reducedMotion ? 0 : Math.sin(this.time * 3) * 1.5;
     ctx.save();
-    // Suit torso
-    ctx.fillStyle = '#1a237e';
-    this._roundRect(ctx, cx - 18, cy - 6, 36, 26, 8, true, true, '#ffffff', '#1a237e');
-    // Festive red tie
+    roundRect(ctx, cx - 19, cy - 6 + bounce, 38, 27, 9, true, true, '#111827', '#1a237e', 2.2);
     ctx.fillStyle = '#d32f2f';
-    ctx.fillRect(cx - 3, cy - 2, 6, 16);
-    // Head
+    ctx.fillRect(cx - 3.5, cy - 2 + bounce, 7, 17);
     ctx.fillStyle = '#f2c29b';
     ctx.beginPath();
-    ctx.arc(cx, cy - 16, 13, 0, Math.PI * 2);
+    ctx.arc(cx, cy - 18 + bounce, 14, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = '#1a1a2e';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 2.2;
     ctx.stroke();
-    // Silver executive hair
     ctx.fillStyle = '#cfd8dc';
     ctx.beginPath();
-    ctx.arc(cx, cy - 20, 12, Math.PI, Math.PI * 2);
+    ctx.arc(cx, cy - 22 + bounce, 13.5, Math.PI, Math.PI * 2);
     ctx.fill();
 
-    // Funny reindeer nose during Camera bug phase!
+    // Cartoon CEO eyes
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(cx - 4.5, cy - 17 + bounce, 3, 0, Math.PI * 2);
+    ctx.arc(cx + 4.5, cy - 17 + bounce, 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#111827';
+    ctx.beginPath();
+    ctx.arc(cx - 4.5, cy - 17 + bounce, 1.5, 0, Math.PI * 2);
+    ctx.arc(cx + 4.5, cy - 17 + bounce, 1.5, 0, Math.PI * 2);
+    ctx.fill();
+
     const phase = getCurrentBossPhase(engine.boss);
     if (phase && phase.id === 'camera') {
+      // Hilarious reindeer antlers & glowing red nose during Camera bug!
+      ctx.strokeStyle = '#795548';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cx - 8, cy - 30 + bounce);
+      ctx.lineTo(cx - 14, cy - 41 + bounce);
+      ctx.moveTo(cx + 8, cy - 30 + bounce);
+      ctx.lineTo(cx + 14, cy - 41 + bounce);
+      ctx.stroke();
       ctx.fillStyle = '#ff1744';
       ctx.beginPath();
-      ctx.arc(cx, cy - 14, 4, 0, Math.PI * 2);
+      ctx.arc(cx, cy - 14 + bounce, 4.2, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Label
     ctx.fillStyle = '#ffd54f';
     ctx.font = 'bold 11px system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('CEO', cx, cy - 33);
+    ctx.fillText('CEO', cx, cy - 36 + bounce);
     ctx.restore();
 
-    // 3 Colleagues cheering via radio in bottom-left corner!
     engine.remoteColleagues.forEach((col, i) => {
       const rx = (1.6 + i * 1.15) * TILE_SIZE;
       const ry = 8.5 * TILE_SIZE;
       ctx.save();
-      ctx.fillStyle = 'rgba(26, 35, 126, 0.85)';
+      ctx.fillStyle = 'rgba(26, 35, 126, 0.88)';
       ctx.beginPath();
-      ctx.arc(rx, ry, 24, 0, Math.PI * 2);
+      ctx.arc(rx, ry, 25, 0, Math.PI * 2);
       ctx.fill();
       ctx.strokeStyle = '#ffd54f';
       ctx.lineWidth = 2.5;
       ctx.stroke();
       ctx.restore();
-      this._drawCharacter(ctx, rx, ry + 4, col.character, {
+      drawCartoonCharacter(ctx, rx, ry + 4, col.character, {
+        time: this.time + i,
+        reducedMotion: this.reducedMotion,
         facing: 'down',
-        walkCycle: Math.sin(col.animPhase) * 0.5,
         isPlayer: false,
-        mini: true
+        mini: true,
+        happy: engine.state === 'victory',
+        isSpeaking: Boolean(col.bubble)
       });
     });
   }
 
   _drawNpc(ctx, x, y, shirtColor, label, sunglasses = false) {
+    const bounce = this.reducedMotion ? 0 : Math.sin(this.time * 3.5 + x) * 1.5;
     ctx.save();
-    ctx.fillStyle = shirtColor;
-    this._roundRect(ctx, x - 13, y - 4, 26, 22, 6, true, true, '#ffffff', shirtColor);
+    roundRect(ctx, x - 14, y - 4 + bounce, 28, 23, 7, true, true, '#111827', shirtColor, 2.2);
     ctx.fillStyle = '#f2c29b';
     ctx.beginPath();
-    ctx.arc(x, y - 13, 11, 0, Math.PI * 2);
+    ctx.arc(x, y - 14 + bounce, 12, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = '#1a1a2e';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 2.2;
     ctx.stroke();
     if (sunglasses) {
       ctx.fillStyle = '#111827';
-      ctx.fillRect(x - 9, y - 16, 8, 4);
-      ctx.fillRect(x + 1, y - 16, 8, 4);
+      ctx.fillRect(x - 10, y - 17 + bounce, 8.5, 4.5);
+      ctx.fillRect(x + 1.5, y - 17 + bounce, 8.5, 4.5);
+    } else {
+      ctx.fillStyle = '#111827';
+      ctx.beginPath();
+      ctx.arc(x - 4, y - 14 + bounce, 1.8, 0, Math.PI * 2);
+      ctx.arc(x + 4, y - 14 + bounce, 1.8, 0, Math.PI * 2);
+      ctx.fill();
     }
-    // Mini Santa hat
     ctx.fillStyle = '#d32f2f';
     ctx.beginPath();
-    ctx.moveTo(x - 10, y - 21);
-    ctx.lineTo(x + 10, y - 21);
-    ctx.lineTo(x + 4, y - 34);
+    ctx.moveTo(x - 11, y - 22 + bounce);
+    ctx.lineTo(x + 11, y - 22 + bounce);
+    ctx.lineTo(x + 4, y - 36 + bounce);
     ctx.closePath();
     ctx.fill();
+    ctx.stroke();
     ctx.fillStyle = '#ffffff';
-    ctx.fillRect(x - 11, y - 23, 22, 4);
+    ctx.fillRect(x - 12, y - 25 + bounce, 24, 4.5);
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 10px system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(label, x, y + 30);
-    ctx.restore();
-  }
-
-  _drawCharacter(ctx, x, y, char, opts = {}) {
-    const app = char.appearance;
-    const scale = opts.mini ? 0.68 : 1.0;
-    const hScale = app.heightScale * scale;
-    const wScale = app.widthScale * scale;
-    const bob = opts.seated || this.reducedMotion ? 0 : Math.abs(Math.sin(opts.walkCycle || 0)) * 4;
-
-    ctx.save();
-    ctx.translate(x, y - bob);
-
-    // Shadow
-    if (!opts.mini) {
-      ctx.fillStyle = 'rgba(0,0,0,0.28)';
-      ctx.beginPath();
-      ctx.ellipse(0, 18 * scale + bob, 16 * wScale, 7 * scale, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Coffee boost / Player halo
-    if (opts.isPlayer) {
-      ctx.strokeStyle = opts.coffeeBoost ? '#ffca28' : 'rgba(255,255,255,0.85)';
-      ctx.lineWidth = opts.coffeeBoost ? 3.5 : 2;
-      ctx.beginPath();
-      ctx.ellipse(0, 18 * scale + bob, 19 * wScale, 9 * scale, 0, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    // Legs
-    ctx.fillStyle = app.pantsColor;
-    ctx.fillRect(-9 * wScale, 8 * hScale, 7 * wScale, 12 * hScale);
-    ctx.fillRect(2 * wScale, 8 * hScale, 7 * wScale, 12 * hScale);
-
-    // Torso / Festive Sweater
-    const torsoW = 28 * wScale;
-    const torsoH = 26 * hScale;
-    this._roundRect(ctx, -torsoW / 2, -14 * hScale, torsoW, torsoH, 8, true, true, '#1a1a2e', app.shirtColor);
-
-    // Raul's cute belly highlight + Toyota festive motif
-    if (app.belly) {
-      ctx.fillStyle = 'rgba(255,255,255,0.16)';
-      ctx.beginPath();
-      ctx.ellipse(0, 2 * hScale, 10 * wScale, 7 * hScale, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Sweater festive chest stripe & badge
-    ctx.fillStyle = app.shirtAccent;
-    ctx.fillRect(-torsoW / 2 + 2, -4 * hScale, torsoW - 4, 6 * hScale);
-    if (!opts.mini) {
-      ctx.fillStyle = '#1a1a2e';
-      ctx.font = 'bold 7px system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(app.shirtBadge, 0, 1.5 * hScale);
-    }
-
-    // Accessories
-    if (app.accessory === 'toolbelt') {
-      ctx.fillStyle = '#5d4037';
-      ctx.fillRect(-torsoW / 2, 6 * hScale, torsoW, 4);
-      ctx.fillStyle = '#ffd54f';
-      ctx.fillRect(-3, 5.5 * hScale, 6, 5);
-    } else if (app.accessory === 'soccer-scarf') {
-      ctx.fillStyle = '#c62828';
-      ctx.fillRect(-torsoW / 2 + 2, -14 * hScale, torsoW - 4, 5);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(4, -14 * hScale, 5, 11);
-    }
-
-    // Head
-    const headY = -24 * hScale;
-    const headR = 12 * scale;
-    ctx.fillStyle = app.skin;
-    ctx.beginPath();
-    ctx.arc(0, headY, headR, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#1a1a2e';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    // Hair / Hat specific to each hero
-    if (app.hairStyle === 'bald') {
-      // Shiny bald highlight for Raul!
-      ctx.fillStyle = 'rgba(255,255,255,0.7)';
-      ctx.beginPath();
-      ctx.ellipse(-4, headY - 6, 4, 2, -0.4, 0, Math.PI * 2);
-      ctx.fill();
-      // Tilted Santa hat
-      ctx.fillStyle = '#d32f2f';
-      ctx.beginPath();
-      ctx.moveTo(-4, headY - 9);
-      ctx.lineTo(13, headY - 6);
-      ctx.lineTo(11, headY - 22);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(11, headY - 22, 3.5, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (app.hat === 'grinch-ninja') {
-      // António: Dark short hair + festive Grinch-Green Ninja Hood!
-      ctx.fillStyle = '#2e7d32';
-      ctx.beginPath();
-      ctx.arc(0, headY - 2, headR + 1.5, Math.PI, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = app.hairColor;
-      ctx.fillRect(-7, headY - 10, 14, 4);
-      // Ninja headband
-      ctx.fillStyle = '#d32f2f';
-      ctx.fillRect(-headR, headY - 6, headR * 2, 3);
-    } else if (app.hairStyle === 'wavy-shoulder') {
-      // Micaela (late 20s/early 30s): Wavy dark-brown shoulder-length hair + call-center headset!
-      ctx.fillStyle = app.hairColor;
-      // Back wavy locks draping down to shoulders on both sides
-      ctx.beginPath();
-      ctx.ellipse(-10 * scale, headY + 6 * scale, 5.5 * scale, 11 * scale, 0.16, 0, Math.PI * 2);
-      ctx.ellipse(10 * scale, headY + 6 * scale, 5.5 * scale, 11 * scale, -0.16, 0, Math.PI * 2);
-      ctx.fill();
-      // Subtle wavy curls at shoulder tips
-      ctx.beginPath();
-      ctx.arc(-11 * scale, headY + 14 * scale, 4 * scale, 0, Math.PI * 2);
-      ctx.arc(11 * scale, headY + 14 * scale, 4 * scale, 0, Math.PI * 2);
-      ctx.fill();
-      // Crown & parted bangs
-      ctx.beginPath();
-      ctx.arc(0, headY - 3 * scale, headR + 1, Math.PI * 0.95, Math.PI * 2.05);
-      ctx.fill();
-      // Headset band & festive mini bow
-      ctx.strokeStyle = '#111827';
-      ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      ctx.arc(0, headY - 1 * scale, headR + 2.5, Math.PI, Math.PI * 2);
-      ctx.stroke();
-      ctx.fillStyle = '#ff5252';
-      ctx.beginPath();
-      ctx.arc(-8 * scale, headY - 11 * scale, 3.3 * scale, 0, Math.PI * 2);
-      ctx.fill();
-    } else {
-      // Jorge (40s): Short brown hair + subtle 40s stubble + sunny Algarve sunglasses on forehead!
-      ctx.fillStyle = app.hairColor;
-      ctx.beginPath();
-      ctx.arc(0, headY - 3 * scale, headR, Math.PI * 0.98, Math.PI * 2.02);
-      ctx.fill();
-      // Subtle friendly 40s stubble shadow along chin
-      ctx.fillStyle = 'rgba(78, 52, 46, 0.22)';
-      ctx.beginPath();
-      ctx.arc(0, headY + 4 * scale, 9 * scale, 0.15 * Math.PI, 0.85 * Math.PI);
-      ctx.fill();
-      // Sunglasses resting on top
-      ctx.fillStyle = '#111827';
-      ctx.fillRect(-9 * scale, headY - 11 * scale, 7 * scale, 4 * scale);
-      ctx.fillRect(2 * scale, headY - 11 * scale, 7 * scale, 4 * scale);
-      ctx.fillStyle = '#ffd54f';
-      ctx.fillRect(-2 * scale, headY - 10 * scale, 4 * scale, 2 * scale);
-    }
-
-    // Eyes & expression
-    ctx.fillStyle = '#1a1a2e';
-    ctx.beginPath();
-    ctx.arc(-4 * scale, headY + 1, 1.8 * scale, 0, Math.PI * 2);
-    ctx.arc(4 * scale, headY + 1, 1.8 * scale, 0, Math.PI * 2);
-    ctx.fill();
-
-    // António's Grinch brows (soften when happy!)
-    if (char.id === 'antonio' && !opts.happy) {
-      ctx.strokeStyle = '#1b5e20';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(-7, headY - 3);
-      ctx.lineTo(-2, headY - 1);
-      ctx.moveTo(7, headY - 3);
-      ctx.lineTo(2, headY - 1);
-      ctx.stroke();
-    }
-
-    // Smile
-    ctx.strokeStyle = '#1a1a2e';
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    if (char.id === 'antonio' && !opts.happy && !opts.isWorking) {
-      ctx.moveTo(-3.5, headY + 6);
-      ctx.lineTo(3.5, headY + 5);
-    } else {
-      ctx.arc(0, headY + 4, 4 * scale, 0.1 * Math.PI, 0.9 * Math.PI);
-    }
-    ctx.stroke();
-
-    // Held item icon badge
-    if (opts.heldItem && ITEM_LABELS[opts.heldItem]) {
-      const item = ITEM_LABELS[opts.heldItem];
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(16, -6, 13, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#1a1a2e';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.font = '15px system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(item.icon, 16, -1);
-    }
-
-    // Name tag
-    if (!opts.mini) {
-      ctx.font = 'bold 11px system-ui, sans-serif';
-      const nw = ctx.measureText(char.name).width + 10;
-      this._roundRect(ctx, -nw / 2, 20 * scale, nw, 15, 6, true, false, null, 'rgba(17, 24, 39, 0.82)');
-      ctx.fillStyle = '#ffffff';
-      ctx.textAlign = 'center';
-      ctx.fillText(char.name, 0, 20 * scale + 11);
-    }
-
+    ctx.fillText(label, x, y + 32);
     ctx.restore();
   }
 
   _drawMovePath(ctx, path) {
     ctx.save();
-    ctx.strokeStyle = 'rgba(255, 213, 79, 0.7)';
+    ctx.strokeStyle = 'rgba(255, 213, 79, 0.78)';
     ctx.lineWidth = 3;
     ctx.setLineDash([6, 6]);
     ctx.beginPath();
@@ -3149,11 +3878,10 @@ class GameRenderer {
     ratio = Math.max(0, Math.min(1, ratio));
 
     const px = engine.player.x * TILE_SIZE;
-    const py = engine.player.y * TILE_SIZE - 48;
+    const py = engine.player.y * TILE_SIZE - 54;
     ctx.save();
-    this._roundRect(ctx, px - 28, py - 7, 56, 14, 7, true, true, '#1a1a2e', '#263238');
-    ctx.fillStyle = '#66bb6a';
-    this._roundRect(ctx, px - 26, py - 5, 52 * ratio, 10, 5, true, false, null, '#66bb6a');
+    roundRect(ctx, px - 28, py - 7, 56, 14, 7, true, true, '#111827', '#263238');
+    roundRect(ctx, px - 26, py - 5, 52 * ratio, 10, 5, true, false, null, '#66bb6a');
     ctx.restore();
   }
 
@@ -3181,7 +3909,7 @@ class GameRenderer {
   _drawBubble(ctx, bubble) {
     ctx.save();
     ctx.font = 'bold 12px system-ui, sans-serif';
-    const maxW = 240;
+    const maxW = 248;
     const words = bubble.text.split(' ');
     const lines = [];
     let current = '';
@@ -3201,7 +3929,7 @@ class GameRenderer {
     const boxH = lines.length * 16 + 14;
 
     let bx = bubble.x * TILE_SIZE - boxW / 2;
-    let by = bubble.y * TILE_SIZE - boxH - 12;
+    let by = bubble.y * TILE_SIZE - boxH - 14;
     bx = Math.max(10, Math.min(CANVAS_WIDTH - boxW - 10, bx));
     by = Math.max(10, Math.min(CANVAS_HEIGHT - boxH - 10, by));
 
@@ -3214,7 +3942,7 @@ class GameRenderer {
       info: '#e3f2fd'
     };
     const borderByStyle = {
-      speech: '#1a1a2e',
+      speech: '#111827',
       thought: '#f57f17',
       swear: '#b71c1c',
       alert: '#e65100',
@@ -3223,11 +3951,10 @@ class GameRenderer {
     };
 
     const bg = bgByStyle[bubble.style] || '#ffffff';
-    const border = borderByStyle[bubble.style] || '#1a1a2e';
+    const border = borderByStyle[bubble.style] || '#111827';
 
-    this._roundRect(ctx, bx, by, boxW, boxH, 10, true, true, border, bg);
+    roundRect(ctx, bx, by, boxW, boxH, 10, true, true, border, bg, 2.2);
 
-    // Bubble tail
     ctx.fillStyle = bg;
     ctx.beginPath();
     const tailX = Math.max(bx + 14, Math.min(bx + boxW - 14, bubble.x * TILE_SIZE));
@@ -3244,34 +3971,12 @@ class GameRenderer {
     ctx.lineTo(tailX + 6, by + boxH);
     ctx.stroke();
 
-    // High-contrast ink text
     ctx.fillStyle = '#111827';
     ctx.textAlign = 'center';
     lines.forEach((line, idx) => {
       ctx.fillText(line, bx + boxW / 2, by + 18 + idx * 16);
     });
     ctx.restore();
-  }
-
-  _roundRect(ctx, x, y, w, h, r, fill, stroke, strokeColor = '#1a1a2e', fillColor = null) {
-    if (w < 0) w = 0;
-    const rad = Math.min(r, w / 2, h / 2);
-    ctx.beginPath();
-    ctx.moveTo(x + rad, y);
-    ctx.arcTo(x + w, y, x + w, y + h, rad);
-    ctx.arcTo(x + w, y + h, x, y + h, rad);
-    ctx.arcTo(x, y + h, x, y, rad);
-    ctx.arcTo(x, y, x + w, y, rad);
-    ctx.closePath();
-    if (fill) {
-      if (fillColor) ctx.fillStyle = fillColor;
-      ctx.fill();
-    }
-    if (stroke) {
-      ctx.strokeStyle = strokeColor;
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    }
   }
 }
 
@@ -3325,24 +4030,61 @@ function bootGame() {
     }
   });
 
+  const portraitCanvases = [];
+
   function renderHeroCards() {
     heroGrid.innerHTML = '';
+    portraitCanvases.length = 0;
     for (const c of CHARACTERS) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `hero-card${c.id === selectedHeroId ? ' selected' : ''}`;
       btn.setAttribute('aria-pressed', String(c.id === selectedHeroId));
       btn.innerHTML = `
-        <span class="hero-name">${c.name}</span>
-        <span class="hero-role">${c.title}</span>
+        <div class="hero-card-top">
+          <canvas class="hero-portrait" width="96" height="96" aria-hidden="true"></canvas>
+          <div>
+            <div class="hero-name">${c.name}</div>
+            <div class="hero-role">${c.title}</div>
+          </div>
+        </div>
         <span class="hero-trait">${c.tagline}</span>
         <span class="hero-trait"><strong>Superpoder:</strong> ${c.traitSummary}</span>
       `;
+      const pCanvas = btn.querySelector('.hero-portrait');
+      if (pCanvas) {
+        portraitCanvases.push({ canvas: pCanvas, char: c });
+      }
       btn.addEventListener('click', () => {
         selectedHeroId = c.id;
         renderHeroCards();
       });
       heroGrid.appendChild(btn);
+    }
+    drawHeroPortraits(renderer.time);
+  }
+
+  function drawHeroPortraits(t) {
+    for (const entry of portraitCanvases) {
+      const pctx = entry.canvas.getContext('2d');
+      pctx.clearRect(0, 0, 96, 96);
+      // Warm festive circular portrait backdrop
+      pctx.fillStyle = entry.char.id === selectedHeroId ? '#fde68a' : '#e2e8f0';
+      pctx.beginPath();
+      pctx.arc(48, 48, 44, 0, Math.PI * 2);
+      pctx.fill();
+      pctx.strokeStyle = entry.char.appearance.accentColor;
+      pctx.lineWidth = 3;
+      pctx.stroke();
+
+      drawCartoonCharacter(pctx, 48, 63, entry.char, {
+        time: t,
+        reducedMotion: effectsPaused,
+        scale: 1.05,
+        portrait: true,
+        facing: 'down',
+        happy: entry.char.id === selectedHeroId
+      });
     }
   }
 
@@ -3673,6 +4415,9 @@ function bootGame() {
 
     engine.update(dt, { dx, dy });
     renderer.render(engine, dt);
+    if (menuDialog.open) {
+      drawHeroPortraits(renderer.time);
+    }
 
     hudTimerAcc += dt;
     if (hudTimerAcc >= 0.12) {

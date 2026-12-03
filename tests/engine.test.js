@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GameEngine } from '../src/game/engine.js';
 import { getCurrentBossPhase } from '../src/game/boss.js';
+import { LEVELS } from '../src/data/levels.js';
 
 test('selecting a hero places the other 3 colleagues in the remote Call Center', () => {
   const engine = new GameEngine({ rng: () => 0.1 });
@@ -79,4 +80,56 @@ test('full Boss Final (Level 5) playthrough reaches victory and generates PT-PT 
   assert.ok(share.includes('JÁ REINICIOU?'));
   assert.ok(share.includes('Jorge'));
   assert.ok(share.includes('Teams'));
+});
+
+test('D. Graca is excluded from random ticket pools and fires as a one-time group freeze event in Turn 3', () => {
+  for (const lvl of LEVELS) {
+    assert.equal(lvl.allowedTypes.includes('dona_graca'), false, `Turn ${lvl.id} should not randomly spawn dona_graca`);
+  }
+
+  const engine = new GameEngine({ rng: () => 0.1 });
+  engine.startNewCampaign('micaela');
+  engine.loadLevel(3, false);
+  assert.equal(engine.donaGracaEventPlayed, false);
+
+  // Advance until the Turn 3 scripted event triggers (~18s)
+  for (let i = 0; i < 185 && !engine.groupEvent; i++) {
+    engine.update(0.1);
+  }
+
+  assert.ok(engine.groupEvent, 'Expected D. Graca group freeze event to trigger in Turn 3');
+  assert.equal(engine.groupEvent.id, 'dona_graca');
+  assert.equal(engine.donaGracaEventPlayed, true);
+  assert.equal(engine.player.mood, 'shocked');
+  assert.ok(engine.remoteColleagues.every((c) => c.mood === 'shocked'));
+
+  // Ticket patience and level timer must pause during the comedy freeze
+  const timeBefore = engine.timeLeft;
+  const patienceBefore = engine.tickets[0] ? engine.tickets[0].patience : null;
+  const scoreBefore = engine.score;
+
+  // Step halfway through the event (2.5s)
+  for (let i = 0; i < 25; i++) {
+    engine.update(0.1);
+  }
+  assert.equal(engine.timeLeft, timeBefore, 'Level timer should remain paused during D. Graca scene');
+  if (patienceBefore !== null) {
+    assert.equal(engine.tickets[0].patience, patienceBefore, 'Ticket patience should pause during D. Graca scene');
+  }
+
+  // Finish the event (~4 more seconds)
+  for (let i = 0; i < 40 && engine.groupEvent; i++) {
+    engine.update(0.1);
+  }
+
+  assert.equal(engine.groupEvent, null, 'Group event should finish cleanly');
+  assert.equal(engine.score, scoreBefore + 100, 'Collective relief should grant +100 pts');
+  assert.equal(engine.stats.donaGracaAlarms, 1);
+
+  // Verify it never triggers a second time if Turn 3 is replayed in same campaign
+  engine.loadLevel(3, false);
+  for (let i = 0; i < 200; i++) {
+    engine.update(0.1);
+  }
+  assert.equal(engine.groupEvent, null, 'D. Graca event must only happen once per campaign');
 });

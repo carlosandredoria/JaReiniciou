@@ -1,5 +1,5 @@
 import { CHARACTERS, getCharacterById } from '../data/characters.js';
-import { JOKES, pickRandom } from '../data/jokes.js';
+import { DialogueDeck, JOKES, pickRandom } from '../data/jokes.js';
 import { LEVELS, getLevelById } from '../data/levels.js';
 import {
   CALL_CENTER_SEATS,
@@ -30,6 +30,7 @@ export class GameEngine {
   constructor({ rng = Math.random, onEvent = null } = {}) {
     this.rng = rng;
     this.onEvent = onEvent;
+    this.deck = new DialogueDeck(rng);
     this.character = getCharacterById('raul');
     this.remoteColleagues = [];
     this.levelIndex = 0;
@@ -49,9 +50,12 @@ export class GameEngine {
     this.combo = 0;
     this.maxCombo = 0;
     this.timeLeft = this.level.duration;
+    this.elapsedLevelTime = 0;
     this.spawnTimer = 1.2;
-    this.colleagueChatterTimer = 4.5;
+    this.colleagueChatterTimer = 3.8;
     this.zenShieldAvailable = false;
+    this.donaGracaEventPlayed = false;
+    this.groupEvent = null;
     this.levelStars = {};
     this.stats = {
       ticketsSolved: 0,
@@ -77,7 +81,9 @@ export class GameEngine {
       activeWork: null, // { stationId, ticketId? }
       path: [],
       pendingInteractStationId: null,
-      walkCycle: 0
+      walkCycle: 0,
+      mood: 'normal', // normal | happy | shocked | swear | working
+      moodTimer: 0
     };
   }
 
@@ -85,6 +91,14 @@ export class GameEngine {
     this.eventsLog.push({ type, payload });
     if (this.eventsLog.length > 60) this.eventsLog.shift();
     if (this.onEvent) this.onEvent(type, payload);
+  }
+
+  _nextLine(key, list) {
+    return this.deck.next(key, list);
+  }
+
+  hasBubbleFor(owner) {
+    return this.bubbles.some((b) => b.owner === owner);
   }
 
   selectCharacter(characterId) {
@@ -95,6 +109,8 @@ export class GameEngine {
       x: CALL_CENTER_SEATS[idx].x,
       y: CALL_CENTER_SEATS[idx].y,
       animPhase: idx * 1.7,
+      facing: 'up',
+      mood: 'normal',
       bubble: null
     }));
     this._emit('character_selected', { characterId: this.character.id });
@@ -103,7 +119,10 @@ export class GameEngine {
   startNewCampaign(characterId = this.character.id) {
     this.selectCharacter(characterId);
     resetTicketCounter();
+    this.deck = new DialogueDeck(this.rng);
     this.totalScore = 0;
+    this.donaGracaEventPlayed = false;
+    this.groupEvent = null;
     this.levelStars = {};
     this.stats = {
       ticketsSolved: 0,
@@ -128,16 +147,30 @@ export class GameEngine {
     this.score = 0;
     this.combo = 0;
     this.timeLeft = lvl.duration;
+    this.elapsedLevelTime = 0;
     this.spawnTimer = 1.0;
-    this.colleagueChatterTimer = 3.5;
+    this.colleagueChatterTimer = 3.2;
+    this.groupEvent = null;
     this.zenShieldAvailable = Boolean(this.character.stats.zenShield);
     this.boss = lvl.isBoss ? createBossState(this.character.stats) : null;
     this.state = showBriefing ? 'briefing' : 'playing';
 
+    for (const col of this.remoteColleagues) {
+      col.facing = 'up';
+      col.mood = 'normal';
+    }
+
     if (lvl.isBoss) {
       this.pushBubble('ceo', 8.5, 2.2, JOKES.bossTeams.intro, 5.5, 'info');
     } else {
-      this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(this.character.bubbles.idle, this.rng), 3.4, 'speech');
+      this.pushBubble(
+        'player',
+        this.player.x,
+        this.player.y - 0.85,
+        this._nextLine(`idle_${this.character.id}`, this.character.bubbles.idle),
+        3.4,
+        'speech'
+      );
       if (!showBriefing) {
         this._spawnTicket();
       }
@@ -166,7 +199,6 @@ export class GameEngine {
 
   pushBubble(owner, x, y, text, duration = 3.2, style = 'speech') {
     if (!text) return;
-    // Keep at most 1 active bubble per owner
     this.bubbles = this.bubbles.filter((b) => b.owner !== owner);
     this.bubbles.push({ owner, x, y, text, ttl: duration, maxTtl: duration, style });
   }
@@ -187,22 +219,22 @@ export class GameEngine {
   }
 
   triggerDash() {
-    if (this.state !== 'playing') return false;
+    if (this.state !== 'playing' || this.groupEvent) return false;
     if (this.player.dashCooldownTimer > 0) return false;
     this.player.dashTimer = 0.22;
     this.player.dashCooldownTimer = 2.2 * (this.character.stats.dashCooldown || 1.0);
-    this.spawnParticles(this.player.x, this.player.y, this.character.appearance.accentColor, 8);
+    this.spawnParticles(this.player.x, this.player.y, this.character.appearance.accentColor, 10);
     this._emit('dash');
     return true;
   }
 
   setMoveTarget(tileX, tileY) {
-    if (this.state !== 'playing') return false;
+    if (this.state !== 'playing' || this.groupEvent) return false;
     const gx = Math.floor(tileX);
     const gy = Math.floor(tileY);
     const station = findStationAt(this.map, gx, gy);
     if (station && station.locked) {
-      this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Esta ala só abre no próximo turno!', 2.2, 'thought');
+      this.pushBubble('player', this.player.x, this.player.y - 0.85, 'Esta ala só abre no próximo turno!', 2.2, 'thought');
       return false;
     }
 
@@ -216,7 +248,7 @@ export class GameEngine {
   }
 
   interact(preferredStationId = null) {
-    if (this.state !== 'playing') return { ok: false, reason: 'not_playing' };
+    if (this.state !== 'playing' || this.groupEvent) return { ok: false, reason: 'not_playing' };
 
     let station = null;
     if (preferredStationId) {
@@ -228,11 +260,11 @@ export class GameEngine {
     if (!station) {
       station = getNearestInteractableStation(this.map, this.player.x, this.player.y);
     }
+
     if (!station) {
-      // Drop item if holding something and pressing interact away from station
       if (this.player.heldItem && !this.player.heldItem.startsWith('broken_') && this.player.heldItem !== 'fixed_device') {
         this.player.heldItem = null;
-        this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Larguei a ferramenta.', 1.5, 'thought');
+        this.pushBubble('player', this.player.x, this.player.y - 0.85, 'Larguei a ferramenta.', 1.5, 'thought');
         return { ok: true, action: 'dropped_item' };
       }
       return { ok: false, reason: 'no_station' };
@@ -242,7 +274,9 @@ export class GameEngine {
     if (this.level.isBoss && this.boss) {
       if (station.id === 'boss_coffee') {
         workOnBossStation(this.boss, 'boss_coffee', 0, this.character.stats);
-        this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Café de coragem! Calma ao lado do CEO! ☕', 2.5, 'speech');
+        this.player.mood = 'happy';
+        this.player.moodTimer = 2.0;
+        this.pushBubble('player', this.player.x, this.player.y - 0.85, 'Café de coragem! Calma ao lado do CEO! ☕', 2.5, 'speech');
         this.spawnParticles(this.player.x, this.player.y, '#8d6e63', 10);
         this._emit('coffee');
         return { ok: true, action: 'boss_coffee' };
@@ -250,11 +284,18 @@ export class GameEngine {
       const phase = getCurrentBossPhase(this.boss);
       if (phase && phase.targetStation === station.id) {
         this.player.activeWork = { stationId: station.id, isBoss: true };
-        this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(this.character.bubbles.work, this.rng), 2.2, 'speech');
+        this.pushBubble(
+          'player',
+          this.player.x,
+          this.player.y - 0.85,
+          this._nextLine(`work_${this.character.id}`, this.character.bubbles.work),
+          2.2,
+          'speech'
+        );
         this._emit('work_started', { stationId: station.id });
         return { ok: true, action: 'boss_work_started' };
       }
-      this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Agora o bug do Teams é noutro sítio!', 2.2, 'thought');
+      this.pushBubble('player', this.player.x, this.player.y - 0.85, 'Agora o bug do Teams é noutro sítio!', 2.2, 'thought');
       this._emit('error_buzz');
       return { ok: false, reason: 'wrong_boss_station' };
     }
@@ -262,7 +303,9 @@ export class GameEngine {
     // Coffee boost
     if (station.kind === 'coffee') {
       this.player.coffeeBoostTimer = 6.0;
-      this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Café quentinho de Natal! Modo Turbo! ☕🎄', 2.4, 'speech');
+      this.player.mood = 'happy';
+      this.player.moodTimer = 2.2;
+      this.pushBubble('player', this.player.x, this.player.y - 0.85, 'Café quentinho de Natal! Modo Turbo! ☕🎄', 2.4, 'speech');
       this.spawnParticles(this.player.x, this.player.y, '#d7ccc8', 10);
       this._emit('coffee');
       return { ok: true, action: 'coffee_boost' };
@@ -270,18 +313,21 @@ export class GameEngine {
 
     // Pickup shelf (tools, usb, dongle, admin_form, pms_logs)
     if (station.kind === 'pickup') {
-      // Allow swapping tools cleanly (unless carrying a client's fixed device)
       if (this.player.heldItem === 'fixed_device') {
-        this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Devolve primeiro o PC reparado ao Balcão!', 2.2, 'thought');
+        this.pushBubble('player', this.player.x, this.player.y - 0.85, 'Devolve primeiro o PC reparado ao Balcão!', 2.2, 'thought');
         this._emit('error_buzz');
         return { ok: false, reason: 'holding_fixed_device' };
       }
       this.player.heldItem = station.item;
       const itemInfo = ITEM_LABELS[station.item];
+      if (station.item === 'dongle') {
+        this.player.mood = 'swear';
+        this.player.moodTimer = 2.0;
+      }
       this.pushBubble(
         'player',
         this.player.x,
-        this.player.y - 0.8,
+        this.player.y - 0.85,
         station.item === 'dongle' ? 'Peguei no Dongle Apple... #@!%& 🔌' : `Peguei: ${itemInfo.name}!`,
         2.0,
         station.item === 'dongle' ? 'swear' : 'thought'
@@ -297,11 +343,10 @@ export class GameEngine {
     });
 
     if (matchingTickets.length === 0) {
-      this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Nada pendente aqui agora!', 1.8, 'thought');
+      this.pushBubble('player', this.player.x, this.player.y - 0.85, 'Nada pendente aqui agora!', 1.8, 'thought');
       return { ok: false, reason: 'no_ticket_for_station' };
     }
 
-    // Prefer ticket we already have the required item for, else lowest patience
     matchingTickets.sort((a, b) => a.patience - b.patience);
     let chosen = null;
     let missingReason = null;
@@ -323,31 +368,120 @@ export class GameEngine {
       } else if (station.id === 'station_core') {
         this.pushBubble('core', 13.5, 7.4, 'CORE: Não é PMS! Traz os Logs de Prova! 🏨', 3.0, 'alert');
       } else {
-        this.pushBubble('player', this.player.x, this.player.y - 0.8, `Preciso de: ${needed.icon} ${needed.name}!`, 2.4, 'thought');
+        this.pushBubble('player', this.player.x, this.player.y - 0.85, `Preciso de: ${needed.icon} ${needed.name}!`, 2.4, 'thought');
       }
       this._emit('error_buzz');
       return { ok: false, reason: 'missing_item', requiredItem: missingReason.requiredItem };
     }
 
-    // Start working on chosen ticket!
     this.player.activeWork = { stationId: station.id, ticketId: chosen.id };
     if (chosen.category === 'apple') {
-      this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(this.character.bubbles.swear, this.rng), 2.5, 'swear');
-      this._colleagueReact(pickRandom(JOKES.appleHate, this.rng), 'alert');
-    } else if (chosen.category === 'special_graca') {
-      this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Ai... D. Graça?! Espera lá...', 2.0, 'alert');
+      this.player.mood = 'swear';
+      this.player.moodTimer = 2.4;
+      this.pushBubble(
+        'player',
+        this.player.x,
+        this.player.y - 0.85,
+        this._nextLine(`swear_${this.character.id}`, this.character.bubbles.swear),
+        2.5,
+        'swear'
+      );
+      this._colleagueReact(this._nextLine('apple_hate', JOKES.appleHate), 'alert', 'shocked');
     } else {
-      this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(this.character.bubbles.work, this.rng), 2.2, 'speech');
+      this.pushBubble(
+        'player',
+        this.player.x,
+        this.player.y - 0.85,
+        this._nextLine(`work_${this.character.id}`, this.character.bubbles.work),
+        2.2,
+        'speech'
+      );
     }
     this._emit('work_started', { stationId: station.id, ticketId: chosen.id });
     return { ok: true, action: 'work_started', ticketId: chosen.id };
   }
 
-  _colleagueReact(text, style = 'speech') {
-    if (this.remoteColleagues.length === 0) return;
-    const col = pickRandom(this.remoteColleagues, this.rng);
+  _colleagueReact(text, style = 'speech', mood = 'normal', specificIndex = null) {
+    if (this.remoteColleagues.length === 0) return null;
+    const col =
+      specificIndex !== null && this.remoteColleagues[specificIndex]
+        ? this.remoteColleagues[specificIndex]
+        : pickRandom(this.remoteColleagues, this.rng);
+    col.mood = mood;
     col.bubble = { text, ttl: 3.8, style };
-    this.pushBubble(`colleague_${col.character.id}`, col.x, col.y - 0.75, `${col.character.name}: "${text}"`, 3.8, style);
+    this.pushBubble(`colleague_${col.character.id}`, col.x, col.y - 0.8, `${col.character.name}: "${text}"`, 3.8, style);
+    return col;
+  }
+
+  /**
+   * Starts the ONE-TIME group comedy freeze event in Turn 3 where everyone
+   * stops and stares at the ringing phone thinking it's D. Graça until
+   * someone remembers she already retired and it's the new intern!
+   */
+  _startDonaGracaGroupEvent() {
+    this.donaGracaEventPlayed = true;
+    this.player.path = [];
+    this.player.activeWork = null;
+    this.player.pendingInteractStationId = null;
+
+    // Face the phone at (2.5, 6.5)
+    this.player.facing = this.player.x > 2.5 ? 'left' : 'right';
+    this.player.mood = 'shocked';
+    this.player.moodTimer = 6.0;
+
+    for (const col of this.remoteColleagues) {
+      col.facing = 'up';
+      col.mood = 'shocked';
+    }
+
+    this.groupEvent = {
+      id: 'dona_graca',
+      elapsed: 0,
+      duration: 5.8,
+      stage: 0
+    };
+
+    this.bubbles = [];
+    this.pushBubble('phone', 2.5, 5.7, JOKES.donaGracaEvent.ring, 5.6, 'alert');
+    this.pushBubble('player', this.player.x, this.player.y - 0.85, JOKES.donaGracaEvent.panicLines[0], 2.0, 'swear');
+    this._colleagueReact(JOKES.donaGracaEvent.panicLines[1], 'alert', 'shocked', 0);
+    this._emit('dona_graca_ring', { oneTimeGroupEvent: true });
+  }
+
+  _updateGroupEvent(stepDt) {
+    const ev = this.groupEvent;
+    if (!ev) return;
+
+    ev.elapsed += stepDt;
+
+    if (ev.stage === 0 && ev.elapsed >= 1.8) {
+      ev.stage = 1;
+      this.pushBubble('player', this.player.x, this.player.y - 0.85, JOKES.donaGracaEvent.silenceLines[0], 1.9, 'thought');
+      this._colleagueReact(JOKES.donaGracaEvent.panicLines[2], 'alert', 'shocked', 1);
+      if (this.remoteColleagues[2]) {
+        this._colleagueReact(JOKES.donaGracaEvent.silenceLines[1], 'thought', 'shocked', 2);
+      }
+    } else if (ev.stage === 1 && ev.elapsed >= 3.7) {
+      ev.stage = 2;
+      const smartColIdx = Math.min(2, this.remoteColleagues.length - 1);
+      this._colleagueReact(JOKES.donaGracaEvent.realization, 'success', 'happy', smartColIdx);
+      this.player.mood = 'happy';
+      this.player.moodTimer = 3.0;
+    } else if (ev.elapsed >= ev.duration) {
+      // Collective sigh of relief + bonus points!
+      this.groupEvent = null;
+      this.score += 100;
+      this.totalScore += 100;
+      this.stats.donaGracaAlarms += 1;
+
+      for (const col of this.remoteColleagues) {
+        col.mood = 'happy';
+      }
+      this.pushBubble('player', this.player.x, this.player.y - 0.85, JOKES.donaGracaEvent.relief, 4.2, 'success');
+      this.spawnParticles(this.player.x, this.player.y, '#66bb6a', 14);
+      this.spawnParticles(2.5, 6.5, '#ffd54f', 12);
+      this._emit('dona_graca_relief', { bonus: 100 });
+    }
   }
 
   _spawnTicket() {
@@ -361,17 +495,21 @@ export class GameEngine {
     const ticket = createTicket(type, this.character.stats);
     this.tickets.push(ticket);
 
-    if (ticket.category === 'special_graca') {
-      this._colleagueReact('SOCORRO! Linha 2: D. GRAÇA?!', 'alert');
-      this._emit('dona_graca_ring', { ticketId: ticket.id });
-    } else if (ticket.category === 'apple') {
-      this._colleagueReact(pickRandom(JOKES.appleHate, this.rng), 'alert');
+    if (ticket.category === 'apple') {
+      this._colleagueReact(this._nextLine('apple_hate', JOKES.appleHate), 'alert', 'shocked');
       this._emit('apple_alarm', { ticketId: ticket.id });
     } else if (ticket.category === 'csi') {
-      this.pushBubble('csi', 13.5, 4.4, pickRandom(JOKES.csiBattle, this.rng), 3.4, 'alert');
+      this.pushBubble('csi', 13.5, 4.4, this._nextLine('csi_battle', JOKES.csiBattle), 3.4, 'alert');
       this._emit('ticket_spawned', { ticketId: ticket.id, type });
     } else if (ticket.category === 'core') {
-      this.pushBubble('core', 13.5, 7.4, pickRandom(JOKES.coreBattle, this.rng), 3.4, 'alert');
+      this.pushBubble('core', 13.5, 7.4, this._nextLine('core_battle', JOKES.coreBattle), 3.4, 'alert');
+      this._emit('ticket_spawned', { ticketId: ticket.id, type });
+    } else if (ticket.type.startsWith('dept_')) {
+      const deptKey = ticket.type.replace('dept_', '');
+      const deptLines = JOKES.departments[deptKey];
+      if (deptLines) {
+        this._colleagueReact(this._nextLine(`dept_${deptKey}`, deptLines), 'speech');
+      }
       this._emit('ticket_spawned', { ticketId: ticket.id, type });
     } else {
       this._emit('ticket_spawned', { ticketId: ticket.id, type });
@@ -380,15 +518,14 @@ export class GameEngine {
   }
 
   update(dt, input = { dx: 0, dy: 0 }) {
-    // Clamp dt for stability
     const stepDt = Math.min(Math.max(dt, 0), 0.1);
 
-    // Update bubbles & particles even in brief transitions
+    // Update bubbles & particles
     for (const b of this.bubbles) {
       b.ttl -= stepDt;
       if (b.owner === 'player') {
         b.x = this.player.x;
-        b.y = this.player.y - 0.85;
+        b.y = this.player.y - 0.9;
       }
     }
     this.bubbles = this.bubbles.filter((b) => b.ttl > 0);
@@ -401,14 +538,41 @@ export class GameEngine {
     this.particles = this.particles.filter((p) => p.ttl > 0);
 
     for (const col of this.remoteColleagues) {
-      col.animPhase += stepDt * 3.2;
+      col.animPhase += stepDt * 3.4;
       if (col.bubble) {
         col.bubble.ttl -= stepDt;
-        if (col.bubble.ttl <= 0) col.bubble = null;
+        if (col.bubble.ttl <= 0) {
+          col.bubble = null;
+          if (!this.groupEvent) col.mood = 'normal';
+        }
+      }
+    }
+
+    if (this.player.moodTimer > 0) {
+      this.player.moodTimer = Math.max(0, this.player.moodTimer - stepDt);
+      if (this.player.moodTimer === 0 && !this.groupEvent) {
+        this.player.mood = 'normal';
       }
     }
 
     if (this.state !== 'playing') return;
+
+    // Handle active one-time group comedy freeze event (pauses ticket & shift timers!)
+    if (this.groupEvent) {
+      this._updateGroupEvent(stepDt);
+      return;
+    }
+
+    // Trigger one-time D. Graça group event in Turn 3
+    this.elapsedLevelTime += stepDt;
+    if (
+      !this.donaGracaEventPlayed &&
+      typeof this.level.donaGracaEventAt === 'number' &&
+      this.elapsedLevelTime >= this.level.donaGracaEventAt
+    ) {
+      this._startDonaGracaGroupEvent();
+      return;
+    }
 
     // Timers
     if (this.player.dashTimer > 0) this.player.dashTimer = Math.max(0, this.player.dashTimer - stepDt);
@@ -420,7 +584,7 @@ export class GameEngine {
     const coffeeMult = this.player.coffeeBoostTimer > 0 ? 1.28 : 1.0;
     const speed = baseSpeed * dashMult * coffeeMult;
 
-    // Movement (keyboard overrides click path)
+    // Movement
     let moveX = input.dx || 0;
     let moveY = input.dy || 0;
 
@@ -461,7 +625,7 @@ export class GameEngine {
         this.player.y = nextY;
       }
 
-      this.player.walkCycle += stepDt * 12;
+      this.player.walkCycle += stepDt * 13;
       if (Math.abs(moveX) >= Math.abs(moveY)) {
         this.player.facing = moveX > 0 ? 'right' : 'left';
       } else {
@@ -469,7 +633,7 @@ export class GameEngine {
       }
     }
 
-    // Active station work check (must stay within reach of station)
+    // Active station work
     if (this.player.activeWork) {
       const st = this.map.stations.find((s) => s.id === this.player.activeWork.stationId);
       const dist = st ? Math.hypot(st.x + 0.5 - this.player.x, st.y + 0.5 - this.player.y) : 99;
@@ -481,6 +645,8 @@ export class GameEngine {
           this.player.activeWork = null;
           this.score += 200;
           this.totalScore += 200;
+          this.player.mood = 'happy';
+          this.player.moodTimer = 2.4;
           this.spawnParticles(st.x + 0.5, st.y + 0.5, '#66bb6a', 16);
           this._emit('boss_phase_clear', { phase: res.completedPhase.id });
           if (res.won) {
@@ -489,12 +655,12 @@ export class GameEngine {
             this.levelStars[this.level.id] = this._computeStars(this.score);
             this.state = 'victory';
             this.pushBubble('ceo', 8.5, 2.2, JOKES.bossTeams.victory, 8, 'success');
-            this.pushBubble('player', this.player.x, this.player.y - 0.8, this.character.bubbles.victory, 8, 'success');
+            this.pushBubble('player', this.player.x, this.player.y - 0.85, this.character.bubbles.victory, 8, 'success');
             this._emit('victory', { totalScore: this.totalScore });
             return;
           } else {
             this.pushBubble('ceo', 8.5, 2.2, res.nextPhase.ceoLine, 4.5, 'alert');
-            this._colleagueReact(pickRandom(JOKES.bossTeams.support, this.rng), 'speech');
+            this._colleagueReact(this._nextLine('boss_support', JOKES.bossTeams.support), 'speech', 'happy');
           }
         }
       } else {
@@ -522,17 +688,20 @@ export class GameEngine {
               this.totalScore += pts;
               this.stats.ticketsSolved += 1;
               if (ticket.category === 'apple') this.stats.applesSurvived += 1;
-              if (ticket.category === 'special_graca') this.stats.donaGracaAlarms += 1;
               if (ticket.category === 'csi') this.stats.csiWins += 1;
               if (ticket.category === 'core') this.stats.coreWins += 1;
 
-              if (ticket.category === 'special_graca') {
-                this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(JOKES.donaGraca, this.rng), 4.0, 'success');
-              } else {
-                this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(this.character.bubbles.success, this.rng), 2.8, 'success');
-              }
+              this.player.mood = 'happy';
+              this.player.moodTimer = 2.0;
+              this.pushBubble(
+                'player',
+                this.player.x,
+                this.player.y - 0.85,
+                this._nextLine(`success_${this.character.id}`, this.character.bubbles.success),
+                2.8,
+                'success'
+              );
               this._emit('ticket_completed', { ticketId: ticket.id, points: pts, combo: this.combo });
-              // Remove completed ticket from active list
               this.tickets = this.tickets.filter((t) => t.id !== ticket.id);
             } else {
               this._emit('step_completed', { ticketId: ticket.id });
@@ -542,20 +711,27 @@ export class GameEngine {
       }
     }
 
-    // Colleague periodic banter & morale boost
+    // Varied, non-repeating Call Center banter
     this.colleagueChatterTimer -= stepDt;
     if (this.colleagueChatterTimer <= 0) {
-      this.colleagueChatterTimer = 7.5 + this.rng() * 4.0;
+      this.colleagueChatterTimer = 5.5 + this.rng() * 3.5;
       if (this.level.isBoss) {
-        this._colleagueReact(pickRandom(JOKES.bossTeams.support, this.rng), 'speech');
-      } else if (this.character.id === 'raul' && this.rng() < 0.35) {
-        this._colleagueReact(pickRandom(JOKES.raulTranslation, this.rng), 'speech');
+        this._colleagueReact(this._nextLine('boss_support', JOKES.bossTeams.support), 'speech', 'happy');
+      } else if (this.character.id === 'raul' && this.rng() < 0.25) {
+        this._colleagueReact(this._nextLine('raul_tr', JOKES.raulTranslation), 'speech');
       } else {
-        const col = pickRandom(this.remoteColleagues, this.rng);
-        const line = this.rng() < 0.5
-          ? pickRandom(col.character.bubbles.remoteSupport, this.rng)
-          : pickRandom(JOKES.general, this.rng);
-        this._colleagueReact(line, 'speech');
+        const colIdx = Math.floor(this.rng() * this.remoteColleagues.length);
+        const col = this.remoteColleagues[colIdx];
+        const roll = this.rng();
+        let line;
+        if (roll < 0.38) {
+          line = this._nextLine('call_phone', JOKES.callCenterPhone);
+        } else if (roll < 0.72) {
+          line = this._nextLine(`col_${col.character.id}`, col.character.bubbles.remoteSupport);
+        } else {
+          line = this._nextLine('general_jokes', JOKES.general);
+        }
+        this._colleagueReact(line, 'speech', 'normal', colIdx);
       }
     }
 
@@ -586,18 +762,29 @@ export class GameEngine {
         this.stats.ticketsExpired += 1;
         if (this.zenShieldAvailable) {
           this.zenShieldAvailable = false;
-          this.pushBubble('player', this.player.x, this.player.y - 0.8, 'Bolha Zen ativada! Zero stress! ✨', 3.0, 'success');
+          this.player.mood = 'happy';
+          this.player.moodTimer = 2.2;
+          this.pushBubble('player', this.player.x, this.player.y - 0.85, 'Bolha Zen ativada! Zero stress! ✨', 3.0, 'success');
         } else {
           this.combo = 0;
           this.score = Math.max(0, this.score - 25);
-          this.pushBubble('player', this.player.x, this.player.y - 0.8, pickRandom(this.character.bubbles.swear, this.rng), 2.8, 'swear');
+          this.player.mood = 'swear';
+          this.player.moodTimer = 2.4;
+          this.pushBubble(
+            'player',
+            this.player.x,
+            this.player.y - 0.85,
+            this._nextLine(`swear_${this.character.id}`, this.character.bubbles.swear),
+            2.8,
+            'swear'
+          );
         }
         this._emit('ticket_expired', { ticketId: ex.id });
       }
       this.tickets = this.tickets.filter((t) => t.status === 'active');
     }
 
-    // Check end of shift
+    // End of shift
     if (this.timeLeft <= 0) {
       if (this.score >= this.level.targetScore) {
         this.levelStars[this.level.id] = this._computeStars(this.score);
@@ -637,7 +824,7 @@ export class GameEngine {
       `Herói: ${this.character.name} (${this.character.title})`,
       `🏆 Pontuação: ${this.totalScore} pts | ⭐ ${totalStars}/15 estrelas`,
       `✅ Tickets resolvidos: ${this.stats.ticketsSolved} | 🍎 Macs sobrevividos: ${this.stats.applesSurvived}`,
-      `📞 Falsos alarmes da D. Graça: ${this.stats.donaGracaAlarms}`,
+      `📞 Susto da D. Graça sobrevivido: ${this.stats.donaGracaAlarms > 0 ? 'SIM! (Era o estagiário 😅)' : 'Em curso'}`,
       `🎉 Microsoft Teams do CEO finalmente a funcionar!`
     ].join('\n');
   }

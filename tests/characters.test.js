@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CHARACTERS, getCharacterById } from '../src/data/characters.js';
-import { JOKES, pickRandom } from '../src/data/jokes.js';
+import { DialogueDeck, JOKES, pickRandom } from '../src/data/jokes.js';
 
 test('defines all 4 PortoBay IT Helpdesk characters with positive traits and PT-PT lines', () => {
   assert.equal(CHARACTERS.length, 4);
@@ -54,14 +54,26 @@ test('each character has distinct gameplay specialties matching design', () => {
   assert.equal(jorge.appearance.ageGroup, '40s');
 });
 
-test('jokes bank includes PortoBay inside jokes and pickRandom returns valid entries', () => {
+test('jokes bank includes rich non-repetitive PortoBay dialogue and DialogueDeck avoids repeats', () => {
+  assert.ok(JOKES.general.length >= 18);
+  assert.ok(JOKES.callCenterPhone.length >= 10);
   assert.ok(JOKES.general.some((j) => j.includes('reiniciar')));
   assert.ok(JOKES.general.some((j) => j.includes('Microsoft')));
   assert.ok(JOKES.raulTranslation.some((j) => j.includes('Raul')));
-  assert.ok(JOKES.donaGraca.some((j) => j.includes('reformou')));
+  assert.ok(JOKES.donaGracaEvent.realization.includes('reformou'));
+  assert.ok(JOKES.donaGracaEvent.realization.includes('estagiário'));
   assert.ok(JOKES.appleHate.some((j) => j.includes('APPLE') || j.includes('Apple')));
   assert.ok(JOKES.csiBattle.some((j) => j.includes('CSI')));
   assert.ok(JOKES.coreBattle.some((j) => j.includes('CORE')));
   assert.equal(pickRandom(['a', 'b'], () => 0), 'a');
   assert.equal(pickRandom([], () => 0), '');
+
+  // DialogueDeck must return every unique entry before repeating, and never repeat consecutively
+  const sample = ['L1', 'L2', 'L3', 'L4', 'L5'];
+  const deck = new DialogueDeck(() => 0.42);
+  const firstCycle = sample.map(() => deck.next('test', sample));
+  assert.equal(new Set(firstCycle).size, sample.length);
+
+  const nextAfterCycle = deck.next('test', sample);
+  assert.notEqual(nextAfterCycle, firstCycle[firstCycle.length - 1]);
 });

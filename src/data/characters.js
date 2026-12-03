@@ -42,27 +42,35 @@ export const CHARACTERS = [
         'Járeiniciast’isso?!',
         'Toyota nunca dá erro destes!',
         'Dá-me a chave Philips q’eu trat’já!',
-        'Bora’mbora q’isto não se arranja sozinho!'
+        'Bora’mbora q’isto não se arranja sozinho!',
+        'Tantos anos nisto e ainda desligam a ficha!',
+        'Um Yaris tem mais estabilidade q’esta rede!'
       ],
       work: [
         'Tira’mãos q’eu faço num instant’!',
         'P’ra mim hardware é brincadeira!',
-        'Aperta aqui, reinicia ali... feito!'
+        'Aperta aqui, reinicia ali... feito!',
+        'Chave estrela, sopro no conector e já tá!',
+        'Não mexe q’eu já vi este filme mil vezes!'
       ],
       swear: [
         '#@!%& quem inventou este cabo?!',
         '$#%@! OUTRO APPLE?!',
-        '#@!&% atualizações no Natal!'
+        '#@!&% atualizações na véspera de Natal!',
+        '$#@!% isto c’um Toyota não acontecia!'
       ],
       success: [
         'Tá’novo! Anda lá próximo!',
         'Vês? Bastava saber mexer!',
-        'Funciona melhor q’um Corolla!'
+        'Funciona melhor q’um Corolla!',
+        'Despachado em tempo recorde!'
       ],
       remoteSupport: [
         'Não percebeste o q’eu disse? REINICIA!',
         'Pega na chave estrela e dá-lhe!',
-        'Cuidado c’os gajos da CSI, já vou aí!'
+        'Cuidado c’os gajos da CSI, já vou aí!',
+        'Traz cá esse cabo q’eu cravo-o num segundo!',
+        'O resto da Informática foi passear outra vez?! #@!'
       ],
       victory: 'Bora’mbora! Teams a bombar, agora Toyota e ceia de Natal!'
     }
@@ -110,27 +118,35 @@ export const CHARACTERS = [
         'Festa de Natal no escritório? Passo. 🍺',
         'No Ninja resolvo isto em 3 segundos...',
         'Sonho: cerveja, avião e bola no pé 🍺✈️⚽',
-        'Não quero confusões, só fechar tickets...'
+        'Não quero confusões, só fechar tickets...',
+        'Se me convidarem para o karaoke, desapareço!',
+        'Um bilhete de avião agora sabia tão bem... ✈️'
       ],
       work: [
         'Acesso remoto via Ninja... pimba!',
         'Hmph! Deixa comigo antes q’estraguem.',
-        'CSI a bloquear portas outra vez?!'
+        'CSI a bloquear portas outra vez?!',
+        'Script no Ninja a correr... magia silenciosa.',
+        'Pronto, vá, eu trato disso antes que chore!'
       ],
       swear: [
         '#@!% Firewall da CSI outra vez!',
         'Quem pediu um Mac p’ro Natal?! $#@!',
-        'Hmph... #&@! tá bem, eu ajudo!'
+        'Hmph... #&@! tá bem, eu ajudo!',
+        'Mais música de Natal no corredor?! #&@!'
       ],
       success: [
         'Hmph! Pronto, já está. De nada! 🙂',
         'Vá lá... até não custou nada!',
-        'Ninja RMM nunca falha. 🍺'
+        'Ninja RMM nunca falha. 🍺',
+        'Pronto, já podes sorrir. Agora deixa-me em paz! 🙂'
       ],
       remoteSupport: [
         'Já corri um script no Ninja por ti!',
         'Festa não vou, mas seguro-te as chamadas!',
-        'Se for da CSI, diz que fui eu!'
+        'Se for da CSI, diz que fui eu!',
+        'No fim do turno pago uma imperial a quem fechar mais tickets! 🍺',
+        'Bola no chão e calma, o Helpdesk resolve tudo! ⚽'
       ],
       victory: 'Pronto, admito... hoje até vou ao brinde de Natal! Se houver cerveja! 🍺'
     }
@@ -178,27 +194,35 @@ export const CHARACTERS = [
         'Ah, estava a tocar o telefone? Já atendo! 🎧',
         'Passou aqui uma rena ou era o Raul?',
         'Em Lisboa isto era igual... calma total! ✨',
-        'Software na secretária é o meu habitat!'
+        'Software na secretária é o meu habitat!',
+        'Espera... já é dezembro?! Que bonita a árvore!',
+        'Treino de cardio hoje: 100 cliques por minuto! 🏃‍♀️'
       ],
       work: [
         'Tudo sob controlo na minha bolha Zen...',
         'Dois cliques no teclado e fica novo!',
-        'Respira fundo... atualizar... pronto!'
+        'Respira fundo... atualizar... pronto!',
+        'Com calma e boa música no headset faz-se tudo!',
+        'Olha, nem precisei de levantar o ritmo cardíaco!'
       ],
       swear: [
         'Ui... um Mac? Espera, onde está o botão? 😅',
         'Oh não, #!*@ outra password expirada!',
-        'Calma... não vou perder o meu Zen!'
+        'Calma... não vou perder o meu Zen!',
+        'Ai espera, o que é que está a apitar?! 😅'
       ],
       success: [
         'Resolvido sem sequer suar! 🏃‍♀️✨',
         'Vês? Com calma vai tudo ao sítio!',
-        'Mais um fechado! Nem dei pelo caos!'
+        'Mais um fechado! Nem dei pelo caos!',
+        'Equilíbrio total, ticket fechado! ✨'
       ],
       remoteSupport: [
         'Espera, o que aconteceu? Já fechei 2 tickets!',
         'Vai lá, eu fico na secretária tranquila! 🎧',
-        'Alguém viu a impressora? Ah, já arranjei!'
+        'Alguém viu a impressora? Ah, já arranjei!',
+        'Estava a correr algum alarme? Eu estava super focada! ✨',
+        'Boa corrida lá fora, eu seguro o escritório!'
       ],
       victory: 'Espera, era o Boss Final? Foi tão tranquilo! Feliz Natal pessoal! 🎄✨'
     }
@@ -246,27 +270,35 @@ export const CHARACTERS = [
         'Confia em mim, isto agora vai voar! 😎',
         'No Algarve resolvíamos isto à beira-mar!',
         'Há sempre solução, meu amigo!',
-        'Isso são os gajos da Microsoft, normal!'
+        'Isso são os gajos da Microsoft, normal!',
+        'Um sorriso e um reboot curam 99% dos problemas!',
+        'Fica descansado que comigo é serviço 5 estrelas!'
       ],
       work: [
         'Olha, até vai ficar melhor que novo!',
         'Só um toque de mestre e fica 5 estrelas!',
-        'Vês este cabo? Edição especial PortoBay!'
+        'Vês este cabo? Edição especial PortoBay!',
+        'Confia no processo, isto é alta engenharia!',
+        'Já vais ver, até o Excel vai agradecer!'
       ],
       swear: [
         'Eish, um Apple?! Nem eu vendo isto! #@$!',
         'Os gajos da Microsoft hoje esmeraram-se! %#!',
-        'Calma chefe, é só um detalhe técnico!'
+        'Calma chefe, é só um detalhe técnico!',
+        'Isto não é bug, é... funcionalidade surpresa! #@!'
       ],
       success: [
         'Eu não disse que havia sempre solução? 😎',
         'Serviço VIP! Até merece bolo-rei!',
-        'Se eu vendo isto, arranjo qualquer coisa!'
+        'Se eu vendo isto, arranjo qualquer coisa!',
+        'Impecável! Até parece magia do Algarve! ☀️'
       ],
       remoteSupport: [
         'Não percebeste o que o Raul explicou? Eu traduzo!',
         'Diz ao cliente que fui eu que garanti! 😎',
-        'Enquanto os outros passeiam, nós brilhamos!'
+        'Enquanto os outros passeiam, nós brilhamos!',
+        'Já convenci a Receção de que a impressora só estava a aquecer!',
+        'Força nisso, equipa — com conversa boa tudo se resolve!'
       ],
       victory: 'Eu disse que havia sempre solução, Sr. CEO! O Teams agora até faz café! 😎🎄'
     }

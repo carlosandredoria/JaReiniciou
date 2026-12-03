@@ -38,9 +38,9 @@ Escolhe entre **Raul, António, Micaela ou Jorge** — enquanto os outros 3 cole
 
 ## 🗺️ Os 5 Turnos de Natal
 
-1. **Turno 1 — Manhã no Call Center:** Chamadas remotas (*"Já reiniciou?"*, Ninja RMM) e o lendário falso alarme da **D. Graça** (que já se reformou!).
+1. **Turno 1 — Manhã no Call Center:** Chamadas remotas (*"Já reiniciou?"* e Ninja RMM) enquanto os 3 colegas no Call Center mandam dezenas de bocas sem repetição (`DialogueDeck`).
 2. **Turno 2 — Balcão & Bancada em Fogo:** Reparações de Hardware (Ferramentas), Software (Pen USB) e o temido **MacBook Apple** (exige o **Dongle Apple Mágico**).
-3. **Turno 3 — Guerra Interna de IT:** Escalações para a **CSI** (Firewall / Pedido Admin) e **CORE** (Host PMS / Logs de Prova para não devolverem ao Helpdesk).
+3. **Turno 3 — Guerra Interna de IT:** Escalações para a **CSI** (Firewall / Pedido Admin) e **CORE** (Host PMS / Logs de Prova) + o **Evento Único da Extensão da D. Graça** (toda a equipa paralisa a olhar para o telefone em choque até alguém lembrar que ela já se reformou e agora é o estagiário novo!).
 4. **Turno 4 — Maratona pelo Hotel PortoBay:** Assistências presenciais na **Receção**, **Marketing (Macs!)**, **Recursos Humanos** e **Financeiro**.
 5. **BOSS FINAL — Gabinete do CEO:** Domar os 4 bugs clássicos do **Microsoft Teams** (Som em HDMI, Filtro de Rena na câmara, Atualização nos 99%, e Erro `0xNATAL` resolvido com *"Já reiniciou?"*)!
 

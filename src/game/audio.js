@@ -74,6 +74,7 @@ export class SoundEngine {
         break;
       case 'ticket_completed':
       case 'boss_phase_clear':
+      case 'dona_graca_relief':
         this._tone(523.25, 0.1, 'triangle', 0.09);
         this._tone(659.25, 0.1, 'triangle', 0.09, 0.08);
         this._tone(783.99, 0.12, 'triangle', 0.09, 0.16);

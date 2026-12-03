@@ -1,6 +1,6 @@
 import { CHARACTERS } from '../data/characters.js';
 import { GameEngine } from '../game/engine.js';
-import { CANVAS_HEIGHT, CANVAS_WIDTH, GameRenderer } from '../game/renderer.js';
+import { CANVAS_HEIGHT, CANVAS_WIDTH, drawCartoonCharacter, GameRenderer } from '../game/renderer.js';
 import { SoundEngine } from '../game/audio.js';
 import { getCurrentStep, ITEM_LABELS } from '../game/tickets.js';
 import { getCurrentBossPhase } from '../game/boss.js';
@@ -55,24 +55,61 @@ export function bootGame() {
     }
   });
 
+  const portraitCanvases = [];
+
   function renderHeroCards() {
     heroGrid.innerHTML = '';
+    portraitCanvases.length = 0;
     for (const c of CHARACTERS) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `hero-card${c.id === selectedHeroId ? ' selected' : ''}`;
       btn.setAttribute('aria-pressed', String(c.id === selectedHeroId));
       btn.innerHTML = `
-        <span class="hero-name">${c.name}</span>
-        <span class="hero-role">${c.title}</span>
+        <div class="hero-card-top">
+          <canvas class="hero-portrait" width="96" height="96" aria-hidden="true"></canvas>
+          <div>
+            <div class="hero-name">${c.name}</div>
+            <div class="hero-role">${c.title}</div>
+          </div>
+        </div>
         <span class="hero-trait">${c.tagline}</span>
         <span class="hero-trait"><strong>Superpoder:</strong> ${c.traitSummary}</span>
       `;
+      const pCanvas = btn.querySelector('.hero-portrait');
+      if (pCanvas) {
+        portraitCanvases.push({ canvas: pCanvas, char: c });
+      }
       btn.addEventListener('click', () => {
         selectedHeroId = c.id;
         renderHeroCards();
       });
       heroGrid.appendChild(btn);
+    }
+    drawHeroPortraits(renderer.time);
+  }
+
+  function drawHeroPortraits(t) {
+    for (const entry of portraitCanvases) {
+      const pctx = entry.canvas.getContext('2d');
+      pctx.clearRect(0, 0, 96, 96);
+      // Warm festive circular portrait backdrop
+      pctx.fillStyle = entry.char.id === selectedHeroId ? '#fde68a' : '#e2e8f0';
+      pctx.beginPath();
+      pctx.arc(48, 48, 44, 0, Math.PI * 2);
+      pctx.fill();
+      pctx.strokeStyle = entry.char.appearance.accentColor;
+      pctx.lineWidth = 3;
+      pctx.stroke();
+
+      drawCartoonCharacter(pctx, 48, 63, entry.char, {
+        time: t,
+        reducedMotion: effectsPaused,
+        scale: 1.05,
+        portrait: true,
+        facing: 'down',
+        happy: entry.char.id === selectedHeroId
+      });
     }
   }
 
@@ -403,6 +440,9 @@ export function bootGame() {
 
     engine.update(dt, { dx, dy });
     renderer.render(engine, dt);
+    if (menuDialog.open) {
+      drawHeroPortraits(renderer.time);
+    }
 
     hudTimerAcc += dt;
     if (hudTimerAcc >= 0.12) {
