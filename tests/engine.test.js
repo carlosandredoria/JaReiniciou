@@ -133,3 +133,26 @@ test('D. Graca is excluded from random ticket pools and fires as a one-time grou
   }
   assert.equal(engine.groupEvent, null, 'D. Graca event must only happen once per campaign');
 });
+
+test('continuous analog joystick vector moves player smoothly and navigateToTicket routes automatically', () => {
+  const engine = new GameEngine({ rng: () => 0.0 });
+  engine.startNewCampaign('raul');
+  engine.beginPlayingLevel();
+
+  const startX = engine.player.x;
+  const startY = engine.player.y;
+
+  // Simulate dragging mobile virtual joystick diagonally up-right
+  for (let i = 0; i < 10; i++) {
+    engine.update(0.05, { dx: 0.7, dy: -0.7 });
+  }
+  assert.ok(engine.player.x > startX + 0.2, 'Joystick should move hero right');
+  assert.ok(engine.player.y < startY - 0.2, 'Joystick should move hero up');
+
+  // Tap ticket card to auto-route to the phone station
+  const ticketId = engine.tickets[0].id;
+  const routed = engine.navigateToTicket(ticketId);
+  assert.equal(routed, true);
+  assert.ok(engine.player.path.length > 0);
+  assert.equal(engine.player.pendingInteractStationId, 'phone');
+});

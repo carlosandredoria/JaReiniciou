@@ -1,10 +1,9 @@
 import { CHARACTERS } from '../data/characters.js';
 import { GameEngine } from '../game/engine.js';
-import { CANVAS_HEIGHT, CANVAS_WIDTH, drawCartoonCharacter, GameRenderer } from '../game/renderer.js';
+import { drawCartoonCharacter, GameRenderer } from '../game/renderer.js';
 import { SoundEngine } from '../game/audio.js';
 import { getCurrentStep, ITEM_LABELS } from '../game/tickets.js';
 import { getCurrentBossPhase } from '../game/boss.js';
-import { GRID_COLS, GRID_ROWS } from '../game/map.js';
 
 export function bootGame() {
   const canvas = document.getElementById('game-canvas');
@@ -20,6 +19,8 @@ export function bootGame() {
   const btnMotion = document.getElementById('btn-motion');
   const btnPause = document.getElementById('btn-pause');
   const btnHelp = document.getElementById('btn-help');
+  const joystickBase = document.getElementById('joystick-base');
+  const joystickKnob = document.getElementById('joystick-knob');
 
   const menuDialog = document.getElementById('menu-dialog');
   const heroGrid = document.getElementById('hero-grid');
@@ -38,7 +39,9 @@ export function bootGame() {
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let effectsPaused = prefersReduced;
   renderer.setReducedMotion(effectsPaused);
-  btnMotion.textContent = effectsPaused ? '❄️ Retomar Neve' : '❄️ Pausar Neve';
+  if (btnMotion) {
+    btnMotion.textContent = effectsPaused ? '❄️ Retomar' : '❄️ Neve';
+  }
 
   let selectedHeroId = 'raul';
 
@@ -73,8 +76,8 @@ export function bootGame() {
             <div class="hero-role">${c.title}</div>
           </div>
         </div>
-        <span class="hero-trait">${c.tagline}</span>
-        <span class="hero-trait"><strong>Superpoder:</strong> ${c.traitSummary}</span>
+        <span class="hero-tagline">${c.tagline}</span>
+        <span class="hero-trait">${c.traitName}</span>
       `;
       const pCanvas = btn.querySelector('.hero-portrait');
       if (pCanvas) {
@@ -93,7 +96,6 @@ export function bootGame() {
     for (const entry of portraitCanvases) {
       const pctx = entry.canvas.getContext('2d');
       pctx.clearRect(0, 0, 96, 96);
-      // Warm festive circular portrait backdrop
       pctx.fillStyle = entry.char.id === selectedHeroId ? '#fde68a' : '#e2e8f0';
       pctx.beginPath();
       pctx.arc(48, 48, 44, 0, Math.PI * 2);
@@ -144,9 +146,8 @@ export function bootGame() {
       `
         <p><strong>${lvl.subtitle}</strong></p>
         <div class="status-banner">${lvl.briefing}</div>
-        <p><strong>Em campo:</strong> ${engine.character.name} (${engine.character.title})</p>
-        <p><strong>No Call Center a apoiar:</strong> ${colleagues}</p>
-        <p><strong>Meta do turno:</strong> ${lvl.isBoss ? 'Levar o Microsoft Teams aos 100% de estabilidade!' : `${lvl.targetScore} pontos em ${lvl.duration}s`}</p>
+        <p><strong>Herói:</strong> ${engine.character.name} • <strong>Call Center:</strong> ${colleagues}</p>
+        <p><strong>Meta:</strong> ${lvl.isBoss ? 'Teams aos 100%!' : `${lvl.targetScore} pts em ${lvl.duration}s`}</p>
       `,
       [
         {
@@ -156,6 +157,7 @@ export function bootGame() {
           onClick: () => {
             sound.startFestiveLoop();
             engine.beginPlayingLevel();
+            renderer.resizeForHiDPI();
           }
         }
       ]
@@ -169,8 +171,7 @@ export function bootGame() {
       `🎉 Turno Concluído! ${starText}`,
       `
         <p><strong>${engine.character.name}:</strong> "${engine.character.bubbles.success[0]}"</p>
-        <div class="status-banner">Pontuação do Turno: ${engine.score} pts • Total: ${engine.totalScore} pts</div>
-        <p>A equipa de Helpdesk mostrou mais uma vez quem carrega a Informática da PortoBay às costas!</p>
+        <div class="status-banner">Turno: ${engine.score} pts • Total: ${engine.totalScore} pts</div>
       `,
       [
         {
@@ -188,10 +189,10 @@ export function bootGame() {
 
   function showLevelFailedModal() {
     openModal(
-      '😅 Turno Complicado — Tenta Outra Vez!',
+      '😅 Turno Complicado!',
       `
-        <p>${engine.level.isBoss ? 'O Microsoft Teams deu luta ao lado do CEO, mas já sabemos os truques dele!' : `Ficaste com ${engine.score} pts (meta: ${engine.level.targetScore} pts).`}</p>
-        <div class="status-banner">Dica do Jorge: "Há sempre solução! Já tentaste reiniciar?"</div>
+        <p>${engine.level.isBoss ? 'O Teams deu luta ao lado do CEO, mas já sabemos os truques!' : `Ficaste com ${engine.score} pts (meta: ${engine.level.targetScore} pts).`}</p>
+        <div class="status-banner">Jorge: "Há sempre solução! Já tentaste reiniciar?"</div>
       `,
       [
         {
@@ -201,7 +202,7 @@ export function bootGame() {
           onClick: () => engine.retryLevel()
         },
         {
-          label: '👥 Mudar Personagem',
+          label: '👥 Herói',
           onClick: () => {
             engine.state = 'menu';
             renderHeroCards();
@@ -215,30 +216,29 @@ export function bootGame() {
   function showVictoryModal() {
     const summary = engine.getShareSummaryText();
     openModal(
-      '🏆 FELIZ NATAL! TEAMS A FUNCIONAR!',
+      '🏆 FELIZ NATAL! TEAMS ONLINE!',
       `
-        <p><strong>CEO da PortoBay:</strong> "Excelente trabalho! A videoconferência de Natal está impecável — a melhor equipa de IT Helpdesk de sempre!"</p>
+        <p><strong>CEO:</strong> "Impecável! A melhor equipa de IT Helpdesk da PortoBay!"</p>
         <div class="status-banner"><strong>${engine.character.name}:</strong> "${engine.character.bubbles.victory}"</div>
-        <p>Partilha o teu resultado no Facebook com a equipa:</p>
         <div class="share-box" id="share-text">${summary}</div>
       `,
       [
         {
-          label: '📋 Copiar para Facebook',
+          label: '📋 Copiar p/ Facebook',
           className: 'btn-gold',
           closeFirst: false,
           onClick: async () => {
             try {
               await navigator.clipboard.writeText(summary);
               const box = document.getElementById('share-text');
-              if (box) box.textContent = `${summary}\n\n✅ Copiado! Agora é só colar no Facebook!`;
+              if (box) box.textContent = `${summary}\n\n✅ Copiado! Cola no Facebook!`;
             } catch {
-              window.prompt('Copia o texto para o Facebook:', summary);
+              window.prompt('Copia para o Facebook:', summary);
             }
           }
         },
         {
-          label: '🎄 Jogar Novamente',
+          label: '🎄 Jogar Outra Vez',
           className: 'btn-success',
           autofocus: true,
           onClick: () => {
@@ -255,18 +255,17 @@ export function bootGame() {
     const wasPlaying = engine.state === 'playing';
     if (wasPlaying) engine.togglePause();
     openModal(
-      '📖 Como Jogar — Já Reiniciou?',
+      '📖 Como Jogar',
       `
         <ul>
-          <li><strong>Teclado:</strong> Setas ou <code>WASD</code> para mover • <code>Espaço</code>/<code>E</code> para interagir • <code>Shift</code> para Dash.</li>
-          <li><strong>Telemóvel / Rato:</strong> Toca ou clica diretamente em qualquer estação ou ponto do chão para andar e interagir automaticamente!</li>
-          <li><strong>Fluxo:</strong> Segue os ícones <strong>!</strong> amarelos (onde atuar) e <strong>▼</strong> azuis (ferramenta necessária: Caixa de Ferramentas, Pen USB, Dongle Apple, Pedido Admin ou Logs PMS).</li>
-          <li><strong>Café de Natal ☕:</strong> Dá velocidade turbo no escritório ou recupera compostura ao lado do CEO!</li>
+          <li><strong>Telemóvel:</strong> Usa o <strong>Joystick</strong> à esquerda, <strong>toca no mapa</strong> ou <strong>toca num ticket</strong> no topo para ir direto!</li>
+          <li><strong>Teclado:</strong> Setas / <code>WASD</code> mover • <code>Espaço</code> agir • <code>Shift</code> Dash.</li>
+          <li><strong>Ícones:</strong> <strong>!</strong> amarelo = atuar • <strong>▼</strong> azul = pegar ferramenta (Ferramentas, USB, Dongle Apple, Pedido Admin, Logs PMS).</li>
         </ul>
       `,
       [
         {
-          label: '👍 Entendido!',
+          label: '👍 Jogar!',
           className: 'btn-primary',
           autofocus: true,
           onClick: () => {
@@ -277,7 +276,38 @@ export function bootGame() {
     );
   }
 
-  // Input handling (Keyboard + Point & Click / Touch)
+  function showPauseModal() {
+    if (engine.state === 'playing') engine.togglePause();
+    openModal(
+      '⏸️ Jogo em Pausa',
+      '<p>Pausa rápida para café natalício — o Call Center segura as chamadas!</p>',
+      [
+        { label: '▶️ Retomar', className: 'btn-primary', autofocus: true, onClick: () => { if (engine.state === 'paused') engine.togglePause(); } },
+        {
+          label: effectsPaused ? '❄️ Retomar Neve' : '❄️ Pausar Neve',
+          closeFirst: false,
+          onClick: () => {
+            effectsPaused = !effectsPaused;
+            renderer.setReducedMotion(effectsPaused);
+            if (btnMotion) btnMotion.textContent = effectsPaused ? '❄️ Retomar' : '❄️ Neve';
+            showPauseModal();
+          }
+        },
+        { label: '📖 Ajuda', onClick: showHelpModal },
+        { label: '🔁 Reiniciar Turno', onClick: () => engine.retryLevel() },
+        {
+          label: '👥 Mudar Herói',
+          onClick: () => {
+            engine.state = 'menu';
+            renderHeroCards();
+            menuDialog.showModal();
+          }
+        }
+      ]
+    );
+  }
+
+  // === KEYBOARD INPUT ===
   const keys = new Set();
   window.addEventListener('keydown', (e) => {
     if (menuDialog.open || modalDialog.open) return;
@@ -294,20 +324,7 @@ export function bootGame() {
       return;
     }
     if (k === 'p' || k === 'escape') {
-      engine.togglePause();
-      if (engine.state === 'paused') {
-        openModal('⏸️ Jogo em Pausa', '<p>Pausa para um café natalício ou para verificar se o cliente já reiniciou.</p>', [
-          { label: '▶️ Continuar', className: 'btn-primary', autofocus: true, onClick: () => engine.togglePause() },
-          {
-            label: '👥 Escolher Personagem',
-            onClick: () => {
-              engine.state = 'menu';
-              renderHeroCards();
-              menuDialog.showModal();
-            }
-          }
-        ]);
-      }
+      showPauseModal();
       return;
     }
     keys.add(k);
@@ -317,35 +334,118 @@ export function bootGame() {
     keys.delete(e.key.toLowerCase());
   });
 
-  canvas.addEventListener('pointerdown', (e) => {
-    if (engine.state !== 'playing') return;
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = CANVAS_WIDTH / rect.width;
-    const scaleY = CANVAS_HEIGHT / rect.height;
-    const tx = ((e.clientX - rect.left) * scaleX) / (CANVAS_WIDTH / GRID_COLS);
-    const ty = ((e.clientY - rect.top) * scaleY) / (CANVAS_HEIGHT / GRID_ROWS);
-    engine.setMoveTarget(tx, ty);
+  window.addEventListener('blur', () => {
+    keys.clear();
+    resetJoystick();
   });
 
-  btnAction.addEventListener('click', () => engine.interact());
-  btnDash.addEventListener('click', () => engine.triggerDash());
-  btnMute.addEventListener('click', () => {
-    const muted = sound.toggleMute();
-    btnMute.textContent = muted ? '🔇 Som Off' : '🔊 Som On';
-  });
-  btnMotion.addEventListener('click', () => {
-    effectsPaused = !effectsPaused;
-    renderer.setReducedMotion(effectsPaused);
-    btnMotion.textContent = effectsPaused ? '❄️ Retomar Neve' : '❄️ Pausar Neve';
-  });
-  btnHelp.addEventListener('click', showHelpModal);
-  btnPause.addEventListener('click', () => {
+  // === VIRTUAL 360° ANALOG THUMBSTICK (Mobile Portrait) ===
+  const joy = { active: false, pointerId: null, dx: 0, dy: 0 };
+
+  function updateJoystickFromPointer(clientX, clientY) {
+    if (!joystickBase || !joystickKnob) return;
+    const rect = joystickBase.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const maxDist = rect.width * 0.36;
+    const rawDx = clientX - cx;
+    const rawDy = clientY - cy;
+    const dist = Math.hypot(rawDx, rawDy);
+    const clamped = Math.min(dist, maxDist);
+    const angle = Math.atan2(rawDy, rawDx);
+
+    const knobX = Math.cos(angle) * clamped;
+    const knobY = Math.sin(angle) * clamped;
+    joystickKnob.style.transform = `translate(${knobX}px, ${knobY}px)`;
+
+    if (dist > 6) {
+      joy.dx = Math.cos(angle) * (clamped / maxDist);
+      joy.dy = Math.sin(angle) * (clamped / maxDist);
+    } else {
+      joy.dx = 0;
+      joy.dy = 0;
+    }
+  }
+
+  function resetJoystick() {
+    joy.active = false;
+    joy.pointerId = null;
+    joy.dx = 0;
+    joy.dy = 0;
+    if (joystickKnob) {
+      joystickKnob.style.transform = 'translate(0px, 0px)';
+    }
+  }
+
+  if (joystickBase) {
+    joystickBase.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (joystickBase.setPointerCapture) {
+        try { joystickBase.setPointerCapture(e.pointerId); } catch {}
+      }
+      joy.active = true;
+      joy.pointerId = e.pointerId;
+      updateJoystickFromPointer(e.clientX, e.clientY);
+    });
+
+    joystickBase.addEventListener('pointermove', (e) => {
+      if (!joy.active || e.pointerId !== joy.pointerId) return;
+      e.preventDefault();
+      updateJoystickFromPointer(e.clientX, e.clientY);
+    });
+
+    joystickBase.addEventListener('pointerup', (e) => {
+      if (e.pointerId === joy.pointerId) resetJoystick();
+    });
+    joystickBase.addEventListener('pointercancel', resetJoystick);
+  }
+
+  // === TAP / CLICK TO MOVE ON ZOOMED CANVAS ===
+  canvas.addEventListener('pointerdown', (e) => {
     if (engine.state !== 'playing') return;
-    engine.togglePause();
-    openModal('⏸️ Jogo em Pausa', '<p>A equipa do Call Center está a segurar as chamadas enquanto fazes uma pausa!</p>', [
-      { label: '▶️ Retomar', className: 'btn-primary', autofocus: true, onClick: () => engine.togglePause() },
-      { label: '🔁 Reiniciar Turno', onClick: () => engine.retryLevel() }
-    ]);
+    const worldPos = renderer.screenToTile(e.clientX, e.clientY);
+    engine.setMoveTarget(worldPos.tx, worldPos.ty);
+  });
+
+  // === TAPPABLE TICKET CARDS (Auto-navigate to needed tool/station!) ===
+  ticketsBar.addEventListener('click', (e) => {
+    const card = e.target.closest ? e.target.closest('[data-ticket-id]') : null;
+    if (!card) return;
+    const id = Number(card.getAttribute('data-ticket-id'));
+    if (id) engine.navigateToTicket(id);
+  });
+
+  // === BUTTON HANDLERS (Blur after click so Space never re-triggers HUD buttons) ===
+  btnAction.addEventListener('click', () => {
+    btnAction.blur();
+    engine.interact();
+  });
+  btnDash.addEventListener('click', () => {
+    btnDash.blur();
+    engine.triggerDash();
+  });
+  btnMute.addEventListener('click', () => {
+    btnMute.blur();
+    const muted = sound.toggleMute();
+    btnMute.textContent = muted ? '🔇' : '🔊';
+  });
+  if (btnMotion) {
+    btnMotion.addEventListener('click', () => {
+      btnMotion.blur();
+      effectsPaused = !effectsPaused;
+      renderer.setReducedMotion(effectsPaused);
+      btnMotion.textContent = effectsPaused ? '❄️ Retomar' : '❄️ Neve';
+    });
+  }
+  if (btnHelp) {
+    btnHelp.addEventListener('click', () => {
+      btnHelp.blur();
+      showHelpModal();
+    });
+  }
+  btnPause.addEventListener('click', () => {
+    btnPause.blur();
+    if (engine.state === 'playing') showPauseModal();
   });
 
   btnStartCampaign.addEventListener('click', () => {
@@ -360,79 +460,94 @@ export function bootGame() {
     }
   });
 
+  // Guarantee closing briefing or pause modal via Esc/Back NEVER leaves player frozen!
   modalDialog.addEventListener('close', () => {
     modalDialog.returnValue = '';
-    if (engine.state === 'paused') {
+    if (engine.state === 'briefing') {
+      sound.startFestiveLoop();
+      engine.beginPlayingLevel();
+      renderer.resizeForHiDPI();
+    } else if (engine.state === 'paused') {
       engine.togglePause();
     }
   });
 
-  // Render HUD every few frames
+  // === HUD SYNC ===
   let hudTimerAcc = 0;
+  let lastTicketsHtml = '';
+
   function updateHud() {
-    hudLevel.textContent = `🎄 Turno ${engine.level.id}/5`;
-    hudScore.textContent = `⭐ ${engine.score} / ${engine.level.targetScore}`;
+    hudLevel.textContent = `🎄 T${engine.level.id}/5`;
+    hudScore.textContent = `⭐ ${engine.score}/${engine.level.targetScore}`;
     const sec = Math.ceil(engine.timeLeft);
     hudTimer.textContent = `⏱️ ${sec}s`;
     hudTimer.classList.toggle('urgent', sec <= 15 && engine.state === 'playing');
     const heldInfo = engine.player.heldItem ? ITEM_LABELS[engine.player.heldItem] : null;
-    hudHeld.textContent = heldInfo ? `🎒 ${heldInfo.icon} ${heldInfo.name}` : '🎒 Mãos livres';
-    hudCombo.textContent = engine.combo >= 2 ? `🔥 Combo x${engine.combo}` : `👤 ${engine.character.name}`;
+    hudHeld.textContent = heldInfo ? `🎒 ${heldInfo.icon}` : '🎒 —';
+    if (hudCombo) {
+      hudCombo.textContent = engine.combo >= 2 ? `🔥 x${engine.combo}` : `👤 ${engine.character.name}`;
+    }
 
+    // Dynamic contextual action button label!
+    btnAction.textContent = engine.getContextActionLabel();
+
+    let nextTicketsHtml = '';
     if (engine.level.isBoss && engine.boss) {
       const phase = getCurrentBossPhase(engine.boss);
       const compClass = engine.boss.composure < 35 ? 'danger' : engine.boss.composure < 60 ? 'warn' : '';
-      ticketsBar.innerHTML = `
+      nextTicketsHtml = `
         <div class="boss-banner">
           <div>
             <strong>💻 ${phase ? phase.title : 'Teams Pronto!'}</strong>
             <div class="ticket-step">${phase ? phase.description : 'Vitória!'}</div>
           </div>
           <div>
-            <div class="ticket-head"><span>Estabilidade Teams</span><span>${Math.round(engine.boss.stability)}%</span></div>
+            <div class="ticket-head"><span>Teams</span><span>${Math.round(engine.boss.stability)}%</span></div>
             <div class="meter"><div class="meter-fill" style="inline-size:${engine.boss.stability}%"></div></div>
           </div>
           <div>
-            <div class="ticket-head"><span>Compostura ao lado do CEO</span><span>${Math.round(engine.boss.composure)}%</span></div>
+            <div class="ticket-head"><span>Calma CEO</span><span>${Math.round(engine.boss.composure)}%</span></div>
             <div class="meter"><div class="meter-fill ${compClass}" style="inline-size:${engine.boss.composure}%"></div></div>
           </div>
         </div>
       `;
-      return;
+    } else if (engine.tickets.length === 0) {
+      nextTicketsHtml =
+        '<div class="ticket-card"><div class="ticket-head"><span>🎄 Tudo calmo...</span><span>✨</span></div><div class="ticket-step">Próximo ticket a chegar!</div></div>';
+    } else {
+      nextTicketsHtml = engine.tickets
+        .map((t) => {
+          const step = getCurrentStep(t);
+          const pct = Math.max(0, Math.min(100, (t.patience / t.maxPatience) * 100));
+          const fillClass = pct < 30 ? 'danger' : pct < 55 ? 'warn' : '';
+          const cardClass = t.category === 'apple' ? 'apple' : '';
+          return `
+            <button type="button" class="ticket-card ${cardClass}" data-ticket-id="${t.id}">
+              <div class="ticket-head">
+                <span>${t.icon} ${t.shortLabel}</span>
+                <span>${Math.ceil(t.patience)}s</span>
+              </div>
+              <div class="ticket-step">${step ? step.action : 'Pronto'}</div>
+              <div class="meter"><div class="meter-fill ${fillClass}" style="inline-size:${pct}%"></div></div>
+            </button>
+          `;
+        })
+        .join('');
     }
 
-    if (engine.tickets.length === 0) {
-      ticketsBar.innerHTML = '<div class="ticket-card"><div class="ticket-head"><span>🎄 Tudo calmo por agora...</span><span>✨</span></div><div class="ticket-step">Prepara-te! Já vai tocar o próximo telefone!</div></div>';
-      return;
+    if (nextTicketsHtml !== lastTicketsHtml) {
+      lastTicketsHtml = nextTicketsHtml;
+      ticketsBar.innerHTML = nextTicketsHtml;
     }
-
-    ticketsBar.innerHTML = engine.tickets
-      .map((t) => {
-        const step = getCurrentStep(t);
-        const pct = Math.max(0, Math.min(100, (t.patience / t.maxPatience) * 100));
-        const fillClass = pct < 30 ? 'danger' : pct < 55 ? 'warn' : '';
-        const cardClass = t.category === 'apple' ? 'apple' : t.category === 'special_graca' ? 'graca' : '';
-        return `
-          <div class="ticket-card ${cardClass}">
-            <div class="ticket-head">
-              <span>${t.icon} ${t.title}</span>
-              <span>${Math.ceil(t.patience)}s</span>
-            </div>
-            <div class="ticket-step">${step ? step.action : 'Concluído'}</div>
-            <div class="meter"><div class="meter-fill ${fillClass}" style="inline-size:${pct}%"></div></div>
-          </div>
-        `;
-      })
-      .join('');
   }
 
   let lastTs = performance.now();
   function frame(ts) {
-    const dt = Math.min((ts - lastTs) / 1000, 0.1);
+    const dt = Math.max(0, Math.min((ts - lastTs) / 1000, 0.1));
     lastTs = ts;
 
-    let dx = 0;
-    let dy = 0;
+    let dx = joy.dx;
+    let dy = joy.dy;
     if (keys.has('arrowleft') || keys.has('a')) dx -= 1;
     if (keys.has('arrowright') || keys.has('d')) dx += 1;
     if (keys.has('arrowup') || keys.has('w')) dy -= 1;

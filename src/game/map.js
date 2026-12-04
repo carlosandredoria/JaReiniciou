@@ -176,6 +176,7 @@ export function findPath(mapData, startX, startY, targetX, targetY) {
   if (isWalkable(mapData, tx, ty)) {
     goalCandidates.push([tx, ty]);
   } else {
+    // First check immediate cardinal neighbors (ideal when clicking directly on a station)
     const dirs = [
       [0, 1],
       [0, -1],
@@ -187,6 +188,20 @@ export function findPath(mapData, startX, startY, targetX, targetY) {
       const ny = ty + dy;
       if (isWalkable(mapData, nx, ny)) {
         goalCandidates.push([nx, ny]);
+      }
+    }
+    // If still blocked (e.g. tapped a wall/corner on a phone), expand search radius up to 2 tiles
+    if (goalCandidates.length === 0) {
+      for (let rad = 1; rad <= 2 && goalCandidates.length === 0; rad++) {
+        for (let dy = -rad; dy <= rad; dy++) {
+          for (let dx = -rad; dx <= rad; dx++) {
+            const nx = tx + dx;
+            const ny = ty + dy;
+            if (isWalkable(mapData, nx, ny)) {
+              goalCandidates.push([nx, ny]);
+            }
+          }
+        }
       }
     }
   }

@@ -12,6 +12,7 @@ const MODULE_ORDER = [
   'src/data/jokes.js',
   'src/data/levels.js',
   'src/game/map.js',
+  'src/game/camera.js',
   'src/game/tickets.js',
   'src/game/boss.js',
   'src/game/engine.js',
@@ -22,9 +23,7 @@ const MODULE_ORDER = [
 
 export function stripModuleSyntax(code) {
   return code
-    // Remove single-line and multi-line ES imports
     .replace(/^\s*import\s+[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm, '')
-    // Convert `export const/function/class` to plain declarations
     .replace(/^\s*export\s+(?=(const|let|var|function|class)\b)/gm, '');
 }
 
@@ -53,6 +52,8 @@ export function buildStandaloneHtml(rootDir = ROOT, { publicUrl = process.env.PU
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: https:; base-uri 'none'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
   <title>Já Reiniciou? — PortoBay IT Helpdesk (Especial de Natal)</title>
   <meta name="description" content="Jogo arcade estilo Overcooked do IT Helpdesk da PortoBay no Natal! Joga com o Raul, António, Micaela ou Jorge e salva o Microsoft Teams do CEO!">
   <meta property="og:title" content="Já Reiniciou? — PortoBay IT Helpdesk (Especial de Natal)">
@@ -69,17 +70,17 @@ ${css}
   <div class="app-shell">
     <header class="hud-bar" aria-label="Estado do Turno">
       <div class="hud-group">
-        <span class="hud-pill gold" id="hud-level">🎄 Turno 1/5</span>
-        <span class="hud-pill" id="hud-score">⭐ 0 / 220</span>
+        <span class="hud-pill gold" id="hud-level">🎄 T1/5</span>
+        <span class="hud-pill" id="hud-score">⭐ 0/220</span>
         <span class="hud-pill" id="hud-timer">⏱️ 65s</span>
-        <span class="hud-pill" id="hud-held">🎒 Mãos livres</span>
-        <span class="hud-pill" id="hud-combo">👤 Raul</span>
+        <span class="hud-pill" id="hud-held">🎒 —</span>
+        <span class="hud-pill desktop-only" id="hud-combo">👤 Raul</span>
       </div>
       <div class="hud-group">
-        <button type="button" id="btn-mute" aria-label="Alternar som">🔊 Som On</button>
-        <button type="button" id="btn-motion" aria-label="Pausar ou retomar neve e efeitos">❄️ Pausar Neve</button>
-        <button type="button" id="btn-help" aria-label="Ver instruções">📖 Ajuda</button>
-        <button type="button" id="btn-pause" aria-label="Pausar jogo">⏸️ Pausa</button>
+        <button type="button" class="hud-icon-btn" id="btn-mute" aria-label="Alternar som">🔊</button>
+        <button type="button" class="hud-icon-btn desktop-only" id="btn-motion" aria-label="Pausar ou retomar neve">❄️ Neve</button>
+        <button type="button" class="hud-icon-btn desktop-only" id="btn-help" aria-label="Ver instruções">📖</button>
+        <button type="button" class="hud-icon-btn" id="btn-pause" aria-label="Pausar jogo">⏸️</button>
       </div>
     </header>
 
@@ -89,30 +90,35 @@ ${css}
       <canvas id="game-canvas" width="1024" height="640" aria-label="Mapa interativo do IT Helpdesk PortoBay"></canvas>
     </main>
 
-    <footer class="controls-bar" aria-label="Controlos rápidos">
+    <footer class="controls-bar" aria-label="Controlos do jogo">
+      <div class="joystick-wrap">
+        <div class="joystick-base" id="joystick-base" role="application" aria-label="Joystick de movimento">
+          <div class="joystick-knob" id="joystick-knob"></div>
+        </div>
+      </div>
       <div class="controls-hint">
-        ⌨️ Setas / WASD mover • Espaço agir • Shift Dash &nbsp;|&nbsp; 📱 Toca em qualquer estação para ir e agir!
+        ⌨️ Setas / WASD mover • Espaço agir • Shift Dash &nbsp;|&nbsp; 🖱️ Clica no mapa ou nos tickets!
       </div>
       <div class="action-buttons">
-        <button type="button" class="btn-primary" id="btn-action">🔧 Agir / Reiniciar!</button>
+        <button type="button" class="btn-primary" id="btn-action">🔧 Agir</button>
         <button type="button" class="btn-gold" id="btn-dash">⚡ Dash</button>
       </div>
     </footer>
   </div>
 
-  <!-- Character Selection Modal (Native <dialog>) -->
+  <!-- Character Selection Modal (Zero-Scroll 2x2 Grid on Mobile) -->
   <dialog id="menu-dialog" aria-labelledby="menu-title">
     <div class="dialog-header">
-      <h1 class="dialog-title" id="menu-title">🎄 Já Reiniciou? — PortoBay IT Helpdesk</h1>
+      <h1 class="dialog-title" id="menu-title">🎄 Já Reiniciou? — PortoBay IT</h1>
     </div>
-    <p>Escolhe o teu herói do Helpdesk para o turno de Natal! Os outros 3 colegas ficam no Call Center a apoiar (e a mandar bocas!).</p>
+    <p class="dialog-lead">Escolhe o teu herói! Os outros 3 colegas ficam no Call Center a apoiar.</p>
     <div class="hero-grid" id="hero-grid" role="group" aria-label="Escolher personagem"></div>
     <div class="dialog-actions">
       <button type="button" class="btn-primary" id="btn-start-campaign" autofocus>🚀 Começar Campanha de Natal!</button>
     </div>
   </dialog>
 
-  <!-- Generic Briefing / Pause / Victory Modal (Native <dialog>) -->
+  <!-- Briefing / Pause / Victory Modal -->
   <dialog id="modal-dialog" aria-labelledby="modal-title">
     <div class="dialog-header">
       <h1 class="dialog-title" id="modal-title">Turno</h1>

@@ -1,6 +1,7 @@
 import { GRID_COLS, GRID_ROWS, TILE_SIZE } from './map.js';
 import { getCurrentStep, getNeededPickupStationForStep, ITEM_LABELS } from './tickets.js';
 import { getCurrentBossPhase } from './boss.js';
+import { computeCamera, screenToWorld, worldToScreen } from './camera.js';
 
 export const CANVAS_WIDTH = GRID_COLS * TILE_SIZE;
 export const CANVAS_HEIGHT = GRID_ROWS * TILE_SIZE;
@@ -594,6 +595,16 @@ export class GameRenderer {
     this.ctx = canvas.getContext('2d');
     this.time = 0;
     this.reducedMotion = false;
+    this.viewWidth = CANVAS_WIDTH;
+    this.viewHeight = CANVAS_HEIGHT;
+    this.dpr = 1;
+    this.camera = computeCamera({
+      viewWidth: CANVAS_WIDTH,
+      viewHeight: CANVAS_HEIGHT,
+      targetWorldX: CANVAS_WIDTH / 2,
+      targetWorldY: CANVAS_HEIGHT / 2,
+      unlockedZones: ['helpdesk']
+    });
     this.snowflakes = Array.from({ length: 42 }, (_, i) => ({
       x: (i * 97) % CANVAS_WIDTH,
       y: (i * 53) % CANVAS_HEIGHT,
@@ -608,18 +619,68 @@ export class GameRenderer {
   }
 
   resizeForHiDPI() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    this.canvas.width = CANVAS_WIDTH * dpr;
-    this.canvas.height = CANVAS_HEIGHT * dpr;
+    const rect = this.canvas.getBoundingClientRect ? this.canvas.getBoundingClientRect() : null;
+    const cssW = rect && rect.width > 40 ? Math.round(rect.width) : CANVAS_WIDTH;
+    const cssH = rect && rect.height > 40 ? Math.round(rect.height) : CANVAS_HEIGHT;
+    const dpr = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 2);
+
+    this.viewWidth = cssW;
+    this.viewHeight = cssH;
+    this.dpr = dpr;
+    this.canvas.width = Math.round(cssW * dpr);
+    this.canvas.height = Math.round(cssH * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  screenToTile(clientX, clientY) {
+    const rect = this.canvas.getBoundingClientRect();
+    const sx = clientX - rect.left;
+    const sy = clientY - rect.top;
+    return screenToWorld(this.camera, sx, sy);
   }
 
   render(engine, dt = 0.016) {
     if (!this.reducedMotion) {
       this.time += dt;
     }
+
+    // Keep backing resolution matched to responsive container size
+    const rect = this.canvas.getBoundingClientRect ? this.canvas.getBoundingClientRect() : null;
+    if (rect && rect.width > 40 && rect.height > 40) {
+      const rw = Math.round(rect.width);
+      const rh = Math.round(rect.height);
+      if (Math.abs(rw - this.viewWidth) > 2 || Math.abs(rh - this.viewHeight) > 2) {
+        this.resizeForHiDPI();
+      }
+    }
+
+    // Update smooth follow camera
+    const focusX = engine.groupEvent && engine.groupEvent.id === 'dona_graca'
+      ? 2.8 * TILE_SIZE
+      : engine.player.x * TILE_SIZE;
+    const focusY = engine.groupEvent && engine.groupEvent.id === 'dona_graca'
+      ? 6.6 * TILE_SIZE
+      : engine.player.y * TILE_SIZE;
+
+    this.camera = computeCamera({
+      viewWidth: this.viewWidth,
+      viewHeight: this.viewHeight,
+      targetWorldX: focusX,
+      targetWorldY: focusY,
+      unlockedZones: engine.level.unlockedZones,
+      prevCam: this.camera,
+      lerp: this.reducedMotion ? 1.0 : Math.min(1, dt * 8.5)
+    });
+
     const ctx = this.ctx;
-    ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, this.viewWidth, this.viewHeight);
+
+    // === WORLD SPACE (Camera Transform Applied) ===
+    ctx.save();
+    ctx.scale(this.camera.zoom, this.camera.zoom);
+    ctx.translate(-this.camera.x, -this.camera.y);
 
     if (engine.map.isBoss) {
       this._drawBossRoom(ctx, engine);
@@ -627,7 +688,8 @@ export class GameRenderer {
       this._drawHotelMap(ctx, engine);
     }
 
-    this._drawStations(ctx, engine);
+    const { urgentStations, pickupHints } = this._getObjectiveSets(engine);
+    this._drawStations(ctx, engine, urgentStations, pickupHints);
 
     if (!engine.map.isBoss) {
       this._drawCallCenterColleagues(ctx, engine);
@@ -636,17 +698,19 @@ export class GameRenderer {
       this._drawBossCeoAndRadioCrew(ctx, engine);
     }
 
-    // D. Graça comedic phone spotlight & vibration rings during one-time freeze event!
     if (engine.groupEvent && engine.groupEvent.id === 'dona_graca') {
       this._drawDonaGracaSpotlight(ctx);
     }
 
-    // Click-to-move path markers
+    // Tap-to-move floor ripple feedback
+    if (engine.tapRipples && engine.tapRipples.length > 0) {
+      this._drawTapRipples(ctx, engine.tapRipples);
+    }
+
     if (engine.player.path && engine.player.path.length > 0) {
       this._drawMovePath(ctx, engine.player.path);
     }
 
-    // Draw player hero with full cartoon expressiveness
     const isMoving = Boolean(
       (engine.player.path && engine.player.path.length > 0) ||
         engine.player.walkCycle !== this._lastWalkCycle
@@ -672,7 +736,6 @@ export class GameRenderer {
       this._drawWorkProgress(ctx, engine);
     }
 
-    // Particles
     for (const p of engine.particles) {
       ctx.save();
       ctx.globalAlpha = Math.max(0, Math.min(1, p.ttl * 1.4));
@@ -683,10 +746,111 @@ export class GameRenderer {
       ctx.restore();
     }
 
+    ctx.restore();
+
+    // === SCREEN SPACE OVERLAYS (Snow, Off-screen Objective Arrows, Crisp Unclipped Bubbles) ===
     this._drawSnow(ctx, dt);
+    this._drawOffscreenPointers(ctx, engine, urgentStations, pickupHints);
 
     for (const b of engine.bubbles) {
-      this._drawBubble(ctx, b);
+      this._drawBubbleScreenSpace(ctx, b);
+    }
+  }
+
+  _getObjectiveSets(engine) {
+    const urgentStations = new Set();
+    const pickupHints = new Set();
+
+    if (engine.level.isBoss && engine.boss) {
+      const phase = getCurrentBossPhase(engine.boss);
+      if (phase) urgentStations.add(phase.targetStation);
+      if (engine.boss.composure < 45) pickupHints.add('boss_coffee');
+    } else {
+      for (const t of engine.tickets) {
+        const step = getCurrentStep(t);
+        if (!step) continue;
+        if (step.requiredItem && engine.player.heldItem !== step.requiredItem) {
+          const pickupId = getNeededPickupStationForStep(step);
+          if (pickupId) pickupHints.add(pickupId);
+        } else {
+          urgentStations.add(step.station);
+        }
+      }
+    }
+    return { urgentStations, pickupHints };
+  }
+
+  _drawTapRipples(ctx, ripples) {
+    ctx.save();
+    for (const r of ripples) {
+      const prog = 1 - r.ttl / r.maxTtl;
+      const radius = 8 + prog * 24;
+      ctx.globalAlpha = Math.max(0, 1 - prog);
+      ctx.strokeStyle = r.isStation ? '#fbbf24' : '#38bdf8';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(r.x * TILE_SIZE, r.y * TILE_SIZE, radius, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  _drawOffscreenPointers(ctx, engine, urgentStations, pickupHints) {
+    const targets = [];
+    for (const st of engine.map.stations) {
+      if (st.locked) continue;
+      if (urgentStations.has(st.id)) {
+        targets.push({ st, color: '#fbbf24', urgent: true });
+      } else if (pickupHints.has(st.id)) {
+        targets.push({ st, color: '#38bdf8', urgent: false });
+      }
+    }
+    if (targets.length === 0) return;
+
+    const pad = 26;
+    const vw = this.viewWidth;
+    const vh = this.viewHeight;
+    const cx = vw / 2;
+    const cy = vh / 2;
+
+    for (const { st, color } of targets) {
+      const { sx, sy } = worldToScreen(this.camera, (st.x + 0.5) * TILE_SIZE, (st.y + 0.5) * TILE_SIZE);
+      if (sx >= 16 && sx <= vw - 16 && sy >= 16 && sy <= vh - 16) continue;
+
+      const angle = Math.atan2(sy - cy, sx - cx);
+      const ex = Math.max(pad, Math.min(vw - pad, sx));
+      const ey = Math.max(pad, Math.min(vh - pad, sy));
+
+      ctx.save();
+      ctx.translate(ex, ey);
+      // Directional pointer triangle
+      ctx.save();
+      ctx.rotate(angle);
+      ctx.fillStyle = color;
+      ctx.strokeStyle = '#111827';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(20, 0);
+      ctx.lineTo(8, -8);
+      ctx.lineTo(8, 8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Badge with station icon
+      ctx.fillStyle = color;
+      ctx.strokeStyle = '#111827';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = '14px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(st.icon, 0, 1);
+      ctx.restore();
     }
   }
 
@@ -983,27 +1147,7 @@ export class GameRenderer {
     ctx.restore();
   }
 
-  _drawStations(ctx, engine) {
-    const urgentStations = new Set();
-    const pickupHints = new Set();
-
-    if (engine.level.isBoss && engine.boss) {
-      const phase = getCurrentBossPhase(engine.boss);
-      if (phase) urgentStations.add(phase.targetStation);
-      if (engine.boss.composure < 45) pickupHints.add('boss_coffee');
-    } else {
-      for (const t of engine.tickets) {
-        const step = getCurrentStep(t);
-        if (!step) continue;
-        if (step.requiredItem && engine.player.heldItem !== step.requiredItem) {
-          const pickupId = getNeededPickupStationForStep(step);
-          if (pickupId) pickupHints.add(pickupId);
-        } else {
-          urgentStations.add(step.station);
-        }
-      }
-    }
-
+  _drawStations(ctx, engine, urgentStations, pickupHints) {
     for (const st of engine.map.stations) {
       if (st.locked) continue;
       const px = st.x * TILE_SIZE;
@@ -1260,30 +1404,40 @@ export class GameRenderer {
   }
 
   _drawSnow(ctx, dt) {
+    const vw = this.viewWidth;
+    const vh = this.viewHeight;
     ctx.save();
     ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
     for (const f of this.snowflakes) {
       if (!this.reducedMotion) {
         f.y += f.speed * dt;
         f.x += Math.sin(this.time + f.r) * f.drift * dt;
-        if (f.y > CANVAS_HEIGHT) {
+        if (f.y > vh) {
           f.y = -6;
-          f.x = (f.x + 137) % CANVAS_WIDTH;
+          f.x = (f.x + 137) % vw;
         }
-        if (f.x < 0) f.x += CANVAS_WIDTH;
-        if (f.x > CANVAS_WIDTH) f.x -= CANVAS_WIDTH;
+        if (f.x < 0) f.x += vw;
+        if (f.x > vw) f.x -= vw;
       }
       ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.arc(f.x % vw, f.y % vh, f.r, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
   }
 
-  _drawBubble(ctx, bubble) {
+  _drawBubbleScreenSpace(ctx, bubble) {
+    const { sx, sy } = worldToScreen(this.camera, bubble.x * TILE_SIZE, bubble.y * TILE_SIZE);
+    const vw = this.viewWidth;
+    const vh = this.viewHeight;
+    // Skip bubbles far off-screen for non-player speakers so mobile stays clean
+    if (bubble.owner !== 'player' && bubble.owner !== 'phone' && (sx < -60 || sx > vw + 60 || sy < -40 || sy > vh + 40)) {
+      return;
+    }
+
     ctx.save();
     ctx.font = 'bold 12px system-ui, sans-serif';
-    const maxW = 248;
+    const maxW = Math.min(248, vw - 24);
     const words = bubble.text.split(' ');
     const lines = [];
     let current = '';
@@ -1299,13 +1453,13 @@ export class GameRenderer {
     if (current) lines.push(current);
 
     const textW = Math.max(...lines.map((l) => ctx.measureText(l).width));
-    const boxW = Math.min(maxW, Math.max(88, textW + 20));
+    const boxW = Math.min(maxW, Math.max(84, textW + 20));
     const boxH = lines.length * 16 + 14;
 
-    let bx = bubble.x * TILE_SIZE - boxW / 2;
-    let by = bubble.y * TILE_SIZE - boxH - 14;
-    bx = Math.max(10, Math.min(CANVAS_WIDTH - boxW - 10, bx));
-    by = Math.max(10, Math.min(CANVAS_HEIGHT - boxH - 10, by));
+    let bx = sx - boxW / 2;
+    let by = sy - boxH - 12;
+    bx = Math.max(8, Math.min(vw - boxW - 8, bx));
+    by = Math.max(8, Math.min(vh - boxH - 10, by));
 
     const bgByStyle = {
       speech: '#ffffff',
@@ -1331,7 +1485,7 @@ export class GameRenderer {
 
     ctx.fillStyle = bg;
     ctx.beginPath();
-    const tailX = Math.max(bx + 14, Math.min(bx + boxW - 14, bubble.x * TILE_SIZE));
+    const tailX = Math.max(bx + 14, Math.min(bx + boxW - 14, sx));
     ctx.moveTo(tailX - 6, by + boxH - 1);
     ctx.lineTo(tailX + 6, by + boxH - 1);
     ctx.lineTo(tailX, by + boxH + 7);

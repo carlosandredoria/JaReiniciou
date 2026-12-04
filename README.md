@@ -20,8 +20,10 @@ Escolhe entre **Raul, António, Micaela ou Jorge** — enquanto os outros 3 cole
   3. (Opcional) Cola o link no **Facebook Sharing Debugger** para pré-carregar a imagem de capa antes de partilhar!
 
 ### Controlos
+- **Telemóvel (Otimizado para Portrait `100dvh` sem scroll!):**
+  - **Joystick Virtual 360°** no polegar esquerdo + botões grandes **Agir** (contextual) e **Dash** no polegar direito.
+  - **Tocar diretamente no mapa** (com zoom automático que segue o herói e setas indicadoras nas margens para objetivos fora de ecrã) **ou tocar num cartão de Ticket** no topo para encaminhar automaticamente o herói até à ferramenta ou estação certa!
 - **Teclado (Desktop):** `Setas` ou `WASD` para mover • `Espaço` / `E` para interagir • `Shift` para Dash • `P` / `Esc` para pausa.
-- **Telemóvel / Rato (Point-and-Click):** Toca ou clica diretamente em qualquer estação (ou chão) para o personagem caminhar automaticamente (pathfinding BFS) e interagir ao chegar! Usa os botões **🔧 Agir / Reiniciar!** e **⚡ Dash** sempre que quiseres.
 
 ---
 
@@ -50,14 +52,15 @@ Escolhe entre **Raul, António, Micaela ou Jorge** — enquanto os outros 3 cole
 
 ```mermaid
 flowchart LR
-    DATA["src/data/*\n(characters, jokes, levels)"] --> ENGINE["src/game/engine.js\n(Loop & Regras)"]
+    DATA["src/data/*\n(characters, jokes, levels)"] --> ENGINE["src/game/engine.js\n(Loop, Regras & D. Graça)"]
     MAP["src/game/map.js\n(Grelha & BFS)"] --> ENGINE
     TICKETS["src/game/tickets.js\n(Tickets & Combos)"] --> ENGINE
     BOSS["src/game/boss.js\n(Boss Teams CEO)"] --> ENGINE
-    ENGINE --> RENDER["src/game/renderer.js\n(Canvas 2D HiDPI)"]
+    CAM["src/game/camera.js\n(Zoom Portrait & Pan)"] --> RENDER["src/game/renderer.js\n(Canvas 2D HiDPI Cartoon)"]
+    ENGINE --> RENDER
     ENGINE --> AUDIO["src/game/audio.js\n(Web Audio Synth)"]
-    ENGINE --> SHELL["src/ui/shell.js\n(HUD & Native <dialog>)"]
-    BUILD["scripts/build.mjs"] --> DIST["index.html\n(Standalone Single-File)"]
+    ENGINE --> SHELL["src/ui/shell.js\n(HUD, Joystick & <dialog>)"]
+    BUILD["scripts/build.mjs\n(+ CSP & OG Tags)"] --> DIST["index.html\n(Standalone Single-File)"]
 ```
 
 ---

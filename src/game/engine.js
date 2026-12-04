@@ -15,6 +15,7 @@ import {
   canWorkOnTicketStep,
   createTicket,
   getCurrentStep,
+  getNeededPickupStationForStep,
   ITEM_LABELS,
   resetTicketCounter,
   tickTicketsPatience
@@ -43,6 +44,7 @@ export class GameEngine {
     this.boss = null;
     this.bubbles = [];
     this.particles = [];
+    this.tapRipples = [];
     this.eventsLog = [];
 
     this.score = 0;
@@ -144,6 +146,7 @@ export class GameEngine {
     this.tickets = [];
     this.bubbles = [];
     this.particles = [];
+    this.tapRipples = [];
     this.score = 0;
     this.combo = 0;
     this.timeLeft = lvl.duration;
@@ -230,21 +233,84 @@ export class GameEngine {
 
   setMoveTarget(tileX, tileY) {
     if (this.state !== 'playing' || this.groupEvent) return false;
-    const gx = Math.floor(tileX);
-    const gy = Math.floor(tileY);
-    const station = findStationAt(this.map, gx, gy);
+    const gx = Math.max(0, Math.min(this.map.cols - 1, Math.floor(tileX)));
+    const gy = Math.max(0, Math.min(this.map.rows - 1, Math.floor(tileY)));
+
+    // Find station at exact tile or within forgiving 0.85 tile tap radius on mobile
+    let station = findStationAt(this.map, gx, gy);
+    if (!station) {
+      let bestDist = 0.85;
+      for (const s of this.map.stations) {
+        if (s.locked) continue;
+        const d = Math.hypot(s.x + 0.5 - tileX, s.y + 0.5 - tileY);
+        if (d < bestDist) {
+          bestDist = d;
+          station = s;
+        }
+      }
+    }
+
     if (station && station.locked) {
       this.pushBubble('player', this.player.x, this.player.y - 0.85, 'Esta ala só abre no próximo turno!', 2.2, 'thought');
       return false;
     }
 
-    const path = findPath(this.map, this.player.x, this.player.y, gx, gy);
+    const targetX = station ? station.x : gx;
+    const targetY = station ? station.y : gy;
+    const path = findPath(this.map, this.player.x, this.player.y, targetX, targetY);
     if (path.length === 0) return false;
+
+    this.tapRipples.push({
+      x: station ? station.x + 0.5 : tileX,
+      y: station ? station.y + 0.5 : tileY,
+      ttl: 0.45,
+      maxTtl: 0.45,
+      isStation: Boolean(station)
+    });
+
+    // Already standing adjacent to the tapped station -> interact immediately!
+    if (station && Math.hypot(station.x + 0.5 - this.player.x, station.y + 0.5 - this.player.y) <= 1.55) {
+      this.player.path = [];
+      this.player.pendingInteractStationId = null;
+      this.interact(station.id);
+      return true;
+    }
 
     this.player.path = path;
     this.player.activeWork = null;
     this.player.pendingInteractStationId = station ? station.id : null;
     return true;
+  }
+
+  /**
+   * One-tap ticket routing: tapping any ticket card walks the hero to the
+   * needed tool shelf (if missing item) or straight to the ticket's station!
+   */
+  navigateToTicket(ticketId) {
+    if (this.state !== 'playing' || this.groupEvent) return false;
+    const ticket = this.tickets.find((t) => t.id === ticketId && t.status === 'active');
+    const step = getCurrentStep(ticket);
+    if (!step) return false;
+
+    let targetStationId = step.station;
+    if (step.requiredItem && this.player.heldItem !== step.requiredItem) {
+      const pickupId = getNeededPickupStationForStep(step);
+      if (pickupId) targetStationId = pickupId;
+    }
+
+    const st = this.map.stations.find((s) => s.id === targetStationId && !s.locked);
+    if (!st) return false;
+    return this.setMoveTarget(st.x + 0.5, st.y + 0.5);
+  }
+
+  getContextActionLabel() {
+    const st = getNearestInteractableStation(this.map, this.player.x, this.player.y);
+    if (!st) {
+      return this.player.heldItem ? '📦 Largar' : '🔧 Agir';
+    }
+    if (st.kind === 'pickup') return `✋ ${st.label}`;
+    if (st.kind === 'coffee') return '☕ Café!';
+    return `${st.icon} ${st.label}`;
   }
 
   interact(preferredStationId = null) {
@@ -537,6 +603,11 @@ export class GameEngine {
     }
     this.particles = this.particles.filter((p) => p.ttl > 0);
 
+    for (const r of this.tapRipples) {
+      r.ttl -= stepDt;
+    }
+    this.tapRipples = this.tapRipples.filter((r) => r.ttl > 0);
+
     for (const col of this.remoteColleagues) {
       col.animPhase += stepDt * 3.4;
       if (col.bubble) {
@@ -618,11 +689,32 @@ export class GameEngine {
     if (Math.abs(moveX) > 0.01 || Math.abs(moveY) > 0.01) {
       const nextX = this.player.x + moveX * speed * stepDt;
       const nextY = this.player.y + moveY * speed * stepDt;
+      let movedX = false;
+      let movedY = false;
       if (canMoveToPosition(this.map, nextX, this.player.y)) {
         this.player.x = nextX;
+        movedX = true;
       }
       if (canMoveToPosition(this.map, this.player.x, nextY)) {
         this.player.y = nextY;
+        movedY = true;
+      }
+
+      // Smooth corner-slide assist so virtual joystick & arrow keys glide around desk edges
+      if (!movedX && Math.abs(moveX) > 0.25 && Math.abs(moveY) < 0.35) {
+        const nudge = speed * stepDt * 0.65;
+        if (canMoveToPosition(this.map, nextX, this.player.y - 0.34)) {
+          this.player.y -= nudge;
+        } else if (canMoveToPosition(this.map, nextX, this.player.y + 0.34)) {
+          this.player.y += nudge;
+        }
+      } else if (!movedY && Math.abs(moveY) > 0.25 && Math.abs(moveX) < 0.35) {
+        const nudge = speed * stepDt * 0.65;
+        if (canMoveToPosition(this.map, this.player.x - 0.34, nextY)) {
+          this.player.x -= nudge;
+        } else if (canMoveToPosition(this.map, this.player.x + 0.34, nextY)) {
+          this.player.x += nudge;
+        }
       }
 
       this.player.walkCycle += stepDt * 13;

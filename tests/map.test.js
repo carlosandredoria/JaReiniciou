@@ -52,3 +52,13 @@ test('CEO Boss office map has all 5 interactive stations reachable and walls blo
   const nearLaptop = getNearestInteractableStation(bossMap, 8.5, 6.2);
   assert.equal(nearLaptop?.id, 'boss_laptop');
 });
+
+test('findPath falls back to nearest walkable tile when tapping a wall corner on mobile', () => {
+  const map1 = createMapGrid(['helpdesk']);
+  const sx = map1.spawn.x + 0.5;
+  const sy = map1.spawn.y + 0.5;
+
+  // Tap outer wall corner (0, 4) -> should find a nearby walkable tile in Helpdesk instead of failing silently
+  const path = findPath(map1, sx, sy, 0, 4);
+  assert.ok(path.length > 0, 'Tapping wall near walkable room should route to closest free tile');
+});

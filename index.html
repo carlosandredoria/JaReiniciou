@@ -3,12 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: https:; base-uri 'none'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
   <title>Já Reiniciou? — PortoBay IT Helpdesk (Especial de Natal)</title>
   <meta name="description" content="Jogo arcade estilo Overcooked do IT Helpdesk da PortoBay no Natal! Joga com o Raul, António, Micaela ou Jorge e salva o Microsoft Teams do CEO!">
   <meta property="og:title" content="Já Reiniciou? — PortoBay IT Helpdesk (Especial de Natal)">
   <meta property="og:description" content="Chamadas da D. Graça, Macs do Marketing, Firewalls da CSI, Host PMS da CORE e o Boss Final: Microsoft Teams no Gabinete do CEO!">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/og-preview.jpg">
+  <meta property="og:url" content="https://carlosandredoria.github.io/JaReiniciou/">
+  <meta property="og:image" content="https://carlosandredoria.github.io/JaReiniciou/assets/og-preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23b91c1c%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2236%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%84%3C%2Ftext%3E%3C%2Fsvg%3E">
   <style>
@@ -24,38 +27,40 @@
   --festive-green: #15803d;
   --festive-gold: #f59e0b;
   --festive-gold-soft: #fef3c7;
-  --accent-blue: #1d4ed8;
   --target-size: 36px;
 }
 
 @media (pointer: coarse) {
   :root {
-    --target-size: 46px;
+    --target-size: 44px;
   }
 }
 
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
 body {
   margin: 0;
   padding: 0;
-  min-block-size: 100dvh;
+  block-size: 100dvh;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background: radial-gradient(circle at top, #1e3a5f 0%, #0f172a 75%);
   color: var(--ink-light);
   overflow-wrap: break-word;
+  overscroll-behavior: none;
 }
 
 h1, h2, h3 {
   text-wrap: balance;
-  margin-block: 0 0.4rem;
+  margin-block: 0 0.35rem;
 }
 
 p, li {
   text-wrap: pretty;
+  margin-block: 0.25rem;
 }
 
 button {
@@ -66,14 +71,20 @@ button {
   cursor: pointer;
   border-radius: 10px;
   border: 2px solid #111827;
-  padding: 0.45rem 0.9rem;
+  padding: 0.38rem 0.75rem;
   background: #ffffff;
   color: #111827;
-  transition: background-color 0.15s ease, transform 0.12s ease;
+  user-select: none;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
 button:hover {
   background: #fef3c7;
+}
+
+button:active {
+  transform: scale(0.97);
 }
 
 button:focus-visible {
@@ -111,47 +122,51 @@ button:focus-visible {
   background: #fbbf24;
 }
 
+/* Locked 100dvh zero-scroll app layout */
 .app-shell {
   display: flex;
   flex-direction: column;
-  min-block-size: 100dvh;
-  padding: max(0.5rem, env(safe-area-inset-top, 0px))
-    max(0.75rem, env(safe-area-inset-right, 0px))
-    max(0.75rem, env(safe-area-inset-bottom, 0px))
-    max(0.75rem, env(safe-area-inset-left, 0px));
-  gap: 0.5rem;
-  max-inline-size: 1200px;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  overflow: hidden;
+  padding: max(0.35rem, env(safe-area-inset-top, 0px))
+    max(0.5rem, env(safe-area-inset-right, 0px))
+    max(0.45rem, env(safe-area-inset-bottom, 0px))
+    max(0.5rem, env(safe-area-inset-left, 0px));
+  gap: 0.35rem;
+  max-inline-size: 1180px;
   margin-inline: auto;
 }
 
-/* Top HUD bar */
+/* Compact Top HUD Bar */
 .hud-bar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.35rem;
   background: #1e293b;
   border: 2px solid #f59e0b;
-  border-radius: 14px;
-  padding: 0.5rem 0.75rem;
+  border-radius: 12px;
+  padding: 0.3rem 0.5rem;
+  flex-shrink: 0;
 }
 
 .hud-group {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.35rem;
+  min-inline-size: 0;
 }
 
 .hud-pill {
   background: #ffffff;
   color: #111827;
-  border-radius: 10px;
-  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  padding: 0.22rem 0.5rem;
   font-weight: 800;
-  font-size: 0.92rem;
+  font-size: 0.84rem;
   border: 2px solid #0f172a;
+  white-space: nowrap;
 }
 
 .hud-pill.urgent {
@@ -165,26 +180,42 @@ button:focus-visible {
   color: #78350f;
 }
 
-/* Ticket strip / Boss HUD */
+.hud-icon-btn {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.86rem;
+}
+
+/* Single-row horizontal scrollable Ticket Strip */
 .tickets-bar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  min-block-size: 62px;
-  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  flex-shrink: 0;
+  min-block-size: 52px;
+  padding-block: 1px;
+}
+
+.tickets-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .ticket-card {
-  flex: 1 1 180px;
-  max-inline-size: 280px;
+  flex: 0 0 auto;
+  min-inline-size: 168px;
+  max-inline-size: 245px;
   background: #ffffff;
   color: #111827;
   border: 2px solid #0f172a;
-  border-radius: 12px;
-  padding: 0.45rem 0.65rem;
+  border-radius: 10px;
+  padding: 0.32rem 0.55rem;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.18rem;
+  text-align: left;
+  min-block-size: 48px;
 }
 
 .ticket-card.apple {
@@ -192,27 +223,25 @@ button:focus-visible {
   background: #fff1f2;
 }
 
-.ticket-card.graca {
-  border-color: #d97706;
-  background: #fffbeb;
-}
-
 .ticket-head {
   display: flex;
   justify-content: space-between;
+  gap: 0.4rem;
   font-weight: 800;
-  font-size: 0.86rem;
+  font-size: 0.8rem;
+  line-height: 1.15;
 }
 
 .ticket-step {
-  font-size: 0.8rem;
+  font-size: 0.74rem;
   color: #1f2937;
   font-weight: 600;
+  line-height: 1.15;
 }
 
 .meter {
   inline-size: 100%;
-  block-size: 8px;
+  block-size: 6px;
   background: #cbd5e1;
   border-radius: 999px;
   overflow: hidden;
@@ -233,84 +262,118 @@ button:focus-visible {
 }
 
 .boss-banner {
-  flex: 1 1 100%;
+  flex: 1 0 100%;
   background: #ffffff;
   color: #111827;
-  border: 3px solid #f59e0b;
-  border-radius: 12px;
-  padding: 0.55rem 0.8rem;
+  border: 2px solid #f59e0b;
+  border-radius: 10px;
+  padding: 0.35rem 0.6rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0.6rem;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 0.45rem;
   align-items: center;
 }
 
-/* Canvas Arena */
+/* Full-bleed responsive Play Arena */
 .arena-wrap {
   position: relative;
+  flex: 1 1 auto;
+  min-block-size: 0;
   inline-size: 100%;
   background: #0f172a;
-  border: 3px solid #f59e0b;
-  border-radius: 16px;
+  border: 2.5px solid #f59e0b;
+  border-radius: 14px;
   overflow: hidden;
   display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 #game-canvas {
   display: block;
   inline-size: 100%;
-  block-size: auto;
-  aspect-ratio: 16 / 10;
+  block-size: 100%;
   touch-action: none;
   cursor: pointer;
 }
 
-/* Bottom controls for mobile & quick hints */
+/* Bottom Controls Deck (Desktop Hints + Mobile Virtual Thumbstick & Action Buttons) */
 .controls-bar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
   background: #1e293b;
-  border-radius: 14px;
-  padding: 0.5rem 0.75rem;
+  border-radius: 12px;
+  padding: 0.4rem 0.65rem;
   border: 2px solid #334155;
+  flex-shrink: 0;
 }
 
 .controls-hint {
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: #f8fafc;
 }
 
-.action-buttons {
-  display: flex;
+.joystick-wrap {
+  display: none;
+  align-items: center;
   gap: 0.5rem;
 }
 
-.action-buttons button {
-  padding: 0.55rem 1.15rem;
-  font-size: 1rem;
+.joystick-base {
+  position: relative;
+  inline-size: 94px;
+  block-size: 94px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #334155 0%, #0f172a 100%);
+  border: 3px solid #f59e0b;
+  touch-action: none;
+  user-select: none;
+  flex-shrink: 0;
 }
 
-/* Native <dialog> modals following Modern Web Guidance */
+.joystick-knob {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 42px;
+  block-size: 42px;
+  margin-block-start: -21px;
+  margin-inline-start: -21px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fef3c7, #f59e0b);
+  border: 2.5px solid #111827;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.action-buttons button {
+  padding: 0.5rem 0.95rem;
+  font-size: 0.96rem;
+}
+
+/* Native <dialog> Modals (Zero-Scroll Compact Design) */
 dialog:modal {
   overscroll-behavior: contain;
   border: 3px solid #f59e0b;
-  border-radius: 18px;
-  padding: 1.25rem;
-  max-inline-size: min(92vw, 760px);
-  max-block-size: 88dvh;
+  border-radius: 16px;
+  padding: 0.95rem 1.05rem;
+  max-inline-size: min(94vw, 720px);
+  max-block-size: 92dvh;
   background: #ffffff;
   color: #111827;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
 dialog::backdrop {
-  background: rgba(15, 23, 42, 0.78);
+  background: rgba(15, 23, 42, 0.8);
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -319,33 +382,39 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-block-end: 0.75rem;
+  gap: 0.5rem;
+  margin-block-end: 0.35rem;
 }
 
 .dialog-title {
-  font-size: 1.45rem;
+  font-size: 1.25rem;
   color: #991b1b;
+}
+
+.dialog-lead {
+  font-size: 0.88rem;
+  color: #1f2937;
+  margin-block: 0 0.5rem;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0.75rem;
-  margin-block: 0.85rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-block: 0.5rem;
 }
 
 .hero-card {
   text-align: left;
   background: #f8fafc;
   color: #111827;
-  border: 3px solid #334155;
-  border-radius: 14px;
-  padding: 0.8rem;
+  border: 2.5px solid #334155;
+  border-radius: 12px;
+  padding: 0.5rem 0.55rem;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  min-block-size: 148px;
+  gap: 0.25rem;
+  min-block-size: auto;
 }
 
 .hero-card.selected {
@@ -356,53 +425,63 @@ dialog::backdrop {
 .hero-card-top {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.45rem;
 }
 
 .hero-portrait {
-  inline-size: 64px;
-  block-size: 64px;
+  inline-size: 56px;
+  block-size: 56px;
   flex-shrink: 0;
   border-radius: 50%;
 }
 
 .hero-name {
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 800;
   color: #111827;
+  line-height: 1.15;
 }
 
 .hero-role {
-  font-size: 0.86rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: #991b1b;
+  line-height: 1.15;
+}
+
+.hero-tagline {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.25;
 }
 
 .hero-trait {
-  font-size: 0.82rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: #1f2937;
+  line-height: 1.22;
 }
 
 .dialog-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0.6rem;
-  margin-block-start: 1rem;
+  gap: 0.5rem;
+  margin-block-start: 0.65rem;
 }
 
 .share-box {
   background: #f1f5f9;
   color: #111827;
   border: 2px solid #334155;
-  border-radius: 12px;
-  padding: 0.75rem;
+  border-radius: 10px;
+  padding: 0.6rem;
   white-space: pre-wrap;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.86rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  margin-block: 0.75rem;
+  margin-block: 0.5rem;
 }
 
 .status-banner {
@@ -410,9 +489,100 @@ dialog::backdrop {
   color: #78350f;
   border: 2px solid #f59e0b;
   border-radius: 10px;
-  padding: 0.55rem 0.75rem;
+  padding: 0.45rem 0.65rem;
   font-weight: 700;
-  margin-block: 0.5rem;
+  font-size: 0.86rem;
+  margin-block: 0.4rem;
+}
+
+/* === MOBILE PORTRAIT OPTIMIZATION (Zero-Scroll + Thumb Controls) === */
+@media (max-width: 768px), (pointer: coarse) {
+  .desktop-only {
+    display: none;
+  }
+
+  .controls-hint {
+    display: none;
+  }
+
+  .joystick-wrap {
+    display: flex;
+  }
+
+  .controls-bar {
+    padding: 0.35rem 0.6rem;
+    background: rgba(15, 23, 42, 0.94);
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+    min-inline-size: 126px;
+  }
+
+  .action-buttons button {
+    min-block-size: 46px;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.92rem;
+  }
+
+  .hud-pill {
+    font-size: 0.78rem;
+    padding: 0.2rem 0.42rem;
+  }
+
+  .boss-banner {
+    grid-template-columns: 1fr 1fr;
+    font-size: 0.78rem;
+  }
+
+  .boss-banner > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  dialog:modal {
+    padding: 0.75rem 0.8rem;
+    max-inline-size: 96vw;
+  }
+
+  .dialog-title {
+    font-size: 1.08rem;
+  }
+
+  .dialog-lead {
+    font-size: 0.78rem;
+    margin-block-end: 0.35rem;
+  }
+
+  .hero-portrait {
+    inline-size: 46px;
+    block-size: 46px;
+  }
+
+  .hero-tagline {
+    display: none;
+  }
+
+  .hero-name {
+    font-size: 0.9rem;
+  }
+
+  .hero-role {
+    font-size: 0.72rem;
+  }
+
+  .hero-trait {
+    font-size: 0.7rem;
+  }
+
+  .dialog-actions {
+    justify-content: stretch;
+  }
+
+  .dialog-actions button {
+    flex: 1 1 auto;
+  }
 }
 
   </style>
@@ -421,17 +591,17 @@ dialog::backdrop {
   <div class="app-shell">
     <header class="hud-bar" aria-label="Estado do Turno">
       <div class="hud-group">
-        <span class="hud-pill gold" id="hud-level">🎄 Turno 1/5</span>
-        <span class="hud-pill" id="hud-score">⭐ 0 / 220</span>
+        <span class="hud-pill gold" id="hud-level">🎄 T1/5</span>
+        <span class="hud-pill" id="hud-score">⭐ 0/220</span>
         <span class="hud-pill" id="hud-timer">⏱️ 65s</span>
-        <span class="hud-pill" id="hud-held">🎒 Mãos livres</span>
-        <span class="hud-pill" id="hud-combo">👤 Raul</span>
+        <span class="hud-pill" id="hud-held">🎒 —</span>
+        <span class="hud-pill desktop-only" id="hud-combo">👤 Raul</span>
       </div>
       <div class="hud-group">
-        <button type="button" id="btn-mute" aria-label="Alternar som">🔊 Som On</button>
-        <button type="button" id="btn-motion" aria-label="Pausar ou retomar neve e efeitos">❄️ Pausar Neve</button>
-        <button type="button" id="btn-help" aria-label="Ver instruções">📖 Ajuda</button>
-        <button type="button" id="btn-pause" aria-label="Pausar jogo">⏸️ Pausa</button>
+        <button type="button" class="hud-icon-btn" id="btn-mute" aria-label="Alternar som">🔊</button>
+        <button type="button" class="hud-icon-btn desktop-only" id="btn-motion" aria-label="Pausar ou retomar neve">❄️ Neve</button>
+        <button type="button" class="hud-icon-btn desktop-only" id="btn-help" aria-label="Ver instruções">📖</button>
+        <button type="button" class="hud-icon-btn" id="btn-pause" aria-label="Pausar jogo">⏸️</button>
       </div>
     </header>
 
@@ -441,30 +611,35 @@ dialog::backdrop {
       <canvas id="game-canvas" width="1024" height="640" aria-label="Mapa interativo do IT Helpdesk PortoBay"></canvas>
     </main>
 
-    <footer class="controls-bar" aria-label="Controlos rápidos">
+    <footer class="controls-bar" aria-label="Controlos do jogo">
+      <div class="joystick-wrap">
+        <div class="joystick-base" id="joystick-base" role="application" aria-label="Joystick de movimento">
+          <div class="joystick-knob" id="joystick-knob"></div>
+        </div>
+      </div>
       <div class="controls-hint">
-        ⌨️ Setas / WASD mover • Espaço agir • Shift Dash &nbsp;|&nbsp; 📱 Toca em qualquer estação para ir e agir!
+        ⌨️ Setas / WASD mover • Espaço agir • Shift Dash &nbsp;|&nbsp; 🖱️ Clica no mapa ou nos tickets!
       </div>
       <div class="action-buttons">
-        <button type="button" class="btn-primary" id="btn-action">🔧 Agir / Reiniciar!</button>
+        <button type="button" class="btn-primary" id="btn-action">🔧 Agir</button>
         <button type="button" class="btn-gold" id="btn-dash">⚡ Dash</button>
       </div>
     </footer>
   </div>
 
-  <!-- Character Selection Modal (Native <dialog>) -->
+  <!-- Character Selection Modal (Zero-Scroll 2x2 Grid on Mobile) -->
   <dialog id="menu-dialog" aria-labelledby="menu-title">
     <div class="dialog-header">
-      <h1 class="dialog-title" id="menu-title">🎄 Já Reiniciou? — PortoBay IT Helpdesk</h1>
+      <h1 class="dialog-title" id="menu-title">🎄 Já Reiniciou? — PortoBay IT</h1>
     </div>
-    <p>Escolhe o teu herói do Helpdesk para o turno de Natal! Os outros 3 colegas ficam no Call Center a apoiar (e a mandar bocas!).</p>
+    <p class="dialog-lead">Escolhe o teu herói! Os outros 3 colegas ficam no Call Center a apoiar.</p>
     <div class="hero-grid" id="hero-grid" role="group" aria-label="Escolher personagem"></div>
     <div class="dialog-actions">
       <button type="button" class="btn-primary" id="btn-start-campaign" autofocus>🚀 Começar Campanha de Natal!</button>
     </div>
   </dialog>
 
-  <!-- Generic Briefing / Pause / Victory Modal (Native <dialog>) -->
+  <!-- Briefing / Pause / Victory Modal -->
   <dialog id="modal-dialog" aria-labelledby="modal-title">
     <div class="dialog-header">
       <h1 class="dialog-title" id="modal-title">Turno</h1>
@@ -1210,6 +1385,7 @@ function findPath(mapData, startX, startY, targetX, targetY) {
   if (isWalkable(mapData, tx, ty)) {
     goalCandidates.push([tx, ty]);
   } else {
+    // First check immediate cardinal neighbors (ideal when clicking directly on a station)
     const dirs = [
       [0, 1],
       [0, -1],
@@ -1221,6 +1397,20 @@ function findPath(mapData, startX, startY, targetX, targetY) {
       const ny = ty + dy;
       if (isWalkable(mapData, nx, ny)) {
         goalCandidates.push([nx, ny]);
+      }
+    }
+    // If still blocked (e.g. tapped a wall/corner on a phone), expand search radius up to 2 tiles
+    if (goalCandidates.length === 0) {
+      for (let rad = 1; rad <= 2 && goalCandidates.length === 0; rad++) {
+        for (let dy = -rad; dy <= rad; dy++) {
+          for (let dx = -rad; dx <= rad; dx++) {
+            const nx = tx + dx;
+            const ny = ty + dy;
+            if (isWalkable(mapData, nx, ny)) {
+              goalCandidates.push([nx, ny]);
+            }
+          }
+        }
       }
     }
   }
@@ -1273,6 +1463,120 @@ function findPath(mapData, startX, startY, targetX, targetY) {
   }
   path.reverse();
   return path;
+}
+
+// --- src/game/camera.js ---
+const WORLD_WIDTH = GRID_COLS * TILE_SIZE;
+const WORLD_HEIGHT = GRID_ROWS * TILE_SIZE;
+
+/**
+ * Returns the active playable bounding box (in world pixels) for the unlocked zones,
+ * so mobile portrait cameras never waste screen space showing locked black rooms.
+ */
+function getPlayableWorldBounds(unlockedZones = ['helpdesk']) {
+  if (unlockedZones.includes('ceo_office')) {
+    return { minX: 0, minY: 0, maxX: WORLD_WIDTH, maxY: WORLD_HEIGHT };
+  }
+  const hasWings = unlockedZones.includes('it_wings');
+  const hasHotel = unlockedZones.includes('hotel');
+
+  return {
+    minX: 0,
+    minY: hasHotel ? 0 : 3 * TILE_SIZE,
+    maxX: hasWings ? WORLD_WIDTH : 11 * TILE_SIZE,
+    maxY: WORLD_HEIGHT
+  };
+}
+
+/**
+ * Computes camera viewport transform (zoom + world origin offset) for any
+ * canvas CSS viewport size (portrait phone, tablet, or desktop landscape).
+ */
+function computeCamera({
+  viewWidth,
+  viewHeight,
+  targetWorldX,
+  targetWorldY,
+  unlockedZones = ['helpdesk'],
+  prevCam = null,
+  lerp = 1.0
+}) {
+  const vw = Math.max(240, viewWidth || WORLD_WIDTH);
+  const vh = Math.max(200, viewHeight || WORLD_HEIGHT);
+  const bounds = getPlayableWorldBounds(unlockedZones);
+  const boundsW = bounds.maxX - bounds.minX;
+  const boundsH = bounds.maxY - bounds.minY;
+
+  const isPortrait = vh > vw * 0.92 || vw <= 720;
+
+  let zoom;
+  if (isPortrait) {
+    // Show ~6.5-8 tiles horizontally on smartphones so characters & stations are BIG and easy to tap!
+    const desiredVisibleCols = Math.min(boundsW / TILE_SIZE, vw < 420 ? 6.6 : 7.8);
+    zoom = vw / (desiredVisibleCols * TILE_SIZE);
+    // Never zoom out past fitting the height of the active playable area cleanly
+    const minZoomForHeight = vh / boundsH;
+    zoom = Math.max(zoom, Math.min(minZoomForHeight, 1.35));
+    zoom = Math.max(0.75, Math.min(1.65, zoom));
+  } else {
+    // Desktop landscape: fit the whole playable area crisply with comfortable padding
+    zoom = Math.min(vw / boundsW, vh / boundsH);
+  }
+
+  const visibleW = vw / zoom;
+  const visibleH = vh / zoom;
+
+  let desiredX;
+  let desiredY;
+
+  if (visibleW >= boundsW) {
+    // Center horizontally when the entire playable width fits
+    desiredX = bounds.minX - (visibleW - boundsW) / 2;
+  } else {
+    desiredX = targetWorldX - visibleW / 2;
+    desiredX = Math.max(bounds.minX, Math.min(bounds.maxX - visibleW, desiredX));
+  }
+
+  if (visibleH >= boundsH) {
+    desiredY = bounds.minY - (visibleH - boundsH) / 2;
+  } else {
+    desiredY = targetWorldY - visibleH / 2;
+    desiredY = Math.max(bounds.minY, Math.min(bounds.maxY - visibleH, desiredY));
+  }
+
+  let x = desiredX;
+  let y = desiredY;
+  if (prevCam && lerp < 1.0) {
+    const t = Math.max(0.05, Math.min(1, lerp));
+    x = prevCam.x + (desiredX - prevCam.x) * t;
+    y = prevCam.y + (desiredY - prevCam.y) * t;
+  }
+
+  return {
+    x,
+    y,
+    zoom,
+    viewWidth: vw,
+    viewHeight: vh,
+    isPortrait,
+    bounds
+  };
+}
+function screenToWorld(camera, screenX, screenY) {
+  const wx = camera.x + screenX / camera.zoom;
+  const wy = camera.y + screenY / camera.zoom;
+  return {
+    wx,
+    wy,
+    tx: wx / TILE_SIZE,
+    ty: wy / TILE_SIZE
+  };
+}
+function worldToScreen(camera, worldX, worldY) {
+  return {
+    sx: (worldX - camera.x) * camera.zoom,
+    sy: (worldY - camera.y) * camera.zoom
+  };
 }
 
 // --- src/game/tickets.js ---
@@ -1709,6 +2013,7 @@ class GameEngine {
     this.boss = null;
     this.bubbles = [];
     this.particles = [];
+    this.tapRipples = [];
     this.eventsLog = [];
 
     this.score = 0;
@@ -1810,6 +2115,7 @@ class GameEngine {
     this.tickets = [];
     this.bubbles = [];
     this.particles = [];
+    this.tapRipples = [];
     this.score = 0;
     this.combo = 0;
     this.timeLeft = lvl.duration;
@@ -1896,21 +2202,84 @@ class GameEngine {
 
   setMoveTarget(tileX, tileY) {
     if (this.state !== 'playing' || this.groupEvent) return false;
-    const gx = Math.floor(tileX);
-    const gy = Math.floor(tileY);
-    const station = findStationAt(this.map, gx, gy);
+    const gx = Math.max(0, Math.min(this.map.cols - 1, Math.floor(tileX)));
+    const gy = Math.max(0, Math.min(this.map.rows - 1, Math.floor(tileY)));
+
+    // Find station at exact tile or within forgiving 0.85 tile tap radius on mobile
+    let station = findStationAt(this.map, gx, gy);
+    if (!station) {
+      let bestDist = 0.85;
+      for (const s of this.map.stations) {
+        if (s.locked) continue;
+        const d = Math.hypot(s.x + 0.5 - tileX, s.y + 0.5 - tileY);
+        if (d < bestDist) {
+          bestDist = d;
+          station = s;
+        }
+      }
+    }
+
     if (station && station.locked) {
       this.pushBubble('player', this.player.x, this.player.y - 0.85, 'Esta ala só abre no próximo turno!', 2.2, 'thought');
       return false;
     }
 
-    const path = findPath(this.map, this.player.x, this.player.y, gx, gy);
+    const targetX = station ? station.x : gx;
+    const targetY = station ? station.y : gy;
+    const path = findPath(this.map, this.player.x, this.player.y, targetX, targetY);
     if (path.length === 0) return false;
+
+    this.tapRipples.push({
+      x: station ? station.x + 0.5 : tileX,
+      y: station ? station.y + 0.5 : tileY,
+      ttl: 0.45,
+      maxTtl: 0.45,
+      isStation: Boolean(station)
+    });
+
+    // Already standing adjacent to the tapped station -> interact immediately!
+    if (station && Math.hypot(station.x + 0.5 - this.player.x, station.y + 0.5 - this.player.y) <= 1.55) {
+      this.player.path = [];
+      this.player.pendingInteractStationId = null;
+      this.interact(station.id);
+      return true;
+    }
 
     this.player.path = path;
     this.player.activeWork = null;
     this.player.pendingInteractStationId = station ? station.id : null;
     return true;
+  }
+
+  /**
+   * One-tap ticket routing: tapping any ticket card walks the hero to the
+   * needed tool shelf (if missing item) or straight to the ticket's station!
+   */
+  navigateToTicket(ticketId) {
+    if (this.state !== 'playing' || this.groupEvent) return false;
+    const ticket = this.tickets.find((t) => t.id === ticketId && t.status === 'active');
+    const step = getCurrentStep(ticket);
+    if (!step) return false;
+
+    let targetStationId = step.station;
+    if (step.requiredItem && this.player.heldItem !== step.requiredItem) {
+      const pickupId = getNeededPickupStationForStep(step);
+      if (pickupId) targetStationId = pickupId;
+    }
+
+    const st = this.map.stations.find((s) => s.id === targetStationId && !s.locked);
+    if (!st) return false;
+    return this.setMoveTarget(st.x + 0.5, st.y + 0.5);
+  }
+
+  getContextActionLabel() {
+    const st = getNearestInteractableStation(this.map, this.player.x, this.player.y);
+    if (!st) {
+      return this.player.heldItem ? '📦 Largar' : '🔧 Agir';
+    }
+    if (st.kind === 'pickup') return `✋ ${st.label}`;
+    if (st.kind === 'coffee') return '☕ Café!';
+    return `${st.icon} ${st.label}`;
   }
 
   interact(preferredStationId = null) {
@@ -2203,6 +2572,11 @@ class GameEngine {
     }
     this.particles = this.particles.filter((p) => p.ttl > 0);
 
+    for (const r of this.tapRipples) {
+      r.ttl -= stepDt;
+    }
+    this.tapRipples = this.tapRipples.filter((r) => r.ttl > 0);
+
     for (const col of this.remoteColleagues) {
       col.animPhase += stepDt * 3.4;
       if (col.bubble) {
@@ -2284,11 +2658,32 @@ class GameEngine {
     if (Math.abs(moveX) > 0.01 || Math.abs(moveY) > 0.01) {
       const nextX = this.player.x + moveX * speed * stepDt;
       const nextY = this.player.y + moveY * speed * stepDt;
+      let movedX = false;
+      let movedY = false;
       if (canMoveToPosition(this.map, nextX, this.player.y)) {
         this.player.x = nextX;
+        movedX = true;
       }
       if (canMoveToPosition(this.map, this.player.x, nextY)) {
         this.player.y = nextY;
+        movedY = true;
+      }
+
+      // Smooth corner-slide assist so virtual joystick & arrow keys glide around desk edges
+      if (!movedX && Math.abs(moveX) > 0.25 && Math.abs(moveY) < 0.35) {
+        const nudge = speed * stepDt * 0.65;
+        if (canMoveToPosition(this.map, nextX, this.player.y - 0.34)) {
+          this.player.y -= nudge;
+        } else if (canMoveToPosition(this.map, nextX, this.player.y + 0.34)) {
+          this.player.y += nudge;
+        }
+      } else if (!movedY && Math.abs(moveY) > 0.25 && Math.abs(moveX) < 0.35) {
+        const nudge = speed * stepDt * 0.65;
+        if (canMoveToPosition(this.map, this.player.x - 0.34, nextY)) {
+          this.player.x -= nudge;
+        } else if (canMoveToPosition(this.map, this.player.x + 0.34, nextY)) {
+          this.player.x += nudge;
+        }
       }
 
       this.player.walkCycle += stepDt * 13;
@@ -3220,6 +3615,16 @@ class GameRenderer {
     this.ctx = canvas.getContext('2d');
     this.time = 0;
     this.reducedMotion = false;
+    this.viewWidth = CANVAS_WIDTH;
+    this.viewHeight = CANVAS_HEIGHT;
+    this.dpr = 1;
+    this.camera = computeCamera({
+      viewWidth: CANVAS_WIDTH,
+      viewHeight: CANVAS_HEIGHT,
+      targetWorldX: CANVAS_WIDTH / 2,
+      targetWorldY: CANVAS_HEIGHT / 2,
+      unlockedZones: ['helpdesk']
+    });
     this.snowflakes = Array.from({ length: 42 }, (_, i) => ({
       x: (i * 97) % CANVAS_WIDTH,
       y: (i * 53) % CANVAS_HEIGHT,
@@ -3234,18 +3639,68 @@ class GameRenderer {
   }
 
   resizeForHiDPI() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    this.canvas.width = CANVAS_WIDTH * dpr;
-    this.canvas.height = CANVAS_HEIGHT * dpr;
+    const rect = this.canvas.getBoundingClientRect ? this.canvas.getBoundingClientRect() : null;
+    const cssW = rect && rect.width > 40 ? Math.round(rect.width) : CANVAS_WIDTH;
+    const cssH = rect && rect.height > 40 ? Math.round(rect.height) : CANVAS_HEIGHT;
+    const dpr = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 2);
+
+    this.viewWidth = cssW;
+    this.viewHeight = cssH;
+    this.dpr = dpr;
+    this.canvas.width = Math.round(cssW * dpr);
+    this.canvas.height = Math.round(cssH * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  screenToTile(clientX, clientY) {
+    const rect = this.canvas.getBoundingClientRect();
+    const sx = clientX - rect.left;
+    const sy = clientY - rect.top;
+    return screenToWorld(this.camera, sx, sy);
   }
 
   render(engine, dt = 0.016) {
     if (!this.reducedMotion) {
       this.time += dt;
     }
+
+    // Keep backing resolution matched to responsive container size
+    const rect = this.canvas.getBoundingClientRect ? this.canvas.getBoundingClientRect() : null;
+    if (rect && rect.width > 40 && rect.height > 40) {
+      const rw = Math.round(rect.width);
+      const rh = Math.round(rect.height);
+      if (Math.abs(rw - this.viewWidth) > 2 || Math.abs(rh - this.viewHeight) > 2) {
+        this.resizeForHiDPI();
+      }
+    }
+
+    // Update smooth follow camera
+    const focusX = engine.groupEvent && engine.groupEvent.id === 'dona_graca'
+      ? 2.8 * TILE_SIZE
+      : engine.player.x * TILE_SIZE;
+    const focusY = engine.groupEvent && engine.groupEvent.id === 'dona_graca'
+      ? 6.6 * TILE_SIZE
+      : engine.player.y * TILE_SIZE;
+
+    this.camera = computeCamera({
+      viewWidth: this.viewWidth,
+      viewHeight: this.viewHeight,
+      targetWorldX: focusX,
+      targetWorldY: focusY,
+      unlockedZones: engine.level.unlockedZones,
+      prevCam: this.camera,
+      lerp: this.reducedMotion ? 1.0 : Math.min(1, dt * 8.5)
+    });
+
     const ctx = this.ctx;
-    ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, this.viewWidth, this.viewHeight);
+
+    // === WORLD SPACE (Camera Transform Applied) ===
+    ctx.save();
+    ctx.scale(this.camera.zoom, this.camera.zoom);
+    ctx.translate(-this.camera.x, -this.camera.y);
 
     if (engine.map.isBoss) {
       this._drawBossRoom(ctx, engine);
@@ -3253,7 +3708,8 @@ class GameRenderer {
       this._drawHotelMap(ctx, engine);
     }
 
-    this._drawStations(ctx, engine);
+    const { urgentStations, pickupHints } = this._getObjectiveSets(engine);
+    this._drawStations(ctx, engine, urgentStations, pickupHints);
 
     if (!engine.map.isBoss) {
       this._drawCallCenterColleagues(ctx, engine);
@@ -3262,17 +3718,19 @@ class GameRenderer {
       this._drawBossCeoAndRadioCrew(ctx, engine);
     }
 
-    // D. Graça comedic phone spotlight & vibration rings during one-time freeze event!
     if (engine.groupEvent && engine.groupEvent.id === 'dona_graca') {
       this._drawDonaGracaSpotlight(ctx);
     }
 
-    // Click-to-move path markers
+    // Tap-to-move floor ripple feedback
+    if (engine.tapRipples && engine.tapRipples.length > 0) {
+      this._drawTapRipples(ctx, engine.tapRipples);
+    }
+
     if (engine.player.path && engine.player.path.length > 0) {
       this._drawMovePath(ctx, engine.player.path);
     }
 
-    // Draw player hero with full cartoon expressiveness
     const isMoving = Boolean(
       (engine.player.path && engine.player.path.length > 0) ||
         engine.player.walkCycle !== this._lastWalkCycle
@@ -3298,7 +3756,6 @@ class GameRenderer {
       this._drawWorkProgress(ctx, engine);
     }
 
-    // Particles
     for (const p of engine.particles) {
       ctx.save();
       ctx.globalAlpha = Math.max(0, Math.min(1, p.ttl * 1.4));
@@ -3309,10 +3766,111 @@ class GameRenderer {
       ctx.restore();
     }
 
+    ctx.restore();
+
+    // === SCREEN SPACE OVERLAYS (Snow, Off-screen Objective Arrows, Crisp Unclipped Bubbles) ===
     this._drawSnow(ctx, dt);
+    this._drawOffscreenPointers(ctx, engine, urgentStations, pickupHints);
 
     for (const b of engine.bubbles) {
-      this._drawBubble(ctx, b);
+      this._drawBubbleScreenSpace(ctx, b);
+    }
+  }
+
+  _getObjectiveSets(engine) {
+    const urgentStations = new Set();
+    const pickupHints = new Set();
+
+    if (engine.level.isBoss && engine.boss) {
+      const phase = getCurrentBossPhase(engine.boss);
+      if (phase) urgentStations.add(phase.targetStation);
+      if (engine.boss.composure < 45) pickupHints.add('boss_coffee');
+    } else {
+      for (const t of engine.tickets) {
+        const step = getCurrentStep(t);
+        if (!step) continue;
+        if (step.requiredItem && engine.player.heldItem !== step.requiredItem) {
+          const pickupId = getNeededPickupStationForStep(step);
+          if (pickupId) pickupHints.add(pickupId);
+        } else {
+          urgentStations.add(step.station);
+        }
+      }
+    }
+    return { urgentStations, pickupHints };
+  }
+
+  _drawTapRipples(ctx, ripples) {
+    ctx.save();
+    for (const r of ripples) {
+      const prog = 1 - r.ttl / r.maxTtl;
+      const radius = 8 + prog * 24;
+      ctx.globalAlpha = Math.max(0, 1 - prog);
+      ctx.strokeStyle = r.isStation ? '#fbbf24' : '#38bdf8';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(r.x * TILE_SIZE, r.y * TILE_SIZE, radius, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  _drawOffscreenPointers(ctx, engine, urgentStations, pickupHints) {
+    const targets = [];
+    for (const st of engine.map.stations) {
+      if (st.locked) continue;
+      if (urgentStations.has(st.id)) {
+        targets.push({ st, color: '#fbbf24', urgent: true });
+      } else if (pickupHints.has(st.id)) {
+        targets.push({ st, color: '#38bdf8', urgent: false });
+      }
+    }
+    if (targets.length === 0) return;
+
+    const pad = 26;
+    const vw = this.viewWidth;
+    const vh = this.viewHeight;
+    const cx = vw / 2;
+    const cy = vh / 2;
+
+    for (const { st, color } of targets) {
+      const { sx, sy } = worldToScreen(this.camera, (st.x + 0.5) * TILE_SIZE, (st.y + 0.5) * TILE_SIZE);
+      if (sx >= 16 && sx <= vw - 16 && sy >= 16 && sy <= vh - 16) continue;
+
+      const angle = Math.atan2(sy - cy, sx - cx);
+      const ex = Math.max(pad, Math.min(vw - pad, sx));
+      const ey = Math.max(pad, Math.min(vh - pad, sy));
+
+      ctx.save();
+      ctx.translate(ex, ey);
+      // Directional pointer triangle
+      ctx.save();
+      ctx.rotate(angle);
+      ctx.fillStyle = color;
+      ctx.strokeStyle = '#111827';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(20, 0);
+      ctx.lineTo(8, -8);
+      ctx.lineTo(8, 8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Badge with station icon
+      ctx.fillStyle = color;
+      ctx.strokeStyle = '#111827';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = '14px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(st.icon, 0, 1);
+      ctx.restore();
     }
   }
 
@@ -3609,27 +4167,7 @@ class GameRenderer {
     ctx.restore();
   }
 
-  _drawStations(ctx, engine) {
-    const urgentStations = new Set();
-    const pickupHints = new Set();
-
-    if (engine.level.isBoss && engine.boss) {
-      const phase = getCurrentBossPhase(engine.boss);
-      if (phase) urgentStations.add(phase.targetStation);
-      if (engine.boss.composure < 45) pickupHints.add('boss_coffee');
-    } else {
-      for (const t of engine.tickets) {
-        const step = getCurrentStep(t);
-        if (!step) continue;
-        if (step.requiredItem && engine.player.heldItem !== step.requiredItem) {
-          const pickupId = getNeededPickupStationForStep(step);
-          if (pickupId) pickupHints.add(pickupId);
-        } else {
-          urgentStations.add(step.station);
-        }
-      }
-    }
-
+  _drawStations(ctx, engine, urgentStations, pickupHints) {
     for (const st of engine.map.stations) {
       if (st.locked) continue;
       const px = st.x * TILE_SIZE;
@@ -3886,30 +4424,40 @@ class GameRenderer {
   }
 
   _drawSnow(ctx, dt) {
+    const vw = this.viewWidth;
+    const vh = this.viewHeight;
     ctx.save();
     ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
     for (const f of this.snowflakes) {
       if (!this.reducedMotion) {
         f.y += f.speed * dt;
         f.x += Math.sin(this.time + f.r) * f.drift * dt;
-        if (f.y > CANVAS_HEIGHT) {
+        if (f.y > vh) {
           f.y = -6;
-          f.x = (f.x + 137) % CANVAS_WIDTH;
+          f.x = (f.x + 137) % vw;
         }
-        if (f.x < 0) f.x += CANVAS_WIDTH;
-        if (f.x > CANVAS_WIDTH) f.x -= CANVAS_WIDTH;
+        if (f.x < 0) f.x += vw;
+        if (f.x > vw) f.x -= vw;
       }
       ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.arc(f.x % vw, f.y % vh, f.r, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
   }
 
-  _drawBubble(ctx, bubble) {
+  _drawBubbleScreenSpace(ctx, bubble) {
+    const { sx, sy } = worldToScreen(this.camera, bubble.x * TILE_SIZE, bubble.y * TILE_SIZE);
+    const vw = this.viewWidth;
+    const vh = this.viewHeight;
+    // Skip bubbles far off-screen for non-player speakers so mobile stays clean
+    if (bubble.owner !== 'player' && bubble.owner !== 'phone' && (sx < -60 || sx > vw + 60 || sy < -40 || sy > vh + 40)) {
+      return;
+    }
+
     ctx.save();
     ctx.font = 'bold 12px system-ui, sans-serif';
-    const maxW = 248;
+    const maxW = Math.min(248, vw - 24);
     const words = bubble.text.split(' ');
     const lines = [];
     let current = '';
@@ -3925,13 +4473,13 @@ class GameRenderer {
     if (current) lines.push(current);
 
     const textW = Math.max(...lines.map((l) => ctx.measureText(l).width));
-    const boxW = Math.min(maxW, Math.max(88, textW + 20));
+    const boxW = Math.min(maxW, Math.max(84, textW + 20));
     const boxH = lines.length * 16 + 14;
 
-    let bx = bubble.x * TILE_SIZE - boxW / 2;
-    let by = bubble.y * TILE_SIZE - boxH - 14;
-    bx = Math.max(10, Math.min(CANVAS_WIDTH - boxW - 10, bx));
-    by = Math.max(10, Math.min(CANVAS_HEIGHT - boxH - 10, by));
+    let bx = sx - boxW / 2;
+    let by = sy - boxH - 12;
+    bx = Math.max(8, Math.min(vw - boxW - 8, bx));
+    by = Math.max(8, Math.min(vh - boxH - 10, by));
 
     const bgByStyle = {
       speech: '#ffffff',
@@ -3957,7 +4505,7 @@ class GameRenderer {
 
     ctx.fillStyle = bg;
     ctx.beginPath();
-    const tailX = Math.max(bx + 14, Math.min(bx + boxW - 14, bubble.x * TILE_SIZE));
+    const tailX = Math.max(bx + 14, Math.min(bx + boxW - 14, sx));
     ctx.moveTo(tailX - 6, by + boxH - 1);
     ctx.lineTo(tailX + 6, by + boxH - 1);
     ctx.lineTo(tailX, by + boxH + 7);
@@ -3995,6 +4543,8 @@ function bootGame() {
   const btnMotion = document.getElementById('btn-motion');
   const btnPause = document.getElementById('btn-pause');
   const btnHelp = document.getElementById('btn-help');
+  const joystickBase = document.getElementById('joystick-base');
+  const joystickKnob = document.getElementById('joystick-knob');
 
   const menuDialog = document.getElementById('menu-dialog');
   const heroGrid = document.getElementById('hero-grid');
@@ -4013,7 +4563,9 @@ function bootGame() {
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let effectsPaused = prefersReduced;
   renderer.setReducedMotion(effectsPaused);
-  btnMotion.textContent = effectsPaused ? '❄️ Retomar Neve' : '❄️ Pausar Neve';
+  if (btnMotion) {
+    btnMotion.textContent = effectsPaused ? '❄️ Retomar' : '❄️ Neve';
+  }
 
   let selectedHeroId = 'raul';
 
@@ -4048,8 +4600,8 @@ function bootGame() {
             <div class="hero-role">${c.title}</div>
           </div>
         </div>
-        <span class="hero-trait">${c.tagline}</span>
-        <span class="hero-trait"><strong>Superpoder:</strong> ${c.traitSummary}</span>
+        <span class="hero-tagline">${c.tagline}</span>
+        <span class="hero-trait">${c.traitName}</span>
       `;
       const pCanvas = btn.querySelector('.hero-portrait');
       if (pCanvas) {
@@ -4068,7 +4620,6 @@ function bootGame() {
     for (const entry of portraitCanvases) {
       const pctx = entry.canvas.getContext('2d');
       pctx.clearRect(0, 0, 96, 96);
-      // Warm festive circular portrait backdrop
       pctx.fillStyle = entry.char.id === selectedHeroId ? '#fde68a' : '#e2e8f0';
       pctx.beginPath();
       pctx.arc(48, 48, 44, 0, Math.PI * 2);
@@ -4119,9 +4670,8 @@ function bootGame() {
       `
         <p><strong>${lvl.subtitle}</strong></p>
         <div class="status-banner">${lvl.briefing}</div>
-        <p><strong>Em campo:</strong> ${engine.character.name} (${engine.character.title})</p>
-        <p><strong>No Call Center a apoiar:</strong> ${colleagues}</p>
-        <p><strong>Meta do turno:</strong> ${lvl.isBoss ? 'Levar o Microsoft Teams aos 100% de estabilidade!' : `${lvl.targetScore} pontos em ${lvl.duration}s`}</p>
+        <p><strong>Herói:</strong> ${engine.character.name} • <strong>Call Center:</strong> ${colleagues}</p>
+        <p><strong>Meta:</strong> ${lvl.isBoss ? 'Teams aos 100%!' : `${lvl.targetScore} pts em ${lvl.duration}s`}</p>
       `,
       [
         {
@@ -4131,6 +4681,7 @@ function bootGame() {
           onClick: () => {
             sound.startFestiveLoop();
             engine.beginPlayingLevel();
+            renderer.resizeForHiDPI();
           }
         }
       ]
@@ -4144,8 +4695,7 @@ function bootGame() {
       `🎉 Turno Concluído! ${starText}`,
       `
         <p><strong>${engine.character.name}:</strong> "${engine.character.bubbles.success[0]}"</p>
-        <div class="status-banner">Pontuação do Turno: ${engine.score} pts • Total: ${engine.totalScore} pts</div>
-        <p>A equipa de Helpdesk mostrou mais uma vez quem carrega a Informática da PortoBay às costas!</p>
+        <div class="status-banner">Turno: ${engine.score} pts • Total: ${engine.totalScore} pts</div>
       `,
       [
         {
@@ -4163,10 +4713,10 @@ function bootGame() {
 
   function showLevelFailedModal() {
     openModal(
-      '😅 Turno Complicado — Tenta Outra Vez!',
+      '😅 Turno Complicado!',
       `
-        <p>${engine.level.isBoss ? 'O Microsoft Teams deu luta ao lado do CEO, mas já sabemos os truques dele!' : `Ficaste com ${engine.score} pts (meta: ${engine.level.targetScore} pts).`}</p>
-        <div class="status-banner">Dica do Jorge: "Há sempre solução! Já tentaste reiniciar?"</div>
+        <p>${engine.level.isBoss ? 'O Teams deu luta ao lado do CEO, mas já sabemos os truques!' : `Ficaste com ${engine.score} pts (meta: ${engine.level.targetScore} pts).`}</p>
+        <div class="status-banner">Jorge: "Há sempre solução! Já tentaste reiniciar?"</div>
       `,
       [
         {
@@ -4176,7 +4726,7 @@ function bootGame() {
           onClick: () => engine.retryLevel()
         },
         {
-          label: '👥 Mudar Personagem',
+          label: '👥 Herói',
           onClick: () => {
             engine.state = 'menu';
             renderHeroCards();
@@ -4190,30 +4740,29 @@ function bootGame() {
   function showVictoryModal() {
     const summary = engine.getShareSummaryText();
     openModal(
-      '🏆 FELIZ NATAL! TEAMS A FUNCIONAR!',
+      '🏆 FELIZ NATAL! TEAMS ONLINE!',
       `
-        <p><strong>CEO da PortoBay:</strong> "Excelente trabalho! A videoconferência de Natal está impecável — a melhor equipa de IT Helpdesk de sempre!"</p>
+        <p><strong>CEO:</strong> "Impecável! A melhor equipa de IT Helpdesk da PortoBay!"</p>
         <div class="status-banner"><strong>${engine.character.name}:</strong> "${engine.character.bubbles.victory}"</div>
-        <p>Partilha o teu resultado no Facebook com a equipa:</p>
         <div class="share-box" id="share-text">${summary}</div>
       `,
       [
         {
-          label: '📋 Copiar para Facebook',
+          label: '📋 Copiar p/ Facebook',
           className: 'btn-gold',
           closeFirst: false,
           onClick: async () => {
             try {
               await navigator.clipboard.writeText(summary);
               const box = document.getElementById('share-text');
-              if (box) box.textContent = `${summary}\n\n✅ Copiado! Agora é só colar no Facebook!`;
+              if (box) box.textContent = `${summary}\n\n✅ Copiado! Cola no Facebook!`;
             } catch {
-              window.prompt('Copia o texto para o Facebook:', summary);
+              window.prompt('Copia para o Facebook:', summary);
             }
           }
         },
         {
-          label: '🎄 Jogar Novamente',
+          label: '🎄 Jogar Outra Vez',
           className: 'btn-success',
           autofocus: true,
           onClick: () => {
@@ -4230,18 +4779,17 @@ function bootGame() {
     const wasPlaying = engine.state === 'playing';
     if (wasPlaying) engine.togglePause();
     openModal(
-      '📖 Como Jogar — Já Reiniciou?',
+      '📖 Como Jogar',
       `
         <ul>
-          <li><strong>Teclado:</strong> Setas ou <code>WASD</code> para mover • <code>Espaço</code>/<code>E</code> para interagir • <code>Shift</code> para Dash.</li>
-          <li><strong>Telemóvel / Rato:</strong> Toca ou clica diretamente em qualquer estação ou ponto do chão para andar e interagir automaticamente!</li>
-          <li><strong>Fluxo:</strong> Segue os ícones <strong>!</strong> amarelos (onde atuar) e <strong>▼</strong> azuis (ferramenta necessária: Caixa de Ferramentas, Pen USB, Dongle Apple, Pedido Admin ou Logs PMS).</li>
-          <li><strong>Café de Natal ☕:</strong> Dá velocidade turbo no escritório ou recupera compostura ao lado do CEO!</li>
+          <li><strong>Telemóvel:</strong> Usa o <strong>Joystick</strong> à esquerda, <strong>toca no mapa</strong> ou <strong>toca num ticket</strong> no topo para ir direto!</li>
+          <li><strong>Teclado:</strong> Setas / <code>WASD</code> mover • <code>Espaço</code> agir • <code>Shift</code> Dash.</li>
+          <li><strong>Ícones:</strong> <strong>!</strong> amarelo = atuar • <strong>▼</strong> azul = pegar ferramenta (Ferramentas, USB, Dongle Apple, Pedido Admin, Logs PMS).</li>
         </ul>
       `,
       [
         {
-          label: '👍 Entendido!',
+          label: '👍 Jogar!',
           className: 'btn-primary',
           autofocus: true,
           onClick: () => {
@@ -4252,7 +4800,38 @@ function bootGame() {
     );
   }
 
-  // Input handling (Keyboard + Point & Click / Touch)
+  function showPauseModal() {
+    if (engine.state === 'playing') engine.togglePause();
+    openModal(
+      '⏸️ Jogo em Pausa',
+      '<p>Pausa rápida para café natalício — o Call Center segura as chamadas!</p>',
+      [
+        { label: '▶️ Retomar', className: 'btn-primary', autofocus: true, onClick: () => { if (engine.state === 'paused') engine.togglePause(); } },
+        {
+          label: effectsPaused ? '❄️ Retomar Neve' : '❄️ Pausar Neve',
+          closeFirst: false,
+          onClick: () => {
+            effectsPaused = !effectsPaused;
+            renderer.setReducedMotion(effectsPaused);
+            if (btnMotion) btnMotion.textContent = effectsPaused ? '❄️ Retomar' : '❄️ Neve';
+            showPauseModal();
+          }
+        },
+        { label: '📖 Ajuda', onClick: showHelpModal },
+        { label: '🔁 Reiniciar Turno', onClick: () => engine.retryLevel() },
+        {
+          label: '👥 Mudar Herói',
+          onClick: () => {
+            engine.state = 'menu';
+            renderHeroCards();
+            menuDialog.showModal();
+          }
+        }
+      ]
+    );
+  }
+
+  // === KEYBOARD INPUT ===
   const keys = new Set();
   window.addEventListener('keydown', (e) => {
     if (menuDialog.open || modalDialog.open) return;
@@ -4269,20 +4848,7 @@ function bootGame() {
       return;
     }
     if (k === 'p' || k === 'escape') {
-      engine.togglePause();
-      if (engine.state === 'paused') {
-        openModal('⏸️ Jogo em Pausa', '<p>Pausa para um café natalício ou para verificar se o cliente já reiniciou.</p>', [
-          { label: '▶️ Continuar', className: 'btn-primary', autofocus: true, onClick: () => engine.togglePause() },
-          {
-            label: '👥 Escolher Personagem',
-            onClick: () => {
-              engine.state = 'menu';
-              renderHeroCards();
-              menuDialog.showModal();
-            }
-          }
-        ]);
-      }
+      showPauseModal();
       return;
     }
     keys.add(k);
@@ -4292,35 +4858,118 @@ function bootGame() {
     keys.delete(e.key.toLowerCase());
   });
 
-  canvas.addEventListener('pointerdown', (e) => {
-    if (engine.state !== 'playing') return;
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = CANVAS_WIDTH / rect.width;
-    const scaleY = CANVAS_HEIGHT / rect.height;
-    const tx = ((e.clientX - rect.left) * scaleX) / (CANVAS_WIDTH / GRID_COLS);
-    const ty = ((e.clientY - rect.top) * scaleY) / (CANVAS_HEIGHT / GRID_ROWS);
-    engine.setMoveTarget(tx, ty);
+  window.addEventListener('blur', () => {
+    keys.clear();
+    resetJoystick();
   });
 
-  btnAction.addEventListener('click', () => engine.interact());
-  btnDash.addEventListener('click', () => engine.triggerDash());
-  btnMute.addEventListener('click', () => {
-    const muted = sound.toggleMute();
-    btnMute.textContent = muted ? '🔇 Som Off' : '🔊 Som On';
-  });
-  btnMotion.addEventListener('click', () => {
-    effectsPaused = !effectsPaused;
-    renderer.setReducedMotion(effectsPaused);
-    btnMotion.textContent = effectsPaused ? '❄️ Retomar Neve' : '❄️ Pausar Neve';
-  });
-  btnHelp.addEventListener('click', showHelpModal);
-  btnPause.addEventListener('click', () => {
+  // === VIRTUAL 360° ANALOG THUMBSTICK (Mobile Portrait) ===
+  const joy = { active: false, pointerId: null, dx: 0, dy: 0 };
+
+  function updateJoystickFromPointer(clientX, clientY) {
+    if (!joystickBase || !joystickKnob) return;
+    const rect = joystickBase.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const maxDist = rect.width * 0.36;
+    const rawDx = clientX - cx;
+    const rawDy = clientY - cy;
+    const dist = Math.hypot(rawDx, rawDy);
+    const clamped = Math.min(dist, maxDist);
+    const angle = Math.atan2(rawDy, rawDx);
+
+    const knobX = Math.cos(angle) * clamped;
+    const knobY = Math.sin(angle) * clamped;
+    joystickKnob.style.transform = `translate(${knobX}px, ${knobY}px)`;
+
+    if (dist > 6) {
+      joy.dx = Math.cos(angle) * (clamped / maxDist);
+      joy.dy = Math.sin(angle) * (clamped / maxDist);
+    } else {
+      joy.dx = 0;
+      joy.dy = 0;
+    }
+  }
+
+  function resetJoystick() {
+    joy.active = false;
+    joy.pointerId = null;
+    joy.dx = 0;
+    joy.dy = 0;
+    if (joystickKnob) {
+      joystickKnob.style.transform = 'translate(0px, 0px)';
+    }
+  }
+
+  if (joystickBase) {
+    joystickBase.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (joystickBase.setPointerCapture) {
+        try { joystickBase.setPointerCapture(e.pointerId); } catch {}
+      }
+      joy.active = true;
+      joy.pointerId = e.pointerId;
+      updateJoystickFromPointer(e.clientX, e.clientY);
+    });
+
+    joystickBase.addEventListener('pointermove', (e) => {
+      if (!joy.active || e.pointerId !== joy.pointerId) return;
+      e.preventDefault();
+      updateJoystickFromPointer(e.clientX, e.clientY);
+    });
+
+    joystickBase.addEventListener('pointerup', (e) => {
+      if (e.pointerId === joy.pointerId) resetJoystick();
+    });
+    joystickBase.addEventListener('pointercancel', resetJoystick);
+  }
+
+  // === TAP / CLICK TO MOVE ON ZOOMED CANVAS ===
+  canvas.addEventListener('pointerdown', (e) => {
     if (engine.state !== 'playing') return;
-    engine.togglePause();
-    openModal('⏸️ Jogo em Pausa', '<p>A equipa do Call Center está a segurar as chamadas enquanto fazes uma pausa!</p>', [
-      { label: '▶️ Retomar', className: 'btn-primary', autofocus: true, onClick: () => engine.togglePause() },
-      { label: '🔁 Reiniciar Turno', onClick: () => engine.retryLevel() }
-    ]);
+    const worldPos = renderer.screenToTile(e.clientX, e.clientY);
+    engine.setMoveTarget(worldPos.tx, worldPos.ty);
+  });
+
+  // === TAPPABLE TICKET CARDS (Auto-navigate to needed tool/station!) ===
+  ticketsBar.addEventListener('click', (e) => {
+    const card = e.target.closest ? e.target.closest('[data-ticket-id]') : null;
+    if (!card) return;
+    const id = Number(card.getAttribute('data-ticket-id'));
+    if (id) engine.navigateToTicket(id);
+  });
+
+  // === BUTTON HANDLERS (Blur after click so Space never re-triggers HUD buttons) ===
+  btnAction.addEventListener('click', () => {
+    btnAction.blur();
+    engine.interact();
+  });
+  btnDash.addEventListener('click', () => {
+    btnDash.blur();
+    engine.triggerDash();
+  });
+  btnMute.addEventListener('click', () => {
+    btnMute.blur();
+    const muted = sound.toggleMute();
+    btnMute.textContent = muted ? '🔇' : '🔊';
+  });
+  if (btnMotion) {
+    btnMotion.addEventListener('click', () => {
+      btnMotion.blur();
+      effectsPaused = !effectsPaused;
+      renderer.setReducedMotion(effectsPaused);
+      btnMotion.textContent = effectsPaused ? '❄️ Retomar' : '❄️ Neve';
+    });
+  }
+  if (btnHelp) {
+    btnHelp.addEventListener('click', () => {
+      btnHelp.blur();
+      showHelpModal();
+    });
+  }
+  btnPause.addEventListener('click', () => {
+    btnPause.blur();
+    if (engine.state === 'playing') showPauseModal();
   });
 
   btnStartCampaign.addEventListener('click', () => {
@@ -4335,79 +4984,94 @@ function bootGame() {
     }
   });
 
+  // Guarantee closing briefing or pause modal via Esc/Back NEVER leaves player frozen!
   modalDialog.addEventListener('close', () => {
     modalDialog.returnValue = '';
-    if (engine.state === 'paused') {
+    if (engine.state === 'briefing') {
+      sound.startFestiveLoop();
+      engine.beginPlayingLevel();
+      renderer.resizeForHiDPI();
+    } else if (engine.state === 'paused') {
       engine.togglePause();
     }
   });
 
-  // Render HUD every few frames
+  // === HUD SYNC ===
   let hudTimerAcc = 0;
+  let lastTicketsHtml = '';
+
   function updateHud() {
-    hudLevel.textContent = `🎄 Turno ${engine.level.id}/5`;
-    hudScore.textContent = `⭐ ${engine.score} / ${engine.level.targetScore}`;
+    hudLevel.textContent = `🎄 T${engine.level.id}/5`;
+    hudScore.textContent = `⭐ ${engine.score}/${engine.level.targetScore}`;
     const sec = Math.ceil(engine.timeLeft);
     hudTimer.textContent = `⏱️ ${sec}s`;
     hudTimer.classList.toggle('urgent', sec <= 15 && engine.state === 'playing');
     const heldInfo = engine.player.heldItem ? ITEM_LABELS[engine.player.heldItem] : null;
-    hudHeld.textContent = heldInfo ? `🎒 ${heldInfo.icon} ${heldInfo.name}` : '🎒 Mãos livres';
-    hudCombo.textContent = engine.combo >= 2 ? `🔥 Combo x${engine.combo}` : `👤 ${engine.character.name}`;
+    hudHeld.textContent = heldInfo ? `🎒 ${heldInfo.icon}` : '🎒 —';
+    if (hudCombo) {
+      hudCombo.textContent = engine.combo >= 2 ? `🔥 x${engine.combo}` : `👤 ${engine.character.name}`;
+    }
 
+    // Dynamic contextual action button label!
+    btnAction.textContent = engine.getContextActionLabel();
+
+    let nextTicketsHtml = '';
     if (engine.level.isBoss && engine.boss) {
       const phase = getCurrentBossPhase(engine.boss);
       const compClass = engine.boss.composure < 35 ? 'danger' : engine.boss.composure < 60 ? 'warn' : '';
-      ticketsBar.innerHTML = `
+      nextTicketsHtml = `
         <div class="boss-banner">
           <div>
             <strong>💻 ${phase ? phase.title : 'Teams Pronto!'}</strong>
             <div class="ticket-step">${phase ? phase.description : 'Vitória!'}</div>
           </div>
           <div>
-            <div class="ticket-head"><span>Estabilidade Teams</span><span>${Math.round(engine.boss.stability)}%</span></div>
+            <div class="ticket-head"><span>Teams</span><span>${Math.round(engine.boss.stability)}%</span></div>
             <div class="meter"><div class="meter-fill" style="inline-size:${engine.boss.stability}%"></div></div>
           </div>
           <div>
-            <div class="ticket-head"><span>Compostura ao lado do CEO</span><span>${Math.round(engine.boss.composure)}%</span></div>
+            <div class="ticket-head"><span>Calma CEO</span><span>${Math.round(engine.boss.composure)}%</span></div>
             <div class="meter"><div class="meter-fill ${compClass}" style="inline-size:${engine.boss.composure}%"></div></div>
           </div>
         </div>
       `;
-      return;
+    } else if (engine.tickets.length === 0) {
+      nextTicketsHtml =
+        '<div class="ticket-card"><div class="ticket-head"><span>🎄 Tudo calmo...</span><span>✨</span></div><div class="ticket-step">Próximo ticket a chegar!</div></div>';
+    } else {
+      nextTicketsHtml = engine.tickets
+        .map((t) => {
+          const step = getCurrentStep(t);
+          const pct = Math.max(0, Math.min(100, (t.patience / t.maxPatience) * 100));
+          const fillClass = pct < 30 ? 'danger' : pct < 55 ? 'warn' : '';
+          const cardClass = t.category === 'apple' ? 'apple' : '';
+          return `
+            <button type="button" class="ticket-card ${cardClass}" data-ticket-id="${t.id}">
+              <div class="ticket-head">
+                <span>${t.icon} ${t.shortLabel}</span>
+                <span>${Math.ceil(t.patience)}s</span>
+              </div>
+              <div class="ticket-step">${step ? step.action : 'Pronto'}</div>
+              <div class="meter"><div class="meter-fill ${fillClass}" style="inline-size:${pct}%"></div></div>
+            </button>
+          `;
+        })
+        .join('');
     }
 
-    if (engine.tickets.length === 0) {
-      ticketsBar.innerHTML = '<div class="ticket-card"><div class="ticket-head"><span>🎄 Tudo calmo por agora...</span><span>✨</span></div><div class="ticket-step">Prepara-te! Já vai tocar o próximo telefone!</div></div>';
-      return;
+    if (nextTicketsHtml !== lastTicketsHtml) {
+      lastTicketsHtml = nextTicketsHtml;
+      ticketsBar.innerHTML = nextTicketsHtml;
     }
-
-    ticketsBar.innerHTML = engine.tickets
-      .map((t) => {
-        const step = getCurrentStep(t);
-        const pct = Math.max(0, Math.min(100, (t.patience / t.maxPatience) * 100));
-        const fillClass = pct < 30 ? 'danger' : pct < 55 ? 'warn' : '';
-        const cardClass = t.category === 'apple' ? 'apple' : t.category === 'special_graca' ? 'graca' : '';
-        return `
-          <div class="ticket-card ${cardClass}">
-            <div class="ticket-head">
-              <span>${t.icon} ${t.title}</span>
-              <span>${Math.ceil(t.patience)}s</span>
-            </div>
-            <div class="ticket-step">${step ? step.action : 'Concluído'}</div>
-            <div class="meter"><div class="meter-fill ${fillClass}" style="inline-size:${pct}%"></div></div>
-          </div>
-        `;
-      })
-      .join('');
   }
 
   let lastTs = performance.now();
   function frame(ts) {
-    const dt = Math.min((ts - lastTs) / 1000, 0.1);
+    const dt = Math.max(0, Math.min((ts - lastTs) / 1000, 0.1));
     lastTs = ts;
 
-    let dx = 0;
-    let dy = 0;
+    let dx = joy.dx;
+    let dy = joy.dy;
     if (keys.has('arrowleft') || keys.has('a')) dx -= 1;
     if (keys.has('arrowright') || keys.has('d')) dx += 1;
     if (keys.has('arrowup') || keys.has('w')) dy -= 1;
